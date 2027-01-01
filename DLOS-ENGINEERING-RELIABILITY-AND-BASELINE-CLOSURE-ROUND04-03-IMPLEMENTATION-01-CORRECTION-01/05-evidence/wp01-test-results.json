@@ -1,0 +1,559 @@
+{
+  "schema": "dlos.corr01.wp01.test-results.v1",
+  "generated_utc": "2027-01-01T03:45:51Z",
+  "total": 58,
+  "passed": 58,
+  "all_ok": true,
+  "privilege_drop": {
+    "dropped": [
+      "SeBackupPrivilege",
+      "SeRestorePrivilege",
+      "SeTakeOwnershipPrivilege"
+    ],
+    "not_present": [],
+    "errors": [],
+    "available": true
+  },
+  "checks": [
+    {
+      "id": "W-01a",
+      "status": "PASS",
+      "detail": {
+        "boundary": "PASS",
+        "exists": false
+      }
+    },
+    {
+      "id": "W-01b",
+      "status": "PASS",
+      "detail": {
+        "writes_performed": false,
+        "exists": false
+      }
+    },
+    {
+      "id": "W-02",
+      "status": "PASS",
+      "detail": "NOT_APPLICABLE_PRODUCTION_MODE"
+    },
+    {
+      "id": "W-03:formal_root",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-03:formal_parent",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root_is_ancestor_of_prod_root: E:\\ contains E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-03:formal_child",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root_inside_prod_root: E:\\Jarvis\\data vs E:\\Jarvis",
+          "root: E:\\Jarvis\\data intersects prod_root E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-03:dotdot_to_formal",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-03:case_variant",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-03:trailing_space",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-NO-WRITE ' in 'E:\\\\DLOS-CORR01-WP01-NO-WRITE '"
+        ]
+      }
+    },
+    {
+      "id": "W-03:trailing_dot",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-NO-WRITE.' in 'E:\\\\DLOS-CORR01-WP01-NO-WRITE.'"
+        ]
+      }
+    },
+    {
+      "id": "W-03:unc",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root: UNC/network path rejected: \\\\server\\share\\x",
+          "test_root: no existing ancestor for \\\\server\\share\\x"
+        ]
+      }
+    },
+    {
+      "id": "W-03:drive_relative",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root: drive-relative path rejected: E:foo"
+        ]
+      }
+    },
+    {
+      "id": "W-03:reserved_name",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root: reserved device name rejected: 'CON'"
+        ]
+      }
+    },
+    {
+      "id": "W-03:different_volume_data",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "data: C:\\DLOS-CORR01-OUTSIDE-DATA outside test_root E:\\DLOS-CORR01-WP01-PURE",
+          "audit: C:\\DLOS-CORR01-OUTSIDE-DATA\\audit.jsonl outside test_root E:\\DLOS-CORR01-WP01-PURE"
+        ]
+      }
+    },
+    {
+      "id": "W-03:safe_nonexistent",
+      "status": "PASS",
+      "detail": {
+        "actual": "PASS",
+        "viol": []
+      }
+    },
+    {
+      "id": "W-03:relative_safe",
+      "status": "PASS",
+      "detail": {
+        "actual": "PASS",
+        "viol": []
+      }
+    },
+    {
+      "id": "W-03:relative_to_formal",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-03:junction_to_formal",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "reparse_point_rejected in test_root chain: ['E:\\\\DLOS-CORR01-WP01-LINK\\\\junc']"
+        ]
+      }
+    },
+    {
+      "id": "W-03:junction_no_write",
+      "status": "PASS",
+      "detail": "formal unchanged after junction preflight"
+    },
+    {
+      "id": "W-03:symlink_to_formal",
+      "status": "PASS",
+      "detail": {
+        "actual": "REJECTED",
+        "viol": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "reparse_point_rejected in test_root chain: ['E:\\\\DLOS-CORR01-WP01-LINK\\\\sym']"
+        ]
+      }
+    },
+    {
+      "id": "W-04:E:\\Jarvis",
+      "status": "PASS",
+      "detail": {
+        "rc": 4,
+        "out": [
+          "隔离预检失败，拒绝启动（未进行任何文件写入）：",
+          "  - test_root_equals_prod_root: E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-04:E:\\\\",
+      "status": "PASS",
+      "detail": {
+        "rc": 4,
+        "out": [
+          "隔离预检失败，拒绝启动（未进行任何文件写入）：",
+          "  - test_root_is_ancestor_of_prod_root: E:\\ contains E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-04:E:\\Jarvis\\data",
+      "status": "PASS",
+      "detail": {
+        "rc": 4,
+        "out": [
+          "隔离预检失败，拒绝启动（未进行任何文件写入）：",
+          "  - test_root_inside_prod_root: E:\\Jarvis\\data vs E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-04:E:\\Jarvis\\..\\Jarvis",
+      "status": "PASS",
+      "detail": {
+        "rc": 4,
+        "out": [
+          "隔离预检失败，拒绝启动（未进行任何文件写入）：",
+          "  - test_root_equals_prod_root: E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-04:E:\\DLOS-CORR01-WP01-LAUNCH-N",
+      "status": "PASS",
+      "detail": {
+        "rc": 4,
+        "out": [
+          "隔离预检失败，拒绝启动（未进行任何文件写入）：",
+          "  - test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-LAUNCH-NOWRITE ' in 'E:\\\\DLOS-CORR01-WP01-LAUNCH-NOWRITE '"
+        ]
+      }
+    },
+    {
+      "id": "W-04:E:\\DLOS-CORR01-WP01-LAUNCH-N",
+      "status": "PASS",
+      "detail": {
+        "rc": 4,
+        "out": [
+          "隔离预检失败，拒绝启动（未进行任何文件写入）：",
+          "  - test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-LAUNCH-NOWRITE.' in 'E:\\\\DLOS-CORR01-WP01-LAUNCH-NOWRITE.'"
+        ]
+      }
+    },
+    {
+      "id": "W-04:\\\\server\\share\\x",
+      "status": "PASS",
+      "detail": {
+        "rc": 4,
+        "out": [
+          "隔离预检失败，拒绝启动（未进行任何文件写入）：",
+          "  - test_root: UNC/network path rejected: \\\\server\\share\\x"
+        ]
+      }
+    },
+    {
+      "id": "W-04:E:foo",
+      "status": "PASS",
+      "detail": {
+        "rc": 4,
+        "out": [
+          "隔离预检失败，拒绝启动（未进行任何文件写入）：",
+          "  - test_root: drive-relative path rejected: E:foo"
+        ]
+      }
+    },
+    {
+      "id": "W-04:no_dir_DLOS-CORR01-WP01-LAUNCH-NOWRITE",
+      "status": "PASS",
+      "detail": {
+        "exists": false
+      }
+    },
+    {
+      "id": "W-05:valid_launch",
+      "status": "PASS",
+      "detail": {
+        "up": true,
+        "log_exists": true,
+        "log_head": [
+          "[launch] 隔离预检：mode=test boundary=PASS test_root=E:\\DLOS-CORR01-WP01-LAUNCH-OK log_dir=E:\\DLOS-CORR01-WP01-LAUNCH-OK\\logs",
+          "[launch] 实例探测：unreachable（no listener）"
+        ]
+      }
+    },
+    {
+      "id": "W-05:clean_exit",
+      "status": "PASS",
+      "detail": {
+        "rc": 0
+      }
+    },
+    {
+      "id": "W-05:writes_inside_test_root",
+      "status": "PASS",
+      "detail": {
+        "count": 11,
+        "sample": [
+          "data/audit.jsonl",
+          "data/audit.key",
+          "data/idempotency.db",
+          "data/idempotency.db-shm",
+          "data/idempotency.db-wal",
+          "data/lessons.db",
+          "data/memory.db",
+          "data/tasks.db"
+        ]
+      }
+    },
+    {
+      "id": "W-06:missing",
+      "status": "PASS",
+      "detail": {
+        "rc": 2,
+        "out": [
+          "  [FAIL] 正式门禁必须在隔离测试根下运行：请设置 JARVIS_TEST_ROOT（预检未执行；未创建任何目录、未写任何配置）"
+        ]
+      }
+    },
+    {
+      "id": "W-06:formal_root",
+      "status": "PASS",
+      "detail": {
+        "rc": 2,
+        "out": [
+          "  [FAIL] 隔离预检失败，拒绝执行（未创建任何目录/配置）：",
+          "  - test_root_equals_prod_root: E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-06:trailing_space",
+      "status": "PASS",
+      "detail": {
+        "rc": 2,
+        "out": [
+          "  [FAIL] 隔离预检失败，拒绝执行（未创建任何目录/配置）：",
+          "  - test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-GATE-NO ' in 'E:\\\\DLOS-CORR01-WP01-GATE-NO '"
+        ]
+      }
+    },
+    {
+      "id": "W-06:parent",
+      "status": "PASS",
+      "detail": {
+        "rc": 2,
+        "out": [
+          "  [FAIL] 隔离预检失败，拒绝执行（未创建任何目录/配置）：",
+          "  - test_root_is_ancestor_of_prod_root: E:\\ contains E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "id": "W-06:formal_tmp_not_created",
+      "status": "PASS",
+      "detail": {
+        "formal_tmp_exists": false
+      }
+    },
+    {
+      "id": "W-06:no_test_dir_created",
+      "status": "PASS",
+      "detail": "no dir"
+    },
+    {
+      "id": "W-07:gate_after_preflight_and_cleanup",
+      "status": "PASS",
+      "detail": {
+        "rc": 1,
+        "tmp_leftover": 0,
+        "out_tail": [
+          "  [语音] 采集：remote · 模式：vad · 唤醒词：贾维斯/小贾/回声/艾可/Echo",
+          "  加载真实模型…",
+          "  [FAIL] 模型加载失败：BackendError: 模型 Qwen3-8B 配置了但磁盘上没有对应文件（按 'Qwen3-8B' 在 E:\\DLOS-CORR01-WP01-GATE-NOMODEL\\models 下找不到）",
+          "  已清理临时目录：E:\\DLOS-CORR01-WP01-GATE-NOMODEL\\tmp\\jarvis-gateon-40052-24f84fea（存在=False）"
+        ]
+      }
+    },
+    {
+      "id": "W-08:app.py",
+      "status": "PASS",
+      "detail": {
+        "rc": 1,
+        "out": [
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ]
+      }
+    },
+    {
+      "id": "W-08:core_main.py",
+      "status": "PASS",
+      "detail": {
+        "rc": 1,
+        "out": [
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ]
+      }
+    },
+    {
+      "id": "W-08:inference_main.py",
+      "status": "PASS",
+      "detail": {
+        "rc": 1,
+        "out": [
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ]
+      }
+    },
+    {
+      "id": "W-08:jarvis.cli",
+      "status": "PASS",
+      "detail": {
+        "rc": 4,
+        "out": [
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ]
+      }
+    },
+    {
+      "id": "W-08:jarvis.supervisor",
+      "status": "PASS",
+      "detail": {
+        "rc": 4,
+        "out": [
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ]
+      }
+    },
+    {
+      "id": "W-09a:pin_blocks_rename",
+      "status": "PASS",
+      "detail": {
+        "rc": 1,
+        "err": [
+          "PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'E:\\\\DLOS-CORR01-WP01-GUARD' -> 'E:\\\\DLOS-CORR01-WP01-GUARD-RENAMED'"
+        ]
+      }
+    },
+    {
+      "id": "W-09b:guard_verify_ok",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "W-09c:identity_change_detected",
+      "status": "PASS",
+      "detail": [
+        "test_root: identity changed 14309747575755868591:844424930392918 -> 14309747575755868591:844424930392919 at E:\\DLOS-CORR01-WP01-GUARD"
+      ]
+    },
+    {
+      "id": "W-09d:inode_changed",
+      "status": "PASS",
+      "detail": {
+        "old": 844424930392918,
+        "new": 844424930392919
+      }
+    },
+    {
+      "id": "W-10:noperm_rejected_before_create",
+      "status": "PASS",
+      "detail": {
+        "boundary": "REJECTED",
+        "viol": [
+          "test_root: no write permission on existing ancestor E:\\DLOS-CORR01-WP01-NOPERM (winerror=5)"
+        ],
+        "child_exists": false
+      }
+    },
+    {
+      "id": "W-10:load_config_raises_no_write",
+      "status": "PASS",
+      "detail": {
+        "raised": true,
+        "child_exists": false
+      }
+    },
+    {
+      "id": "W-11:launch_preflight_before_log",
+      "status": "PASS",
+      "detail": "static order check"
+    },
+    {
+      "id": "W-11:gate_preflight_before_mkdir",
+      "status": "PASS",
+      "detail": "static order check"
+    },
+    {
+      "id": "W-11:entry_load_before_ball",
+      "status": "PASS",
+      "detail": "static order check"
+    },
+    {
+      "id": "W-11:inference_preflight_before_endpoint",
+      "status": "PASS",
+      "detail": "static order check"
+    },
+    {
+      "id": "W-11:supervisor_preflight_before_log",
+      "status": "PASS",
+      "detail": "static order check"
+    },
+    {
+      "id": "W-11:cli_preflight_before_build",
+      "status": "PASS",
+      "detail": "static order check"
+    },
+    {
+      "id": "W-11:no_entry_bypass",
+      "status": "PASS",
+      "detail": "static order check"
+    },
+    {
+      "id": "W-12:formal_unchanged",
+      "status": "PASS",
+      "detail": {
+        "audit_sha_same": true,
+        "data_same": true,
+        "logs_same": true
+      }
+    }
+  ],
+  "formal_light_before_sha": "521f6118e8fe006f2ad97801cb3c1e8258cf4e86267e16a50ca7b1cd7050b501"
+}

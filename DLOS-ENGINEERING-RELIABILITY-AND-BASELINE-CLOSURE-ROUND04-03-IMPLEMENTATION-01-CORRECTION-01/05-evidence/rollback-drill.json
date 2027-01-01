@@ -1,0 +1,91 @@
+{
+  "schema": "dlos.corr01.rollback-drill.v1",
+  "captured_utc": "2027-01-01T03:55:34Z",
+  "code_drill": {
+    "rc": 0,
+    "output_tail": [
+      "[rollback] restored jarvis/isolation.py  96187093f321 -> da94d3d688dd",
+      "[rollback] restored jarvis/supervisor.py  c216d04dad6e -> 30a3f3422638",
+      "[rollback] restored launch.pyw  ca3718022c69 -> 35ac6c65144b",
+      "[rollback] 完成并复核通过：9 个文件已恢复到冻结输入版本"
+    ],
+    "files": [
+      {
+        "path": ".uishot/gate_on_verify.py",
+        "restored_sha256": "cb50e59b2120fb3138fd37bdc4dbd2e60b893ce8a72495c1e5fc06734a5742fc",
+        "expected_before": "cb50e59b2120fb3138fd37bdc4dbd2e60b893ce8a72495c1e5fc06734a5742fc",
+        "ok": true
+      },
+      {
+        "path": "core_main.py",
+        "restored_sha256": "a5cb9d0e8034c85ba3a42394ce468c03c48ecac5e8d24fb970c750bb78d87987",
+        "expected_before": "a5cb9d0e8034c85ba3a42394ce468c03c48ecac5e8d24fb970c750bb78d87987",
+        "ok": true
+      },
+      {
+        "path": "inference_main.py",
+        "restored_sha256": "9dfe58a03f7b5b601bdf8909a193e57477b4721223f8c035aeddeb86448b0ec3",
+        "expected_before": "9dfe58a03f7b5b601bdf8909a193e57477b4721223f8c035aeddeb86448b0ec3",
+        "ok": true
+      },
+      {
+        "path": "jarvis/cli.py",
+        "restored_sha256": "c3790513717cb391904ed5c59ec88253775ebceb9f3bf288f3ed6e987f5b9e10",
+        "expected_before": "c3790513717cb391904ed5c59ec88253775ebceb9f3bf288f3ed6e987f5b9e10",
+        "ok": true
+      },
+      {
+        "path": "jarvis/config.py",
+        "restored_sha256": "3f9ba558d2c816a047e8b10b11e6c9f7ff885ca14b9aa8f0b11b1c0be2816c96",
+        "expected_before": "3f9ba558d2c816a047e8b10b11e6c9f7ff885ca14b9aa8f0b11b1c0be2816c96",
+        "ok": true
+      },
+      {
+        "path": "jarvis/entry.py",
+        "restored_sha256": "aa268788dd45078c3c2beaa4c8cad4df30cfe3312da0c140e1fdec1d9f6121f5",
+        "expected_before": "aa268788dd45078c3c2beaa4c8cad4df30cfe3312da0c140e1fdec1d9f6121f5",
+        "ok": true
+      },
+      {
+        "path": "jarvis/isolation.py",
+        "restored_sha256": "da94d3d688dd2a42b80ca406c977311d3030374425e5de5275c3d2933311be09",
+        "expected_before": "da94d3d688dd2a42b80ca406c977311d3030374425e5de5275c3d2933311be09",
+        "ok": true
+      },
+      {
+        "path": "jarvis/supervisor.py",
+        "restored_sha256": "30a3f3422638c6136279f2da51bdeac72c0f2c7767aca5f2e7328bda060bf07a",
+        "expected_before": "30a3f3422638c6136279f2da51bdeac72c0f2c7767aca5f2e7328bda060bf07a",
+        "ok": true
+      },
+      {
+        "path": "launch.pyw",
+        "restored_sha256": "35ac6c65144b484902a6414d09d4c531dba7a73e4433af259dcade1dae31687f",
+        "expected_before": "35ac6c65144b484902a6414d09d4c531dba7a73e4433af259dcade1dae31687f",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "code_mismatch_drill": {
+    "rc": 2,
+    "output_tail": [
+      "[rollback] ERROR: 版本不匹配，停止回滚：.uishot/gate_on_verify.py 当前=ddacb41c1321 期望=85713b835953"
+    ],
+    "tampered_file_untouched": true,
+    "other_files_untouched": true,
+    "ok": true
+  },
+  "acl_drill": {
+    "rollback_rc": 0,
+    "rollback_ok": true,
+    "rollback_targets": 22,
+    "apply_rc": 0,
+    "apply_ok": true,
+    "apply_targets": 22,
+    "post_reapply_model_write_open_winerror": 5,
+    "formal_audit_unchanged": true,
+    "ok": true
+  },
+  "all_ok": true
+}

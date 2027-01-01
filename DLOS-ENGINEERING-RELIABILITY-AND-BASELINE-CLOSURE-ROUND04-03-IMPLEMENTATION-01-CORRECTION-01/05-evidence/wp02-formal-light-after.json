@@ -1,0 +1,14 @@
+{
+  "schema": "dlos.corr01.wp02.formal-light-after.v1",
+  "captured_utc": "2027-01-01T03:48:43Z",
+  "root": "E:\\Jarvis",
+  "audit_sha256_before": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+  "audit_sha256_now": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+  "audit_unchanged": true,
+  "data_models_runtime_file_count": 87,
+  "added": [],
+  "removed": [],
+  "size_diff": [],
+  "logs_dir_exists": false,
+  "all_ok": true
+}

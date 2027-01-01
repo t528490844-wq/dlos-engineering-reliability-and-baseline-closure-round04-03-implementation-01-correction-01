@@ -1,0 +1,3 @@
+manifest files=1690 bytes=1107261161 zip=1069303258 (d91060b76bb1ede8...) members=1692
+verify: all_ok=True extracted=1692 mismatches(zip/sums/man)=0/0/0 elapsed=122.23s
+verify dir cleaned: True

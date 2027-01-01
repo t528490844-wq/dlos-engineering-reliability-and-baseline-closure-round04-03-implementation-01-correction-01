@@ -1,0 +1,23 @@
+{
+  "schema": "dlos.corr01.remediation-git-state-final.v1",
+  "captured_utc": "2027-01-01T03:58:24Z",
+  "head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+  "branch": "master",
+  "diff_name_only": [
+    "app.py",
+    "core_main.py",
+    "inference_main.py",
+    "jarvis/cli.py",
+    "jarvis/config.py",
+    "jarvis/entry.py",
+    "jarvis/supervisor.py",
+    "launch.pyw"
+  ],
+  "diff_numstat": "3\t1\tapp.py\n3\t1\tcore_main.py\n9\t4\tinference_main.py\n20\t3\tjarvis/cli.py\n106\t13\tjarvis/config.py\n14\t7\tjarvis/entry.py\n38\t7\tjarvis/supervisor.py\n128\t15\tlaunch.pyw",
+  "status_porcelain_count": 159,
+  "status_note": "git status 因索引 stat 缓存对约 150+ 未改文件显示 M；真实修改范围以 git diff --name-only/--numstat 与 change-manifest.json 为准",
+  "untracked_not_ignored": [
+    "jarvis/isolation.py"
+  ],
+  "ignored_modified_gate": ".uishot/gate_on_verify.py (ignored/untracked in git, tracked in change-manifest.json)"
+}

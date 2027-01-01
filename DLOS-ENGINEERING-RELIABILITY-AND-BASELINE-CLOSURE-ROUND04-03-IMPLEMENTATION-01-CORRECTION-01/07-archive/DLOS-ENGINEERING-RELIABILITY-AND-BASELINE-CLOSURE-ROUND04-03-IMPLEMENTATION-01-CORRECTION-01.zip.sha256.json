@@ -1,0 +1,23 @@
+{
+  "schema": "dlos.corr01.archive-sidecar.v1",
+  "package": "DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01-CORRECTION-01",
+  "generated_utc": "2027-01-01T04:04:15Z",
+  "zip": {
+    "path": "DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01-CORRECTION-01.zip",
+    "sha256": "d91060b76bb1ede8280aface9acd18a1d60f17b78cdd8b3b47e9468f0cbd982e",
+    "bytes": 1069303258,
+    "member_count": 1692
+  },
+  "manifest": {
+    "path": "07-archive/MANIFEST.json",
+    "sha256": "955b655458bb2d62c8afdb77b78870ba9c2006d99e25ccba9a066b2a567c95cd",
+    "bytes": 350175,
+    "files": 1690
+  },
+  "sha256sums": {
+    "path": "07-archive/SHA256SUMS.txt",
+    "sha256": "6f5ab8f644c23b6fe13a2fc03f19844c3e4cf5b4c1015d7d4a37dce3b9ebc5db",
+    "bytes": 232769,
+    "lines": 1691
+  }
+}

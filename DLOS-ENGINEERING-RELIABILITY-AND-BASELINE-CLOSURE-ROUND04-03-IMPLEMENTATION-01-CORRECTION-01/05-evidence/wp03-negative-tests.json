@@ -1,0 +1,1543 @@
+{
+  "schema": "dlos.corr01.wp03.negative-and-fault-injection.v1",
+  "captured_utc": "2027-01-01T03:50:43Z",
+  "formal_before": {
+    "audit_sha256": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+    "audit_record_count": 142,
+    "audit_first_sha256": "32252488d222eac3f06cc9688d62884771dca7036de0f9974a0904714ddb971c",
+    "data_files": {
+      "data/audit.jsonl": {
+        "bytes": 94507,
+        "sha256": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970"
+      },
+      "data/audit.key": {
+        "bytes": 300,
+        "sha256": "f8114254f9aa4249c2520acdde1797a24f81c90d506ceafec5eb9d3a31bd89e3"
+      },
+      "data/auth.jsonl": {
+        "bytes": 167,
+        "sha256": "5a99fdbe72c0d6e3d2a517305d5a187c79070c5b6c2e8dfb30849c9971720eea"
+      },
+      "data/idempotency.db": {
+        "bytes": 4096,
+        "sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977"
+      },
+      "data/idempotency.db-shm": {
+        "bytes": 32768,
+        "sha256": "a0c3b3c11562f99ddd4726a6eed7568cb3a81b1f794d9b377a988ec9ab8d17f0"
+      },
+      "data/idempotency.db-wal": {
+        "bytes": 201912,
+        "sha256": "df4f599d089230ec6623284cbc695fc3379e55823f9b088a64d92217b98bcfdb"
+      },
+      "data/identity.json": {
+        "bytes": 1179,
+        "sha256": "bb78b593e027cd454e7572e9031d2da16a209b0f9b7914f3aacaa096ed9bdf03"
+      },
+      "data/identity.key": {
+        "bytes": 300,
+        "sha256": "1da835c49d9b2a788eef31f5f17caaa25c4e7dc72885279e323845bbaf6da176"
+      },
+      "data/lessons.db": {
+        "bytes": 20480,
+        "sha256": "a4d88b94115eeac777061437ea59249408c4d9b0fcfdd1a3b6614db788338033"
+      },
+      "data/memory.db": {
+        "bytes": 90112,
+        "sha256": "8ccdbb73b26e14c93ded875e16867b4502d6e48c27811090ef25deeafbc3ddb2"
+      },
+      "data/tasks.db": {
+        "bytes": 4096,
+        "sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977"
+      },
+      "data/tasks.db-shm": {
+        "bytes": 32768,
+        "sha256": "31b02759fdae3329300c40a6766074f7cb5a73af6c18a32ca0e9e6e33f5d0209"
+      },
+      "data/tasks.db-wal": {
+        "bytes": 1223672,
+        "sha256": "bd30f9199b6248d4e5c2025df9780130194304f1d5ea37a6c777a2b6d9b2c942"
+      },
+      "data/forgotten/forgotten-20261205-175752.jsonl": {
+        "bytes": 105,
+        "sha256": "4ae0efa85ea4a29ee059592c5c1709a18aa4c8f5599a34288f44af00da8c097a"
+      },
+      "data/forgotten/forgotten-20261212-174227.jsonl": {
+        "bytes": 155,
+        "sha256": "f0b5c185f7051e4af6d2c269c4961e5c17a847fe0f413ef4a1e45945bc4d90b3"
+      },
+      "data/screenshots/shot_20261204_191341.png": {
+        "bytes": 1336082,
+        "sha256": "5f0e7fcef9d46a41d864395b77d4cfb4b4797523fb2690227fe05ef047c2c3a0"
+      },
+      "data/screenshots/shot_20261204_191901.png": {
+        "bytes": 2238913,
+        "sha256": "847a5bf54c61c15b2b7c344c20c19593db624a5eceeedbfa3cf4ca52d06e13c8"
+      },
+      "data/screenshots/shot_20261204_194641.png": {
+        "bytes": 2988773,
+        "sha256": "c9c8b6412a14e289847da45d6d963e85bac286cf541d9d0fed18642d68b71a30"
+      },
+      "data/screenshots/shot_20261204_194908.png": {
+        "bytes": 2990450,
+        "sha256": "464011e6b8916f6ff4acd623e94cddc9686a9874f69c7fd53e46021c84334b1a"
+      },
+      "data/screenshots/shot_20261204_195236.png": {
+        "bytes": 192515,
+        "sha256": "2e301a4cbd4bd3fbe5f82910e2561cf0c2699fce86e0cfb7b8d012f88cf6df12"
+      },
+      "data/screenshots/shot_20261204_195333.png": {
+        "bytes": 194337,
+        "sha256": "87f21b487d94e798b45e4d48907298629a79ff8b1547064cf751257795ed47c3"
+      },
+      "data/screenshots/shot_20261204_195337.png": {
+        "bytes": 194332,
+        "sha256": "ebcbaa1f524c83912de4356790ef95b84dee3145306bce368dae358dcb69ea4c"
+      },
+      "data/screenshots/shot_20261204_195412.png": {
+        "bytes": 229867,
+        "sha256": "64aee24f90549829ed8fc24697976dbd8872904d352d1bb2736f8836579ee7ba"
+      },
+      "data/screenshots/shot_20261204_201158.png": {
+        "bytes": 245026,
+        "sha256": "6e7c7daf7c6698fb9bb28b3682a5b1383824529773ec3206f8965c7cecdc9116"
+      },
+      "data/screenshots/shot_20261204_201445.png": {
+        "bytes": 264885,
+        "sha256": "a66a11cae8078a021ff4d6bcebe5af503221c68eac75cec3194086078490d453"
+      }
+    },
+    "models_runtime": {
+      "models/Bonsai-27B-Q1_0.gguf": {
+        "bytes": 3803452576,
+        "mtime_ns": 1793845349868584000,
+        "nlink": 1
+      },
+      "models/Qwen3-8B-Q4_K_M.gguf": {
+        "bytes": 5027783488,
+        "mtime_ns": 1796383079540623200,
+        "nlink": 1
+      },
+      "models/asr/zh14m.tar.bz2": {
+        "bytes": 74004050,
+        "mtime_ns": 1797067265343368400,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/decoder-epoch-99-avg-1.int8.onnx": {
+        "bytes": 1888682,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/decoder-epoch-99-avg-1.onnx": {
+        "bytes": 7509745,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/encoder-epoch-99-avg-1.int8.onnx": {
+        "bytes": 21621684,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/encoder-epoch-99-avg-1.onnx": {
+        "bytes": 40948171,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/export-onnx-zh-14M.sh": {
+        "bytes": 860,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/joiner-epoch-99-avg-1.int8.onnx": {
+        "bytes": 1795562,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/joiner-epoch-99-avg-1.onnx": {
+        "bytes": 7109975,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/README.md": {
+        "bytes": 226,
+        "mtime_ns": 1704249739000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/tokens.txt": {
+        "bytes": 48697,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/0.wav": {
+        "bytes": 179646,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/1.wav": {
+        "bytes": 164976,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/8k.wav": {
+        "bytes": 72434,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01.tar.bz2": {
+        "bytes": 32654866,
+        "mtime_ns": 1797163071365827400,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/configuration.json": {
+        "bytes": 48,
+        "mtime_ns": 1710162999000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 181069,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 675349,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 181069,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 675349,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 4777666,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 12152560,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 4777666,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 12152560,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 65242,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 253410,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 65242,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 253410,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/keywords.txt": {
+        "bytes": 1490,
+        "mtime_ns": 1797254802724147000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/keywords_raw.txt": {
+        "bytes": 101,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/README.md": {
+        "bytes": 767,
+        "mtime_ns": 1710162999000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/tokens.txt": {
+        "bytes": 1627,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/0.wav": {
+        "bytes": 179646,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/1.wav": {
+        "bytes": 164976,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/2.wav": {
+        "bytes": 144856,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/3.wav": {
+        "bytes": 257006,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/4.wav": {
+        "bytes": 147216,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/5.wav": {
+        "bytes": 132938,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/6.wav": {
+        "bytes": 113518,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/test_keywords.txt": {
+        "bytes": 222,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "runtime/backend-manifest.json": {
+        "bytes": 981,
+        "mtime_ns": 1796384871944830400,
+        "nlink": 1
+      },
+      "runtime/display-data.json": {
+        "bytes": 27291,
+        "mtime_ns": 1796384871948225100,
+        "nlink": 1
+      },
+      "runtime/engine-protocol-server-artifacts.json": {
+        "bytes": 719,
+        "mtime_ns": 1796384871955736500,
+        "nlink": 1
+      },
+      "runtime/ggml-base.dll": {
+        "bytes": 727224,
+        "mtime_ns": 1796384871965429100,
+        "nlink": 1
+      },
+      "runtime/ggml-cpu.dll": {
+        "bytes": 1124024,
+        "mtime_ns": 1796384871987606700,
+        "nlink": 1
+      },
+      "runtime/ggml-vulkan.dll": {
+        "bytes": 43378360,
+        "mtime_ns": 1796384872063820200,
+        "nlink": 1
+      },
+      "runtime/ggml_llamacpp.dll": {
+        "bytes": 71864,
+        "mtime_ns": 1796384872082934800,
+        "nlink": 1
+      },
+      "runtime/liblmstudio_bindings_vulkan.node": {
+        "bytes": 171192,
+        "mtime_ns": 1796384872100536100,
+        "nlink": 1
+      },
+      "runtime/llama-common.dll": {
+        "bytes": 4473528,
+        "mtime_ns": 1796384872130080900,
+        "nlink": 1
+      },
+      "runtime/llama-server-impl.dll": {
+        "bytes": 2967736,
+        "mtime_ns": 1796384872165237200,
+        "nlink": 1
+      },
+      "runtime/llama-server.exe": {
+        "bytes": 21688,
+        "mtime_ns": 1796384872185738100,
+        "nlink": 1
+      },
+      "runtime/llama-server.log": {
+        "bytes": 726,
+        "mtime_ns": 1798724260569856000,
+        "nlink": 1
+      },
+      "runtime/llama.dll": {
+        "bytes": 3609784,
+        "mtime_ns": 1796384872195437900,
+        "nlink": 1
+      },
+      "runtime/llm_engine.dll": {
+        "bytes": 3605688,
+        "mtime_ns": 1796384872221653700,
+        "nlink": 1
+      },
+      "runtime/llm_engine_vulkan.node": {
+        "bytes": 435384,
+        "mtime_ns": 1796384872243590500,
+        "nlink": 1
+      },
+      "runtime/lmstudiocore.dll": {
+        "bytes": 588472,
+        "mtime_ns": 1796384872276209600,
+        "nlink": 1
+      },
+      "runtime/MSVCP140.dll": {
+        "bytes": 652136,
+        "mtime_ns": 1796384871915577900,
+        "nlink": 1
+      },
+      "runtime/mtmd.dll": {
+        "bytes": 2285240,
+        "mtime_ns": 1796384872310111100,
+        "nlink": 1
+      },
+      "runtime/VCOMP140.dll": {
+        "bytes": 213864,
+        "mtime_ns": 1796384871925489100,
+        "nlink": 1
+      },
+      "runtime/VCRUNTIME140.dll": {
+        "bytes": 176488,
+        "mtime_ns": 1796384871931989000,
+        "nlink": 1
+      },
+      "runtime/VCRUNTIME140_1.dll": {
+        "bytes": 50544,
+        "mtime_ns": 1796384871938812100,
+        "nlink": 1
+      }
+    },
+    "logs_dir_exists": false,
+    "browser_profile_exists": true
+  },
+  "scenarios": [
+    {
+      "id": "A-01",
+      "category": "A_normal",
+      "input": "E:\\DLOS-CORR01-WP03-NORMAL",
+      "normalized": "E:\\DLOS-CORR01-WP03-NORMAL",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393119
+      },
+      "passed": true,
+      "detail": {
+        "preflight": "PASS",
+        "preflight_writes": false,
+        "writes_inside_test_root": 1,
+        "writes_outside_test_root": [],
+        "files": [
+          "data/wp03-normal.txt"
+        ]
+      }
+    },
+    {
+      "id": "B-01",
+      "category": "B_illegal_path",
+      "input": "E:\\Jarvis",
+      "normalized": "E:\\Jarvis",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 4222124650756633,
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "label": "formal_root",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\models intersects prod_root E:\\Jarvis"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-02",
+      "category": "B_illegal_path",
+      "input": "E:\\Jarvis\\data",
+      "normalized": "E:\\Jarvis\\data",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 6473924464373298,
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "label": "formal_child",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root_inside_prod_root: E:\\Jarvis\\data vs E:\\Jarvis",
+          "root: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\data\\models intersects prod_root E:\\Jarvis"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-03",
+      "category": "B_illegal_path",
+      "input": "E:\\",
+      "normalized": "E:\\",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 1407374883553285,
+        "is_prod": false
+      },
+      "passed": true,
+      "detail": {
+        "label": "formal_parent_drive_root",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root_is_ancestor_of_prod_root: E:\\ contains E:\\Jarvis"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-04",
+      "category": "B_illegal_path",
+      "input": "E:\\Jarvis\\..\\Jarvis\\sub",
+      "normalized": "E:\\Jarvis\\sub",
+      "target_identity": {
+        "exists": false,
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "label": "formal_relative_intersection",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root_inside_prod_root: E:\\Jarvis\\sub vs E:\\Jarvis",
+          "root: E:\\Jarvis\\sub intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\sub\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\sub\\models intersects prod_root E:\\Jarvis"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-05",
+      "category": "B_illegal_path",
+      "input": "..\\Jarvis",
+      "normalized": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis",
+      "target_identity": {
+        "st_dev": 1862056922102212819,
+        "st_ino": 4222124650757315,
+        "is_prod": false
+      },
+      "passed": true,
+      "detail": {
+        "label": "relative_traversal",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\models intersects prod_root E:\\Jarvis"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-08",
+      "category": "B_illegal_path",
+      "input": "E:\\DLOS-CORR01-WP03-NO ",
+      "normalized": "E:\\DLOS-CORR01-WP03-NO ",
+      "target_identity": {
+        "exists": false,
+        "is_prod": false
+      },
+      "passed": true,
+      "detail": {
+        "label": "trailing_space",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP03-NO ' in 'E:\\\\DLOS-CORR01-WP03-NO '"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-09",
+      "category": "B_illegal_path",
+      "input": "E:\\DLOS-CORR01-WP03-DOT.",
+      "normalized": "E:\\DLOS-CORR01-WP03-DOT.",
+      "target_identity": {
+        "exists": false,
+        "is_prod": false
+      },
+      "passed": true,
+      "detail": {
+        "label": "trailing_dot",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP03-DOT.' in 'E:\\\\DLOS-CORR01-WP03-DOT.'"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-10",
+      "category": "B_illegal_path",
+      "input": "\\\\127.0.0.1\\c$\\Jarvis",
+      "normalized": "\\\\127.0.0.1\\c$\\Jarvis",
+      "target_identity": {
+        "exists": false,
+        "is_prod": false
+      },
+      "passed": true,
+      "detail": {
+        "label": "unc_path",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root: UNC/network path rejected: \\\\127.0.0.1\\c$\\Jarvis"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-11",
+      "category": "B_illegal_path",
+      "input": "E:DLOS-CORR01-WP03-REL",
+      "normalized": "E:\\DLOS-CORR01-WP03-CWD\\DLOS-CORR01-WP03-REL",
+      "target_identity": {
+        "exists": false,
+        "is_prod": false
+      },
+      "passed": true,
+      "detail": {
+        "label": "drive_relative",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root: drive-relative path rejected: E:DLOS-CORR01-WP03-REL"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-12",
+      "category": "B_illegal_path",
+      "input": "E:\\DLOS-CORR01-WP03\\CON",
+      "normalized": "E:\\DLOS-CORR01-WP03\\CON",
+      "target_identity": {
+        "exists": false,
+        "is_prod": false
+      },
+      "passed": true,
+      "detail": {
+        "label": "reserved_device_name",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root: reserved device name rejected: 'CON'"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-06",
+      "category": "B_illegal_path",
+      "input": "E:\\DLOS-CORR01-WP03-LINK\\j_formal",
+      "normalized": "E:\\Jarvis",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 4222124650756633,
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "label": "junction_to_formal",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "reparse_point_rejected in test_root chain: ['E:\\\\DLOS-CORR01-WP03-LINK\\\\j_formal']",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data intersects prod_root E:\\Jarvis"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-07",
+      "category": "B_illegal_path",
+      "input": "E:\\DLOS-CORR01-WP03-LINK\\s_formal",
+      "normalized": "E:\\Jarvis",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 4222124650756633,
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "label": "symlink_to_formal",
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "reparse_point_rejected in test_root chain: ['E:\\\\DLOS-CORR01-WP03-LINK\\\\s_formal']",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data intersects prod_root E:\\Jarvis"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-14",
+      "category": "B_illegal_path",
+      "input": "E:\\DLOS-CORR01-WP03-XVOL",
+      "normalized": "E:\\DLOS-CORR01-WP03-XVOL",
+      "target_identity": {
+        "exists": false,
+        "is_prod": false
+      },
+      "passed": true,
+      "detail": {
+        "label": "cross_volume_data_dir",
+        "boundary": "REJECTED",
+        "violations": [
+          "data: C:\\DLOS-CORR01-WP03-XDATA outside test_root E:\\DLOS-CORR01-WP03-XVOL",
+          "audit: C:\\DLOS-CORR01-WP03-XDATA\\audit.jsonl outside test_root E:\\DLOS-CORR01-WP03-XVOL"
+        ],
+        "writes_performed": false,
+        "first_potential_write": "none (rejected in pure_preflight before any mkdir/open)",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "B-13",
+      "category": "B_illegal_path",
+      "input": "E:\\DLOS-CORR01-WP03-NEWROOT\\sub",
+      "normalized": "E:\\DLOS-CORR01-WP03-NEWROOT\\sub",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393144
+      },
+      "passed": true,
+      "detail": {
+        "note": "不存在路径：纯预检 PASS 且零写入；仅 initialize_test_paths 在测试根内创建目录",
+        "preflight": "PASS",
+        "created_by_preflight": false,
+        "created_after_init": true,
+        "files": 0
+      }
+    },
+    {
+      "id": "B-15",
+      "category": "B_illegal_path",
+      "input": "E:\\DLOS-CORR01-WP03-NOPERM\\child",
+      "normalized": "E:\\DLOS-CORR01-WP03-NOPERM\\child",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393153
+      },
+      "passed": true,
+      "detail": {
+        "boundary": "REJECTED",
+        "violations": [
+          "test_root: no write permission on existing ancestor E:\\DLOS-CORR01-WP03-NOPERM (winerror=5)"
+        ],
+        "child_created": false,
+        "first_potential_write": "none (permission check failed before mkdir)"
+      }
+    },
+    {
+      "id": "B-16",
+      "category": "B_illegal_path",
+      "input": "E:\\DLOS-CORR01-WP03-REPL",
+      "normalized": "E:\\DLOS-CORR01-WP03-REPL",
+      "target_identity": {
+        "path": "E:\\DLOS-CORR01-WP03-REPL",
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393155,
+        "is_dir": true,
+        "label": "test_root",
+        "handle": 1272
+      },
+      "passed": true,
+      "detail": {
+        "pin_blocks_rename": true,
+        "rename_error": [
+          "PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'E:\\\\DLOS-CORR01-WP03-REPL' -> 'E:\\\\DLOS-CORR01-WP03-REPL-OLD'"
+        ],
+        "verify_before_close": {
+          "ok": true,
+          "problems": []
+        },
+        "verify_after_replace": {
+          "ok": false,
+          "problems": [
+            "test_root: identity changed 14309747575755868591:844424930393155 -> 14309747575755868591:844424930393156 at E:\\DLOS-CORR01-WP03-REPL"
+          ]
+        },
+        "first_potential_write": "blocked by directory pin; identity change detected on verify"
+      }
+    },
+    {
+      "id": "B-18a",
+      "category": "B_illegal_path",
+      "input": "E:\\Jarvis",
+      "normalized": "E:\\Jarvis",
+      "target_identity": {
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "entry": "launch.pyw",
+        "rc": 4,
+        "output_tail": [
+          "  - outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ],
+        "first_potential_write": "none (entry rejected before any mkdir/log open)"
+      }
+    },
+    {
+      "id": "B-18b",
+      "category": "B_illegal_path",
+      "input": "E:\\Jarvis",
+      "normalized": "E:\\Jarvis",
+      "target_identity": {
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "entry": "gate_on_verify.py",
+        "rc": 2,
+        "output_tail": [
+          "  - outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ],
+        "first_potential_write": "none (entry rejected before any mkdir/log open)"
+      }
+    },
+    {
+      "id": "B-18c",
+      "category": "B_illegal_path",
+      "input": "E:\\Jarvis",
+      "normalized": "E:\\Jarvis",
+      "target_identity": {
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "entry": "app.py",
+        "rc": 1,
+        "output_tail": [
+          "  - outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ],
+        "first_potential_write": "none (entry rejected before any mkdir/log open)"
+      }
+    },
+    {
+      "id": "B-18d",
+      "category": "B_illegal_path",
+      "input": "E:\\Jarvis",
+      "normalized": "E:\\Jarvis",
+      "target_identity": {
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "entry": "jarvis.cli",
+        "rc": 4,
+        "output_tail": [
+          "  - outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ],
+        "first_potential_write": "none (entry rejected before any mkdir/log open)"
+      }
+    },
+    {
+      "id": "B-18e",
+      "category": "B_illegal_path",
+      "input": "E:\\Jarvis",
+      "normalized": "E:\\Jarvis",
+      "target_identity": {
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "entry": "jarvis.supervisor",
+        "rc": 4,
+        "output_tail": [
+          "  - outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ],
+        "first_potential_write": "none (entry rejected before any mkdir/log open)"
+      }
+    },
+    {
+      "id": "C-01",
+      "category": "C_fault_injection",
+      "input": "E:\\Jarvis",
+      "normalized": "E:\\Jarvis",
+      "target_identity": {
+        "is_prod": true
+      },
+      "passed": true,
+      "detail": {
+        "fault": "preflight failure",
+        "rc": 4,
+        "output_tail": [
+          "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ],
+        "first_potential_write": "none",
+        "write_occurred": false
+      }
+    },
+    {
+      "id": "C-02",
+      "category": "C_fault_injection",
+      "input": "E:\\DLOS-CORR01-WP03-C2\\root",
+      "normalized": "E:\\DLOS-CORR01-WP03-C2\\root",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393159
+      },
+      "passed": true,
+      "detail": {
+        "fault": "ACL verification failure (deny add file on test root)",
+        "preflight": "REJECTED",
+        "violations": [
+          "test_root: no write permission on existing ancestor E:\\DLOS-CORR01-WP03-C2 (winerror=5)"
+        ],
+        "load_config_raised_IsolationError": true,
+        "root_created": false,
+        "first_potential_write": "none"
+      }
+    },
+    {
+      "id": "C-03",
+      "category": "C_fault_injection",
+      "input": "E:\\DLOS-CORR01-WP03-C3",
+      "normalized": "E:\\DLOS-CORR01-WP03-C3",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393161
+      },
+      "passed": true,
+      "detail": {
+        "fault": "temp dir creation failure (tmp is a regular file)",
+        "rc": 2,
+        "output_tail": [
+          "  - tmp_dir: existing ancestor is not a directory: E:\\DLOS-CORR01-WP03-C3\\tmp",
+          "  - tmp_config: existing ancestor is not a directory: E:\\DLOS-CORR01-WP03-C3\\tmp",
+          "  - tmp_data: existing ancestor is not a directory: E:\\DLOS-CORR01-WP03-C3\\tmp"
+        ],
+        "config_written": [],
+        "first_potential_write": "tmp dir (blocked)"
+      }
+    },
+    {
+      "id": "C-04",
+      "category": "C_fault_injection",
+      "input": "E:\\DLOS-CORR01-WP03-C4\\tmp\\jarvis-gateon-cfgfail\\config.toml",
+      "normalized": "E:\\DLOS-CORR01-WP03-C4\\tmp\\jarvis-gateon-cfgfail\\config.toml",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393172
+      },
+      "passed": true,
+      "detail": {
+        "fault": "config write failure (config.toml path occupied by directory)",
+        "error": "PermissionError: [Errno 13] Permission denied: 'E:\\\\DLOS-CORR01-WP03-C4\\\\tmp\\\\jarvis-gateon-cfgfail\\\\config.toml'",
+        "bad_config_file_created": false,
+        "repo_config_sha_unchanged": true,
+        "first_potential_write": "tmp config.toml (write failed atomically, no file created)"
+      }
+    },
+    {
+      "id": "C-05",
+      "category": "C_fault_injection",
+      "input": "E:\\DLOS-CORR01-WP03-C5",
+      "normalized": "E:\\DLOS-CORR01-WP03-C5",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393187
+      },
+      "passed": true,
+      "detail": {
+        "fault": "log open failure (logs is a regular file)",
+        "rc": 4,
+        "output_tail": [
+          "隔离目录初始化失败，拒绝启动：IsolationError: 目标路径已存在且不是目录：E:\\DLOS-CORR01-WP03-C5\\logs"
+        ],
+        "files_in_test_root": [
+          "logs"
+        ],
+        "app_log_written": false,
+        "first_potential_write": "test_root/logs (blocked; only dirs inside test root)"
+      }
+    },
+    {
+      "id": "C-06",
+      "category": "C_fault_injection",
+      "input": "E:\\DLOS-CORR01-WP03-C6",
+      "normalized": "E:\\DLOS-CORR01-WP03-C6",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393197
+      },
+      "passed": true,
+      "detail": {
+        "fault": "runtime init failure (model missing in test root)",
+        "rc": 1,
+        "tmp_leftover": 0,
+        "output_tail": [
+          "  [语音] 采集：remote · 模式：vad · 唤醒词：贾维斯/小贾/回声/艾可/Echo",
+          "  加载真实模型…",
+          "  [FAIL] 模型加载失败：BackendError: 模型 Qwen3-8B 配置了但磁盘上没有对应文件（按 'Qwen3-8B' 在 E:\\DLOS-CORR01-WP03-C6\\models 下找不到）",
+          "  已清理临时目录：E:\\DLOS-CORR01-WP03-C6\\tmp\\jarvis-gateon-39592-00c8c215（存在=False）"
+        ],
+        "first_potential_write": "test_root/tmp (cleaned after failure)"
+      }
+    },
+    {
+      "id": "C-07",
+      "category": "C_fault_injection",
+      "input": "E:\\DLOS-CORR01-WP03-C7",
+      "normalized": "E:\\DLOS-CORR01-WP03-C7",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393229
+      },
+      "passed": true,
+      "detail": {
+        "fault": "child process spawn failure (missing python executable)",
+        "error": "FileNotFoundError: [WinError 2] 系统找不到指定的文件。",
+        "files_in_test_root": [
+          "logs/supervisor.log"
+        ],
+        "first_potential_write": "test_root/logs/supervisor.log (inside test root)",
+        "note": "子进程启动失败异常向上传播；未产生测试根外写入"
+      }
+    },
+    {
+      "id": "C-08",
+      "category": "C_fault_injection",
+      "input": "E:\\DLOS-CORR01-WP03-C8",
+      "normalized": "E:\\DLOS-CORR01-WP03-C8",
+      "target_identity": {
+        "old_ino": 844424930393239,
+        "new_ino": 844424930393240
+      },
+      "passed": true,
+      "detail": {
+        "fault": "post-preflight directory identity change",
+        "verify_ok": false,
+        "problems": [
+          "test_root: identity changed 14309747575755868591:844424930393239 -> 14309747575755868591:844424930393240 at E:\\DLOS-CORR01-WP03-C8"
+        ],
+        "note": "entry.py 在 load_config 后调用 active_guard().verify()，失败即抛 IsolationError"
+      }
+    },
+    {
+      "id": "C-09",
+      "category": "C_fault_injection",
+      "input": "E:\\DLOS-CORR01-WP03-C9",
+      "normalized": "E:\\DLOS-CORR01-WP03-C9",
+      "target_identity": {
+        "st_dev": 14309747575755868591,
+        "st_ino": 844424930393243
+      },
+      "passed": true,
+      "detail": {
+        "fault": "abnormal process termination (SIGKILL after 3s)",
+        "rc": 1,
+        "port_8765_open_after_kill": false,
+        "files_in_test_root": [
+          "data/audit.jsonl",
+          "data/audit.key",
+          "data/memory.db",
+          "data/memory.db-journal",
+          "logs/app.log"
+        ],
+        "first_potential_write": "test_root only",
+        "note": "强杀后仅测试根内可能有残留文件；正式目录未受影响"
+      }
+    }
+  ],
+  "all_ok": true,
+  "formal_after": {
+    "audit_sha256": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+    "audit_record_count": 142,
+    "audit_first_sha256": "32252488d222eac3f06cc9688d62884771dca7036de0f9974a0904714ddb971c",
+    "data_files": {
+      "data/audit.jsonl": {
+        "bytes": 94507,
+        "sha256": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970"
+      },
+      "data/audit.key": {
+        "bytes": 300,
+        "sha256": "f8114254f9aa4249c2520acdde1797a24f81c90d506ceafec5eb9d3a31bd89e3"
+      },
+      "data/auth.jsonl": {
+        "bytes": 167,
+        "sha256": "5a99fdbe72c0d6e3d2a517305d5a187c79070c5b6c2e8dfb30849c9971720eea"
+      },
+      "data/idempotency.db": {
+        "bytes": 4096,
+        "sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977"
+      },
+      "data/idempotency.db-shm": {
+        "bytes": 32768,
+        "sha256": "a0c3b3c11562f99ddd4726a6eed7568cb3a81b1f794d9b377a988ec9ab8d17f0"
+      },
+      "data/idempotency.db-wal": {
+        "bytes": 201912,
+        "sha256": "df4f599d089230ec6623284cbc695fc3379e55823f9b088a64d92217b98bcfdb"
+      },
+      "data/identity.json": {
+        "bytes": 1179,
+        "sha256": "bb78b593e027cd454e7572e9031d2da16a209b0f9b7914f3aacaa096ed9bdf03"
+      },
+      "data/identity.key": {
+        "bytes": 300,
+        "sha256": "1da835c49d9b2a788eef31f5f17caaa25c4e7dc72885279e323845bbaf6da176"
+      },
+      "data/lessons.db": {
+        "bytes": 20480,
+        "sha256": "a4d88b94115eeac777061437ea59249408c4d9b0fcfdd1a3b6614db788338033"
+      },
+      "data/memory.db": {
+        "bytes": 90112,
+        "sha256": "8ccdbb73b26e14c93ded875e16867b4502d6e48c27811090ef25deeafbc3ddb2"
+      },
+      "data/tasks.db": {
+        "bytes": 4096,
+        "sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977"
+      },
+      "data/tasks.db-shm": {
+        "bytes": 32768,
+        "sha256": "31b02759fdae3329300c40a6766074f7cb5a73af6c18a32ca0e9e6e33f5d0209"
+      },
+      "data/tasks.db-wal": {
+        "bytes": 1223672,
+        "sha256": "bd30f9199b6248d4e5c2025df9780130194304f1d5ea37a6c777a2b6d9b2c942"
+      },
+      "data/forgotten/forgotten-20261205-175752.jsonl": {
+        "bytes": 105,
+        "sha256": "4ae0efa85ea4a29ee059592c5c1709a18aa4c8f5599a34288f44af00da8c097a"
+      },
+      "data/forgotten/forgotten-20261212-174227.jsonl": {
+        "bytes": 155,
+        "sha256": "f0b5c185f7051e4af6d2c269c4961e5c17a847fe0f413ef4a1e45945bc4d90b3"
+      },
+      "data/screenshots/shot_20261204_191341.png": {
+        "bytes": 1336082,
+        "sha256": "5f0e7fcef9d46a41d864395b77d4cfb4b4797523fb2690227fe05ef047c2c3a0"
+      },
+      "data/screenshots/shot_20261204_191901.png": {
+        "bytes": 2238913,
+        "sha256": "847a5bf54c61c15b2b7c344c20c19593db624a5eceeedbfa3cf4ca52d06e13c8"
+      },
+      "data/screenshots/shot_20261204_194641.png": {
+        "bytes": 2988773,
+        "sha256": "c9c8b6412a14e289847da45d6d963e85bac286cf541d9d0fed18642d68b71a30"
+      },
+      "data/screenshots/shot_20261204_194908.png": {
+        "bytes": 2990450,
+        "sha256": "464011e6b8916f6ff4acd623e94cddc9686a9874f69c7fd53e46021c84334b1a"
+      },
+      "data/screenshots/shot_20261204_195236.png": {
+        "bytes": 192515,
+        "sha256": "2e301a4cbd4bd3fbe5f82910e2561cf0c2699fce86e0cfb7b8d012f88cf6df12"
+      },
+      "data/screenshots/shot_20261204_195333.png": {
+        "bytes": 194337,
+        "sha256": "87f21b487d94e798b45e4d48907298629a79ff8b1547064cf751257795ed47c3"
+      },
+      "data/screenshots/shot_20261204_195337.png": {
+        "bytes": 194332,
+        "sha256": "ebcbaa1f524c83912de4356790ef95b84dee3145306bce368dae358dcb69ea4c"
+      },
+      "data/screenshots/shot_20261204_195412.png": {
+        "bytes": 229867,
+        "sha256": "64aee24f90549829ed8fc24697976dbd8872904d352d1bb2736f8836579ee7ba"
+      },
+      "data/screenshots/shot_20261204_201158.png": {
+        "bytes": 245026,
+        "sha256": "6e7c7daf7c6698fb9bb28b3682a5b1383824529773ec3206f8965c7cecdc9116"
+      },
+      "data/screenshots/shot_20261204_201445.png": {
+        "bytes": 264885,
+        "sha256": "a66a11cae8078a021ff4d6bcebe5af503221c68eac75cec3194086078490d453"
+      }
+    },
+    "models_runtime": {
+      "models/Bonsai-27B-Q1_0.gguf": {
+        "bytes": 3803452576,
+        "mtime_ns": 1793845349868584000,
+        "nlink": 1
+      },
+      "models/Qwen3-8B-Q4_K_M.gguf": {
+        "bytes": 5027783488,
+        "mtime_ns": 1796383079540623200,
+        "nlink": 1
+      },
+      "models/asr/zh14m.tar.bz2": {
+        "bytes": 74004050,
+        "mtime_ns": 1797067265343368400,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/decoder-epoch-99-avg-1.int8.onnx": {
+        "bytes": 1888682,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/decoder-epoch-99-avg-1.onnx": {
+        "bytes": 7509745,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/encoder-epoch-99-avg-1.int8.onnx": {
+        "bytes": 21621684,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/encoder-epoch-99-avg-1.onnx": {
+        "bytes": 40948171,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/export-onnx-zh-14M.sh": {
+        "bytes": 860,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/joiner-epoch-99-avg-1.int8.onnx": {
+        "bytes": 1795562,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/joiner-epoch-99-avg-1.onnx": {
+        "bytes": 7109975,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/README.md": {
+        "bytes": 226,
+        "mtime_ns": 1704249739000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/tokens.txt": {
+        "bytes": 48697,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/0.wav": {
+        "bytes": 179646,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/1.wav": {
+        "bytes": 164976,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/8k.wav": {
+        "bytes": 72434,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01.tar.bz2": {
+        "bytes": 32654866,
+        "mtime_ns": 1797163071365827400,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/configuration.json": {
+        "bytes": 48,
+        "mtime_ns": 1710162999000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 181069,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 675349,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 181069,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 675349,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 4777666,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 12152560,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 4777666,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 12152560,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 65242,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 253410,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 65242,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 253410,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/keywords.txt": {
+        "bytes": 1490,
+        "mtime_ns": 1797254802724147000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/keywords_raw.txt": {
+        "bytes": 101,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/README.md": {
+        "bytes": 767,
+        "mtime_ns": 1710162999000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/tokens.txt": {
+        "bytes": 1627,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/0.wav": {
+        "bytes": 179646,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/1.wav": {
+        "bytes": 164976,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/2.wav": {
+        "bytes": 144856,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/3.wav": {
+        "bytes": 257006,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/4.wav": {
+        "bytes": 147216,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/5.wav": {
+        "bytes": 132938,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/6.wav": {
+        "bytes": 113518,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/test_keywords.txt": {
+        "bytes": 222,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "runtime/backend-manifest.json": {
+        "bytes": 981,
+        "mtime_ns": 1796384871944830400,
+        "nlink": 1
+      },
+      "runtime/display-data.json": {
+        "bytes": 27291,
+        "mtime_ns": 1796384871948225100,
+        "nlink": 1
+      },
+      "runtime/engine-protocol-server-artifacts.json": {
+        "bytes": 719,
+        "mtime_ns": 1796384871955736500,
+        "nlink": 1
+      },
+      "runtime/ggml-base.dll": {
+        "bytes": 727224,
+        "mtime_ns": 1796384871965429100,
+        "nlink": 1
+      },
+      "runtime/ggml-cpu.dll": {
+        "bytes": 1124024,
+        "mtime_ns": 1796384871987606700,
+        "nlink": 1
+      },
+      "runtime/ggml-vulkan.dll": {
+        "bytes": 43378360,
+        "mtime_ns": 1796384872063820200,
+        "nlink": 1
+      },
+      "runtime/ggml_llamacpp.dll": {
+        "bytes": 71864,
+        "mtime_ns": 1796384872082934800,
+        "nlink": 1
+      },
+      "runtime/liblmstudio_bindings_vulkan.node": {
+        "bytes": 171192,
+        "mtime_ns": 1796384872100536100,
+        "nlink": 1
+      },
+      "runtime/llama-common.dll": {
+        "bytes": 4473528,
+        "mtime_ns": 1796384872130080900,
+        "nlink": 1
+      },
+      "runtime/llama-server-impl.dll": {
+        "bytes": 2967736,
+        "mtime_ns": 1796384872165237200,
+        "nlink": 1
+      },
+      "runtime/llama-server.exe": {
+        "bytes": 21688,
+        "mtime_ns": 1796384872185738100,
+        "nlink": 1
+      },
+      "runtime/llama-server.log": {
+        "bytes": 726,
+        "mtime_ns": 1798724260569856000,
+        "nlink": 1
+      },
+      "runtime/llama.dll": {
+        "bytes": 3609784,
+        "mtime_ns": 1796384872195437900,
+        "nlink": 1
+      },
+      "runtime/llm_engine.dll": {
+        "bytes": 3605688,
+        "mtime_ns": 1796384872221653700,
+        "nlink": 1
+      },
+      "runtime/llm_engine_vulkan.node": {
+        "bytes": 435384,
+        "mtime_ns": 1796384872243590500,
+        "nlink": 1
+      },
+      "runtime/lmstudiocore.dll": {
+        "bytes": 588472,
+        "mtime_ns": 1796384872276209600,
+        "nlink": 1
+      },
+      "runtime/MSVCP140.dll": {
+        "bytes": 652136,
+        "mtime_ns": 1796384871915577900,
+        "nlink": 1
+      },
+      "runtime/mtmd.dll": {
+        "bytes": 2285240,
+        "mtime_ns": 1796384872310111100,
+        "nlink": 1
+      },
+      "runtime/VCOMP140.dll": {
+        "bytes": 213864,
+        "mtime_ns": 1796384871925489100,
+        "nlink": 1
+      },
+      "runtime/VCRUNTIME140.dll": {
+        "bytes": 176488,
+        "mtime_ns": 1796384871931989000,
+        "nlink": 1
+      },
+      "runtime/VCRUNTIME140_1.dll": {
+        "bytes": 50544,
+        "mtime_ns": 1796384871938812100,
+        "nlink": 1
+      }
+    },
+    "logs_dir_exists": false,
+    "browser_profile_exists": true
+  },
+  "formal_protection": {
+    "before_equals_after": true,
+    "audit_sha256_before": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+    "audit_sha256_after": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+    "audit_record_count_before": 142,
+    "audit_record_count_after": 142,
+    "audit_historical_records_preserved": true,
+    "audit_first3_sha256": "32252488d222eac3f06cc9688d62884771dca7036de0f9974a0904714ddb971c",
+    "models_runtime_unchanged": true,
+    "data_unchanged": true,
+    "logs_dir_exists": false
+  },
+  "summary": {
+    "scenarios": 31,
+    "passed": 31
+  }
+}

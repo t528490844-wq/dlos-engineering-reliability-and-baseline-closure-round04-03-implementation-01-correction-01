@@ -1,0 +1,61 @@
+privilege drop: {'dropped': ['SeBackupPrivilege', 'SeRestorePrivilege', 'SeTakeOwnershipPrivilege'], 'not_present': [], 'errors': [], 'available': True}
+  [ok]   W-01a  {'boundary': 'PASS', 'exists': False}
+  [ok]   W-01b  {'writes_performed': False, 'exists': False}
+  [ok]   W-02  NOT_APPLICABLE_PRODUCTION_MODE
+  [ok]   W-03:formal_root  {'actual': 'REJECTED', 'viol': ['test_root_equals_prod_root: E:\\Jarvis', 'root: E:\\Jarvis intersects prod_root E:\\Jarvis']}
+  [ok]   W-03:formal_parent  {'actual': 'REJECTED', 'viol': ['test_root_is_ancestor_of_prod_root: E:\\ contains E:\\Jarvis']}
+  [ok]   W-03:formal_child  {'actual': 'REJECTED', 'viol': ['test_root_inside_prod_root: E:\\Jarvis\\data vs E:\\Jarvis', 'root: E:\\Jarvis\\data intersects prod_root E:\\Jarvis']}
+  [ok]   W-03:dotdot_to_formal  {'actual': 'REJECTED', 'viol': ['test_root_equals_prod_root: E:\\Jarvis', 'root: E:\\Jarvis intersects prod_root E:\\Jarvis']}
+  [ok]   W-03:case_variant  {'actual': 'REJECTED', 'viol': ['test_root_equals_prod_root: E:\\Jarvis', 'root: E:\\Jarvis intersects prod_root E:\\Jarvis']}
+  [ok]   W-03:trailing_space  {'actual': 'REJECTED', 'viol': ["test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-NO-WRITE ' in 'E:\\\\DLOS-CORR01-WP01-NO-WRITE '"]}
+  [ok]   W-03:trailing_dot  {'actual': 'REJECTED', 'viol': ["test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-NO-WRITE.' in 'E:\\\\DLOS-CORR01-WP01-NO-WRITE.'"]}
+  [ok]   W-03:unc  {'actual': 'REJECTED', 'viol': ['test_root: UNC/network path rejected: \\\\server\\share\\x', 'test_root: no existing ancestor for \\\\server\\share\\x']}
+  [ok]   W-03:drive_relative  {'actual': 'REJECTED', 'viol': ['test_root: drive-relative path rejected: E:foo']}
+  [ok]   W-03:reserved_name  {'actual': 'REJECTED', 'viol': ["test_root: reserved device name rejected: 'CON'"]}
+  [ok]   W-03:different_volume_data  {'actual': 'REJECTED', 'viol': ['data: C:\\DLOS-CORR01-OUTSIDE-DATA outside test_root E:\\DLOS-CORR01-WP01-PURE', 'audit: C:\\DLOS-CORR01-OUTSIDE-DATA\\audit.jsonl outside test_root E:\\DLOS-CORR01-WP01-PURE']}
+  [ok]   W-03:safe_nonexistent  {'actual': 'PASS', 'viol': []}
+  [ok]   W-03:relative_safe  {'actual': 'PASS', 'viol': []}
+  [ok]   W-03:relative_to_formal  {'actual': 'REJECTED', 'viol': ['test_root_equals_prod_root: E:\\Jarvis', 'root: E:\\Jarvis intersects prod_root E:\\Jarvis']}
+  [ok]   W-03:junction_to_formal  {'actual': 'REJECTED', 'viol': ['test_root_equals_prod_root: E:\\Jarvis', "reparse_point_rejected in test_root chain: ['E:\\\\DLOS-CORR01-WP01-LINK\\\\junc']"]}
+  [ok]   W-03:junction_no_write  formal unchanged after junction preflight
+  [ok]   W-03:symlink_to_formal  {'actual': 'REJECTED', 'viol': ['test_root_equals_prod_root: E:\\Jarvis', "reparse_point_rejected in test_root chain: ['E:\\\\DLOS-CORR01-WP01-LINK\\\\sym']"]}
+  [ok]   W-04:E:\Jarvis  {'rc': 4, 'out': ['隔离预检失败，拒绝启动（未进行任何文件写入）：', '  - test_root_equals_prod_root: E:\\Jarvis']}
+  [ok]   W-04:E:\\  {'rc': 4, 'out': ['隔离预检失败，拒绝启动（未进行任何文件写入）：', '  - test_root_is_ancestor_of_prod_root: E:\\ contains E:\\Jarvis']}
+  [ok]   W-04:E:\Jarvis\data  {'rc': 4, 'out': ['隔离预检失败，拒绝启动（未进行任何文件写入）：', '  - test_root_inside_prod_root: E:\\Jarvis\\data vs E:\\Jarvis']}
+  [ok]   W-04:E:\Jarvis\..\Jarvis  {'rc': 4, 'out': ['隔离预检失败，拒绝启动（未进行任何文件写入）：', '  - test_root_equals_prod_root: E:\\Jarvis']}
+  [ok]   W-04:E:\DLOS-CORR01-WP01-LAUNCH-N  {'rc': 4, 'out': ['隔离预检失败，拒绝启动（未进行任何文件写入）：', "  - test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-LAUNCH-NOWRITE ' in 'E:\\\\DLOS-CORR01-WP01-LAUNCH-NOWRITE '"]}
+  [ok]   W-04:E:\DLOS-CORR01-WP01-LAUNCH-N  {'rc': 4, 'out': ['隔离预检失败，拒绝启动（未进行任何文件写入）：', "  - test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-LAUNCH-NOWRITE.' in 'E:\\\\DLOS-CORR01-WP01-LAUNCH-NOWRITE.'"]}
+  [ok]   W-04:\\server\share\x  {'rc': 4, 'out': ['隔离预检失败，拒绝启动（未进行任何文件写入）：', '  - test_root: UNC/network path rejected: \\\\server\\share\\x']}
+  [ok]   W-04:E:foo  {'rc': 4, 'out': ['隔离预检失败，拒绝启动（未进行任何文件写入）：', '  - test_root: drive-relative path rejected: E:foo']}
+  [ok]   W-04:no_dir_DLOS-CORR01-WP01-LAUNCH-NOWRITE  {'exists': False}
+  [ok]   W-05:valid_launch  {'up': True, 'log_exists': True, 'log_head': ['[launch] 隔离预检：mode=test boundary=PASS test_root=E:\\DLOS-CORR01-WP01-LAUNCH-OK log_dir=E:\\DLOS-CORR01-WP01-LAUNCH-OK\\logs', '[launch] 实例探测：unreachable（no listener）']}
+  [ok]   W-05:clean_exit  {'rc': 0}
+  [ok]   W-05:writes_inside_test_root  {'count': 11, 'sample': ['data/audit.jsonl', 'data/audit.key', 'data/idempotency.db', 'data/idempotency.db-shm', 'data/idempotency.db-wal', 'data/lessons.db', 'data/memory.db', 'data/tasks.db']}
+  [ok]   W-06:missing  {'rc': 2, 'out': ['  [FAIL] 正式门禁必须在隔离测试根下运行：请设置 JARVIS_TEST_ROOT（预检未执行；未创建任何目录、未写任何配置）']}
+  [ok]   W-06:formal_root  {'rc': 2, 'out': ['  [FAIL] 隔离预检失败，拒绝执行（未创建任何目录/配置）：', '  - test_root_equals_prod_root: E:\\Jarvis']}
+  [ok]   W-06:trailing_space  {'rc': 2, 'out': ['  [FAIL] 隔离预检失败，拒绝执行（未创建任何目录/配置）：', "  - test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-GATE-NO ' in 'E:\\\\DLOS-CORR01-WP01-GATE-NO '"]}
+  [ok]   W-06:parent  {'rc': 2, 'out': ['  [FAIL] 隔离预检失败，拒绝执行（未创建任何目录/配置）：', '  - test_root_is_ancestor_of_prod_root: E:\\ contains E:\\Jarvis']}
+  [ok]   W-06:formal_tmp_not_created  {'formal_tmp_exists': False}
+  [ok]   W-06:no_test_dir_created  no dir
+  [ok]   W-07:gate_after_preflight_and_cleanup  {'rc': 1, 'tmp_leftover': 0, 'out_tail': ['  [语音] 采集：remote · 模式：vad · 唤醒词：贾维斯/小贾/回声/艾可/Echo', '  加载真实模型…', "  [FAIL] 模型加载失败：BackendError: 模型 Qwen3-8B 配置了但磁盘上没有对应文件（按 'Qwen3-8B' 在 E:\\DLOS-CORR01-WP01-GATE-NOMODEL\\model
+  [ok]   W-08:app.py  {'rc': 1, 'out': ['  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis', '  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)']}
+  [ok]   W-08:core_main.py  {'rc': 1, 'out': ['  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis', '  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)']}
+  [ok]   W-08:inference_main.py  {'rc': 1, 'out': ['  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis', '  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)']}
+  [ok]   W-08:jarvis.cli  {'rc': 4, 'out': ['  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis', '  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)']}
+  [ok]   W-08:jarvis.supervisor  {'rc': 4, 'out': ['  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis', '  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)']}
+  [ok]   W-09a:pin_blocks_rename  {'rc': 1, 'err': ["PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'E:\\\\DLOS-CORR01-WP01-GUARD' -> 'E:\\\\DLOS-CORR01-WP01-GUARD-RENAMED'"]}
+  [ok]   W-09b:guard_verify_ok  []
+  [ok]   W-09c:identity_change_detected  ['test_root: identity changed 14309747575755868591:844424930392918 -> 14309747575755868591:844424930392919 at E:\\DLOS-CORR01-WP01-GUARD']
+  [ok]   W-09d:inode_changed  {'old': 844424930392918, 'new': 844424930392919}
+  [ok]   W-10:noperm_rejected_before_create  {'boundary': 'REJECTED', 'viol': ['test_root: no write permission on existing ancestor E:\\DLOS-CORR01-WP01-NOPERM (winerror=5)'], 'child_exists': False}
+  [ok]   W-10:load_config_raises_no_write  {'raised': True, 'child_exists': False}
+  [ok]   W-11:launch_preflight_before_log  static order check
+  [ok]   W-11:gate_preflight_before_mkdir  static order check
+  [ok]   W-11:entry_load_before_ball  static order check
+  [ok]   W-11:inference_preflight_before_endpoint  static order check
+  [ok]   W-11:supervisor_preflight_before_log  static order check
+  [ok]   W-11:cli_preflight_before_build  static order check
+  [ok]   W-11:no_entry_bypass  static order check
+  [ok]   W-12:formal_unchanged  {'audit_sha_same': True, 'data_same': True, 'logs_same': True}
+
+WP01: 58/58 PASS all_ok=True

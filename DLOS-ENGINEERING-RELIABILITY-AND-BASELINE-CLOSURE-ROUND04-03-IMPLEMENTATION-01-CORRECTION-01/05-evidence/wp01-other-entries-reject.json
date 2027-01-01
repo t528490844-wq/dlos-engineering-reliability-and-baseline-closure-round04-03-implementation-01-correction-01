@@ -1,0 +1,52 @@
+[
+  {
+    "entry": "app.py",
+    "rc": 1,
+    "ok": true,
+    "output_tail": [
+      "  - outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+      "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+      "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+    ]
+  },
+  {
+    "entry": "core_main.py",
+    "rc": 1,
+    "ok": true,
+    "output_tail": [
+      "  - outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+      "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+      "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+    ]
+  },
+  {
+    "entry": "inference_main.py",
+    "rc": 1,
+    "ok": true,
+    "output_tail": [
+      "  - outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+      "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+      "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+    ]
+  },
+  {
+    "entry": "jarvis.cli",
+    "rc": 4,
+    "ok": true,
+    "output_tail": [
+      "  - outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+      "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+      "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+    ]
+  },
+  {
+    "entry": "jarvis.supervisor",
+    "rc": 4,
+    "ok": true,
+    "output_tail": [
+      "  - outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+      "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+      "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+    ]
+  }
+]

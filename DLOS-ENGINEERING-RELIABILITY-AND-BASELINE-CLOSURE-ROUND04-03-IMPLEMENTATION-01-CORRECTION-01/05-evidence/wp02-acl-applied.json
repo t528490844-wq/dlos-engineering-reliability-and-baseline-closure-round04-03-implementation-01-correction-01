@@ -1,0 +1,162 @@
+{
+  "schema": "dlos.corr01.wp02.acl-applied.v1",
+  "captured_utc": "2027-01-01T03:37:39Z",
+  "sid": "S-1-5-21-110481005-1684135374-2650112510-1001",
+  "backup_file": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01-CORRECTION-01\\04-rollback\\acl-backup\\formal-acl-before.json",
+  "applied": [
+    {
+      "path": "E:\\Jarvis\\models",
+      "mask": "0x10046",
+      "inherit": true,
+      "before": "D:AI(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)",
+      "after": "D:AI(D;OICI;DCLCDTSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime",
+      "mask": "0x10040",
+      "inherit": false,
+      "before": "D:AI(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)",
+      "after": "D:AI(D;;DTSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\backend-manifest.json",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\display-data.json",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\engine-protocol-server-artifacts.json",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\ggml-base.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\ggml-cpu.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\ggml-vulkan.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\ggml_llamacpp.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\liblmstudio_bindings_vulkan.node",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llama-common.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llama-server-impl.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llama-server.exe",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llama.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llm_engine.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llm_engine_vulkan.node",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\lmstudiocore.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\MSVCP140.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\mtmd.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\VCOMP140.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\VCRUNTIME140.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\VCRUNTIME140_1.dll",
+      "mask": "0x10006",
+      "inherit": false,
+      "before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    }
+  ]
+}

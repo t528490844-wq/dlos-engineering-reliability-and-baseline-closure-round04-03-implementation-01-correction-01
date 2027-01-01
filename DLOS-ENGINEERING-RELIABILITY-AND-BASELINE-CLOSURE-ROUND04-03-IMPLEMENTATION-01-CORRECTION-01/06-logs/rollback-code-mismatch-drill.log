@@ -1,0 +1,2 @@
+[rollback] ERROR: 版本不匹配，停止回滚：.uishot/gate_on_verify.py 当前=ddacb41c1321 期望=85713b835953
+{"schema": "dlos.corr01.rollback-code.v1", "started_utc": "2027-01-01T03:55:34Z", "target": "E:\\DLOS-CORR01-ROLLBACK-DRILL-BAD", "frozen": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01-CORRECTION-01\\00-input-frozen\\IMPLEMENTATION-01\\01-remediation", "dry_run": false, "files": [], "ok": false, "error": "版本不匹配，停止回滚：.uishot/gate_on_verify.py 当前=ddacb41c1321 期望=85713b835953", "finished_utc": "2027-01-01T03:55:34Z"}

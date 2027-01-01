@@ -1,0 +1,83 @@
+{
+  "schema": "dlos.corr01.wp01.entry-inventory.v1",
+  "note": "行号为源码中首次出现位置；所有入口均经统一 preflight/load_config 路径。",
+  "entries": [
+    {
+      "entry": "launch.pyw",
+      "preflight_line": 135,
+      "first_write_line": 155,
+      "bypass_possible": false,
+      "note": "纯预检在任何 _log_stream/mkdir/open 之前；失败仅 stderr/MessageBox"
+    },
+    {
+      "entry": ".uishot/gate_on_verify.py",
+      "preflight_line": 275,
+      "first_write_line": 307,
+      "bypass_possible": false,
+      "note": "纯预检在 tmp 目录创建与临时 config.toml 写入之前；身份采集在预检 PASS 后"
+    },
+    {
+      "entry": "app.py -> jarvis/entry.py",
+      "preflight_line": 164,
+      "first_write_line": 128,
+      "bypass_possible": false,
+      "note": "load_config 内部先纯预检再 initialize_test_paths；spawn_ball/open_window 在其后"
+    },
+    {
+      "entry": "app.py (CLI)",
+      "preflight_line": 41,
+      "first_write_line": -1,
+      "bypass_possible": false,
+      "note": "仅 argparse 后调用 entry.run；无文件写入"
+    },
+    {
+      "entry": "core_main.py",
+      "preflight_line": 45,
+      "first_write_line": -1,
+      "bypass_possible": false,
+      "note": "仅 argparse 后调用 entry.run；--test-root 透传"
+    },
+    {
+      "entry": "inference_main.py",
+      "preflight_line": 62,
+      "first_write_line": 68,
+      "bypass_possible": false,
+      "note": "load_config 先预检；endpoint 文件在测试模式校验位于测试根内"
+    },
+    {
+      "entry": "jarvis/supervisor.py",
+      "preflight_line": 366,
+      "first_write_line": 379,
+      "bypass_possible": false,
+      "note": "main 先 plan_config 预检；测试模式 load_config 初始化后才创建 Supervisor/_open_log"
+    },
+    {
+      "entry": "jarvis/cli.py (run.bat)",
+      "preflight_line": 130,
+      "first_write_line": 137,
+      "bypass_possible": false,
+      "note": "main 在 build 前纯预检并 initialize_test_paths；AuditLog/Memory 在其后"
+    },
+    {
+      "entry": "jarvis/desktop/ball.py",
+      "preflight_line": 500,
+      "first_write_line": 501,
+      "bypass_possible": false,
+      "note": "open_main 先 load_config（测试模式继承 JARVIS_TEST_ROOT 预检），再 open_window"
+    },
+    {
+      "entry": "Jarvis.bat",
+      "preflight_line": -1,
+      "first_write_line": -1,
+      "bypass_possible": false,
+      "note": "仅调用 python app.py %*，不直接写文件；写入由 app.py/entry 预检"
+    },
+    {
+      "entry": "run.bat",
+      "preflight_line": -1,
+      "first_write_line": -1,
+      "bypass_possible": false,
+      "note": "仅调用 python -m jarvis.cli；写入由 cli 预检"
+    }
+  ]
+}

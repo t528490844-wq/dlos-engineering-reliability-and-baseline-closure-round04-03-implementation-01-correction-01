@@ -1,0 +1,263 @@
+{
+  "schema": "dlos.corr01.wp02.acl-backup.v1",
+  "captured_utc": "2027-01-01T03:37:36Z",
+  "sid": "S-1-5-21-110481005-1684135374-2650112510-1001",
+  "targets": {
+    "E:\\Jarvis\\models": {
+      "is_dir": true,
+      "sddl": "D:AI(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime": {
+      "is_dir": true,
+      "sddl": "D:AI(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\decoder-epoch-99-avg-1.int8.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\decoder-epoch-99-avg-1.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\encoder-epoch-99-avg-1.int8.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\encoder-epoch-99-avg-1.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\export-onnx-zh-14M.sh": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\joiner-epoch-99-avg-1.int8.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\joiner-epoch-99-avg-1.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\README.md": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\test_wavs\\0.wav": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\test_wavs\\1.wav": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\test_wavs\\8k.wav": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23\\tokens.txt": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\asr\\zh14m.tar.bz2": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\Bonsai-27B-Q1_0.gguf": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\configuration.json": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\decoder-epoch-12-avg-2-chunk-16-left-64.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\decoder-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\decoder-epoch-99-avg-1-chunk-16-left-64.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\encoder-epoch-12-avg-2-chunk-16-left-64.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\encoder-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\encoder-epoch-99-avg-1-chunk-16-left-64.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\joiner-epoch-12-avg-2-chunk-16-left-64.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\joiner-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\joiner-epoch-99-avg-1-chunk-16-left-64.onnx": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\keywords.txt": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\keywords_raw.txt": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\README.md": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\test_wavs\\0.wav": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\test_wavs\\1.wav": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\test_wavs\\2.wav": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\test_wavs\\3.wav": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\test_wavs\\4.wav": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\test_wavs\\5.wav": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\test_wavs\\6.wav": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\test_wavs\\test_keywords.txt": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01\\tokens.txt": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\kws\\sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01.tar.bz2": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\backend-manifest.json": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\display-data.json": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\engine-protocol-server-artifacts.json": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\ggml-base.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\ggml-cpu.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\ggml-vulkan.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\ggml_llamacpp.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\liblmstudio_bindings_vulkan.node": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\llama-common.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\llama-server-impl.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\llama-server.exe": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\llama-server.log": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\llama.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\llm_engine.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\llm_engine_vulkan.node": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\lmstudiocore.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\MSVCP140.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\mtmd.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\VCOMP140.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\VCRUNTIME140.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "E:\\Jarvis\\runtime\\VCRUNTIME140_1.dll": {
+      "is_dir": false,
+      "sddl": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    }
+  }
+}

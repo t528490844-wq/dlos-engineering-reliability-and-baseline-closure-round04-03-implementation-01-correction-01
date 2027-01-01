@@ -1,0 +1,38 @@
+[
+  {
+    "case": "missing",
+    "rc": 2,
+    "ok": true,
+    "output": [
+      "  [FAIL] 正式门禁必须在隔离测试根下运行：请设置 JARVIS_TEST_ROOT（预检未执行；未创建任何目录、未写任何配置）"
+    ]
+  },
+  {
+    "case": "formal_root",
+    "rc": 2,
+    "ok": true,
+    "output": [
+      "  [FAIL] 隔离预检失败，拒绝执行（未创建任何目录/配置）：",
+      "  - test_root_equals_prod_root: E:\\Jarvis",
+      "  - root: E:\\Jarvis intersects prod_root E:\\Jarvis"
+    ]
+  },
+  {
+    "case": "trailing_space",
+    "rc": 2,
+    "ok": true,
+    "output": [
+      "  [FAIL] 隔离预检失败，拒绝执行（未创建任何目录/配置）：",
+      "  - test_root: component with trailing space/dot rejected: 'DLOS-CORR01-WP01-GATE-NO ' in 'E:\\\\DLOS-CORR01-WP01-GATE-NO '"
+    ]
+  },
+  {
+    "case": "parent",
+    "rc": 2,
+    "ok": true,
+    "output": [
+      "  [FAIL] 隔离预检失败，拒绝执行（未创建任何目录/配置）：",
+      "  - test_root_is_ancestor_of_prod_root: E:\\ contains E:\\Jarvis"
+    ]
+  }
+]

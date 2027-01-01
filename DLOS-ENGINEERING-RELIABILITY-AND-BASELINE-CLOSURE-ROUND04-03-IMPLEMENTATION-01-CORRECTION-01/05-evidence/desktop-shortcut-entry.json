@@ -1,0 +1,11 @@
+{
+  "schema": "dlos.corr01.desktop-shortcut-entry.v1",
+  "captured_utc": "2027-01-01T03:58:24Z",
+  "shortcut_path": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis.lnk",
+  "shortcut_bytes": 2453,
+  "target_executable": "C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/pythonw.exe",
+  "target_script_parsed": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\launch.pyw",
+  "icon_path": "%USERPROFILE%\\Desktop\\Jarvis\\assets\\jarvis.ico",
+  "note": "桌面快捷方式实际指向 C:////Users////SHAONVDEMENG////Desktop////Jarvis////launch.pyw（活跃源仓库 master@e0171d8，本轮禁止修改/部署）；本轮整改在 01-remediation/launch.pyw 中完成并经等价验证，部署待 Owner 授权。",
+  "deployment_status": "NOT_DEPLOYED_PENDING_OWNER_AUTHORIZATION"
+}

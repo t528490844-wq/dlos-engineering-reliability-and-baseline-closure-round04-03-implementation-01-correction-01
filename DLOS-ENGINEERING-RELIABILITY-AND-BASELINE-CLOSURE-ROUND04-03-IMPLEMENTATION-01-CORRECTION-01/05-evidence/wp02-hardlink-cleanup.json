@@ -1,0 +1,346 @@
+{
+  "schema": "dlos.corr01.wp02.hardlink-cleanup.v1",
+  "captured_utc": "2027-01-01T03:34:02Z",
+  "removed_count": 21,
+  "removed": [
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\models\\Qwen3-8B-Q4_K_M.gguf",
+      "formal_object": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 5027783488
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\backend-manifest.json",
+      "formal_object": "E:\\Jarvis\\runtime\\backend-manifest.json",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 981
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\display-data.json",
+      "formal_object": "E:\\Jarvis\\runtime\\display-data.json",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 27291
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\engine-protocol-server-artifacts.json",
+      "formal_object": "E:\\Jarvis\\runtime\\engine-protocol-server-artifacts.json",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 719
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\ggml-base.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\ggml-base.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 727224
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\ggml-cpu.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\ggml-cpu.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 1124024
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\ggml-vulkan.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\ggml-vulkan.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 43378360
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\ggml_llamacpp.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\ggml_llamacpp.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 71864
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\liblmstudio_bindings_vulkan.node",
+      "formal_object": "E:\\Jarvis\\runtime\\liblmstudio_bindings_vulkan.node",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 171192
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\llama-common.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\llama-common.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 4473528
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\llama-server-impl.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\llama-server-impl.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 2967736
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\llama-server.exe",
+      "formal_object": "E:\\Jarvis\\runtime\\llama-server.exe",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 21688
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\llama.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\llama.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 3609784
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\llm_engine.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\llm_engine.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 3605688
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\llm_engine_vulkan.node",
+      "formal_object": "E:\\Jarvis\\runtime\\llm_engine_vulkan.node",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 435384
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\lmstudiocore.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\lmstudiocore.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 588472
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\MSVCP140.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\MSVCP140.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 652136
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\mtmd.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\mtmd.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 2285240
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\VCOMP140.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\VCOMP140.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 213864
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\VCRUNTIME140.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\VCRUNTIME140.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 176488
+    },
+    {
+      "unlinked_test_root_link": "E:\\DLOS-IMPL01-GATE-TEST\\runtime\\VCRUNTIME140_1.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\VCRUNTIME140_1.dll",
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 2,
+      "formal_still_exists": true,
+      "formal_bytes": 50544
+    }
+  ],
+  "formal_hardlinks_after": [
+    {
+      "path": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 5027783488,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870877
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\backend-manifest.json",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 981,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870857
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\display-data.json",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 27291,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870858
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\engine-protocol-server-artifacts.json",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 719,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870859
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\ggml-base.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 727224,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870860
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\ggml-cpu.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 1124024,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870861
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\ggml-vulkan.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 43378360,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870862
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\ggml_llamacpp.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 71864,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870863
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\liblmstudio_bindings_vulkan.node",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 171192,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870864
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llama-common.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 4473528,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870865
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llama-server-impl.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 2967736,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870866
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llama-server.exe",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 21688,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870867
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llama.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 3609784,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870868
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llm_engine.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 3605688,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870869
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llm_engine_vulkan.node",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 435384,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870870
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\lmstudiocore.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 588472,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870871
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\MSVCP140.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 652136,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870872
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\mtmd.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 2285240,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870873
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\VCOMP140.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 213864,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870874
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\VCRUNTIME140.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 176488,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870875
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\VCRUNTIME140_1.dll",
+      "link_type": "hardlink",
+      "nlink": 2,
+      "bytes": 50544,
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870876
+    }
+  ],
+  "old_test_root_hardlinks_after": []
+}

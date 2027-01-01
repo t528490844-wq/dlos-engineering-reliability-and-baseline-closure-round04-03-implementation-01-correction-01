@@ -1,0 +1,1049 @@
+{
+  "schema": "dlos.corr01.wp04.auth01-retention-and-regression.v1",
+  "captured_utc": "2027-01-01T03:53:52Z",
+  "auth01": {
+    "scenarios": [
+      {
+        "id": "A1-01_first_launch",
+        "passed": true,
+        "detail": {
+          "pid": 40476,
+          "up": true,
+          "ready_s": 7.92,
+          "http_code": 200,
+          "identity_keys_present": true,
+          "log_has_preflight": true,
+          "log_has_unreachable": true,
+          "launch_port": 8765
+        }
+      },
+      {
+        "id": "A1-02_second_launch_single_instance",
+        "passed": true,
+        "detail": {
+          "rc": 0,
+          "elapsed_s": 0.25,
+          "first_still_running": true,
+          "log_has_already_running": true,
+          "stdout_tail": []
+        }
+      },
+      {
+        "id": "A1-03_multiple_launch_single_instance",
+        "passed": true,
+        "detail": {
+          "rc": 0,
+          "elapsed_s": 0.24,
+          "first_still_running": true
+        }
+      },
+      {
+        "id": "A1-04_normal_exit",
+        "passed": true,
+        "detail": {
+          "shutdown_http": 200,
+          "process_exit_code": 0,
+          "port_closed": true
+        }
+      },
+      {
+        "id": "A1-05_abnormal_exit_and_recovery",
+        "passed": true,
+        "detail": {
+          "first_up": true,
+          "ready_s": 3.92,
+          "after_kill_port_closed": true,
+          "recovered_up": true,
+          "recovery_ready_s": 3.93
+        }
+      },
+      {
+        "id": "A1-06_foreign_service_json",
+        "passed": true,
+        "detail": {
+          "dummy": "foreign_json",
+          "rc": 2,
+          "elapsed_s": 0.23,
+          "log_has_reject": true,
+          "log_tail": [
+            "[launch] 实例探测：foreign（HTTP response lacked Jarvis service identity）",
+            "[launch] 拒绝启动：端口 8765 已被非 Jarvis 程序占用，拒绝盲目启动第二个服务实例。",
+            "详情见 logs\\app.log"
+          ]
+        }
+      },
+      {
+        "id": "A1-07_identity_endpoint_http500",
+        "passed": true,
+        "detail": {
+          "dummy": "http500",
+          "rc": 2,
+          "elapsed_s": 0.22,
+          "log_has_reject": true,
+          "log_tail": [
+            "[launch] 实例探测：foreign（HTTP 500 on /api/auth/status）",
+            "[launch] 拒绝启动：端口 8765 已被非 Jarvis 程序占用，拒绝盲目启动第二个服务实例。",
+            "详情见 logs\\app.log"
+          ]
+        }
+      },
+      {
+        "id": "A1-08_service_not_ready_timeout",
+        "passed": true,
+        "detail": {
+          "dummy": "tcp_not_ready",
+          "rc": 2,
+          "elapsed_s": 1.75,
+          "log_has_reject": true,
+          "log_tail": [
+            "[launch] 实例探测：foreign（port occupied, non-Jarvis or no identity: TimeoutError）",
+            "[launch] 拒绝启动：端口 8765 已被非 Jarvis 程序占用，拒绝盲目启动第二个服务实例。",
+            "详情见 logs\\app.log"
+          ]
+        }
+      },
+      {
+        "id": "A1-09_recovery_after_foreign",
+        "passed": true,
+        "detail": {
+          "up": true,
+          "ready_s": 3.92
+        }
+      }
+    ]
+  },
+  "combined_regression": {
+    "items": [
+      {
+        "id": "R1_AUTH07_startup_preflight",
+        "passed": true,
+        "detail": {
+          "formal_root_rc": 4,
+          "formal_reject_tail": [
+            "  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+            "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+          ],
+          "valid_root_up": true,
+          "ready_s": 5.24
+        }
+      },
+      {
+        "id": "R2_AUTH07_write_protection",
+        "passed": true,
+        "detail": {
+          "formal_model_write_open_winerror": 5,
+          "privilege_drop": {
+            "dropped": [
+              "SeBackupPrivilege",
+              "SeRestorePrivilege",
+              "SeTakeOwnershipPrivilege"
+            ],
+            "not_present": [],
+            "errors": [],
+            "available": true
+          },
+          "test_root_write_ok": true
+        }
+      },
+      {
+        "id": "R3_AUTH01_single_instance",
+        "passed": true,
+        "detail": {
+          "second_launch_rc": 0,
+          "elapsed_s": 0.23,
+          "first_still_running": true
+        }
+      },
+      {
+        "id": "R4_AUTH02_identity_header",
+        "passed": true,
+        "detail": {
+          "gate_identity_ok": true,
+          "end_snapshot_match": true,
+          "start_time_utc": "2027-01-01T03:51:26Z",
+          "end_time_utc": "2027-01-01T03:52:46Z",
+          "test_code_snapshot": {
+            "file_count": 145,
+            "digest_sha256": "43addf9fa7f5d634c7366bba5413b06926e47b3a2f40262deb0f4bd19d7913b2"
+          },
+          "live_identity_ok": true
+        }
+      },
+      {
+        "id": "R5_interaction_four_way",
+        "passed": true,
+        "detail": {
+          "launch_formal_reject_rc": 4,
+          "gate_formal_reject_rc": 2,
+          "formal_write_open_winerror": 5,
+          "second_launch_rc": 0,
+          "server_still_running_before_shutdown": true,
+          "formal_unchanged": true
+        }
+      },
+      {
+        "id": "R6_contract_unchanged_static",
+        "passed": true,
+        "detail": {
+          "git_diff_name_only": [
+            "app.py",
+            "core_main.py",
+            "inference_main.py",
+            "jarvis/cli.py",
+            "jarvis/config.py",
+            "jarvis/entry.py",
+            "jarvis/supervisor.py",
+            "launch.pyw"
+          ],
+          "forbidden_touched": [],
+          "port_8765": true,
+          "no_html_title_detection": true
+        }
+      }
+    ]
+  },
+  "formal_before": {
+    "audit_sha256": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+    "audit_record_count": 142,
+    "data_files": {
+      "data/audit.jsonl": {
+        "bytes": 94507,
+        "sha256": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970"
+      },
+      "data/audit.key": {
+        "bytes": 300,
+        "sha256": "f8114254f9aa4249c2520acdde1797a24f81c90d506ceafec5eb9d3a31bd89e3"
+      },
+      "data/auth.jsonl": {
+        "bytes": 167,
+        "sha256": "5a99fdbe72c0d6e3d2a517305d5a187c79070c5b6c2e8dfb30849c9971720eea"
+      },
+      "data/idempotency.db": {
+        "bytes": 4096,
+        "sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977"
+      },
+      "data/idempotency.db-shm": {
+        "bytes": 32768,
+        "sha256": "a0c3b3c11562f99ddd4726a6eed7568cb3a81b1f794d9b377a988ec9ab8d17f0"
+      },
+      "data/idempotency.db-wal": {
+        "bytes": 201912,
+        "sha256": "df4f599d089230ec6623284cbc695fc3379e55823f9b088a64d92217b98bcfdb"
+      },
+      "data/identity.json": {
+        "bytes": 1179,
+        "sha256": "bb78b593e027cd454e7572e9031d2da16a209b0f9b7914f3aacaa096ed9bdf03"
+      },
+      "data/identity.key": {
+        "bytes": 300,
+        "sha256": "1da835c49d9b2a788eef31f5f17caaa25c4e7dc72885279e323845bbaf6da176"
+      },
+      "data/lessons.db": {
+        "bytes": 20480,
+        "sha256": "a4d88b94115eeac777061437ea59249408c4d9b0fcfdd1a3b6614db788338033"
+      },
+      "data/memory.db": {
+        "bytes": 90112,
+        "sha256": "8ccdbb73b26e14c93ded875e16867b4502d6e48c27811090ef25deeafbc3ddb2"
+      },
+      "data/tasks.db": {
+        "bytes": 4096,
+        "sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977"
+      },
+      "data/tasks.db-shm": {
+        "bytes": 32768,
+        "sha256": "31b02759fdae3329300c40a6766074f7cb5a73af6c18a32ca0e9e6e33f5d0209"
+      },
+      "data/tasks.db-wal": {
+        "bytes": 1223672,
+        "sha256": "bd30f9199b6248d4e5c2025df9780130194304f1d5ea37a6c777a2b6d9b2c942"
+      },
+      "data/forgotten/forgotten-20261205-175752.jsonl": {
+        "bytes": 105,
+        "sha256": "4ae0efa85ea4a29ee059592c5c1709a18aa4c8f5599a34288f44af00da8c097a"
+      },
+      "data/forgotten/forgotten-20261212-174227.jsonl": {
+        "bytes": 155,
+        "sha256": "f0b5c185f7051e4af6d2c269c4961e5c17a847fe0f413ef4a1e45945bc4d90b3"
+      },
+      "data/screenshots/shot_20261204_191341.png": {
+        "bytes": 1336082,
+        "sha256": "5f0e7fcef9d46a41d864395b77d4cfb4b4797523fb2690227fe05ef047c2c3a0"
+      },
+      "data/screenshots/shot_20261204_191901.png": {
+        "bytes": 2238913,
+        "sha256": "847a5bf54c61c15b2b7c344c20c19593db624a5eceeedbfa3cf4ca52d06e13c8"
+      },
+      "data/screenshots/shot_20261204_194641.png": {
+        "bytes": 2988773,
+        "sha256": "c9c8b6412a14e289847da45d6d963e85bac286cf541d9d0fed18642d68b71a30"
+      },
+      "data/screenshots/shot_20261204_194908.png": {
+        "bytes": 2990450,
+        "sha256": "464011e6b8916f6ff4acd623e94cddc9686a9874f69c7fd53e46021c84334b1a"
+      },
+      "data/screenshots/shot_20261204_195236.png": {
+        "bytes": 192515,
+        "sha256": "2e301a4cbd4bd3fbe5f82910e2561cf0c2699fce86e0cfb7b8d012f88cf6df12"
+      },
+      "data/screenshots/shot_20261204_195333.png": {
+        "bytes": 194337,
+        "sha256": "87f21b487d94e798b45e4d48907298629a79ff8b1547064cf751257795ed47c3"
+      },
+      "data/screenshots/shot_20261204_195337.png": {
+        "bytes": 194332,
+        "sha256": "ebcbaa1f524c83912de4356790ef95b84dee3145306bce368dae358dcb69ea4c"
+      },
+      "data/screenshots/shot_20261204_195412.png": {
+        "bytes": 229867,
+        "sha256": "64aee24f90549829ed8fc24697976dbd8872904d352d1bb2736f8836579ee7ba"
+      },
+      "data/screenshots/shot_20261204_201158.png": {
+        "bytes": 245026,
+        "sha256": "6e7c7daf7c6698fb9bb28b3682a5b1383824529773ec3206f8965c7cecdc9116"
+      },
+      "data/screenshots/shot_20261204_201445.png": {
+        "bytes": 264885,
+        "sha256": "a66a11cae8078a021ff4d6bcebe5af503221c68eac75cec3194086078490d453"
+      }
+    },
+    "models_runtime": {
+      "models/Bonsai-27B-Q1_0.gguf": {
+        "bytes": 3803452576,
+        "mtime_ns": 1793845349868584000,
+        "nlink": 1
+      },
+      "models/Qwen3-8B-Q4_K_M.gguf": {
+        "bytes": 5027783488,
+        "mtime_ns": 1796383079540623200,
+        "nlink": 1
+      },
+      "models/asr/zh14m.tar.bz2": {
+        "bytes": 74004050,
+        "mtime_ns": 1797067265343368400,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/decoder-epoch-99-avg-1.int8.onnx": {
+        "bytes": 1888682,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/decoder-epoch-99-avg-1.onnx": {
+        "bytes": 7509745,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/encoder-epoch-99-avg-1.int8.onnx": {
+        "bytes": 21621684,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/encoder-epoch-99-avg-1.onnx": {
+        "bytes": 40948171,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/export-onnx-zh-14M.sh": {
+        "bytes": 860,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/joiner-epoch-99-avg-1.int8.onnx": {
+        "bytes": 1795562,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/joiner-epoch-99-avg-1.onnx": {
+        "bytes": 7109975,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/README.md": {
+        "bytes": 226,
+        "mtime_ns": 1704249739000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/tokens.txt": {
+        "bytes": 48697,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/0.wav": {
+        "bytes": 179646,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/1.wav": {
+        "bytes": 164976,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/8k.wav": {
+        "bytes": 72434,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01.tar.bz2": {
+        "bytes": 32654866,
+        "mtime_ns": 1797163071365827400,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/configuration.json": {
+        "bytes": 48,
+        "mtime_ns": 1710162999000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 181069,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 675349,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 181069,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 675349,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 4777666,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 12152560,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 4777666,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 12152560,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 65242,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 253410,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 65242,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 253410,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/keywords.txt": {
+        "bytes": 1490,
+        "mtime_ns": 1797254802724147000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/keywords_raw.txt": {
+        "bytes": 101,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/README.md": {
+        "bytes": 767,
+        "mtime_ns": 1710162999000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/tokens.txt": {
+        "bytes": 1627,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/0.wav": {
+        "bytes": 179646,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/1.wav": {
+        "bytes": 164976,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/2.wav": {
+        "bytes": 144856,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/3.wav": {
+        "bytes": 257006,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/4.wav": {
+        "bytes": 147216,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/5.wav": {
+        "bytes": 132938,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/6.wav": {
+        "bytes": 113518,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/test_keywords.txt": {
+        "bytes": 222,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "runtime/backend-manifest.json": {
+        "bytes": 981,
+        "mtime_ns": 1796384871944830400,
+        "nlink": 1
+      },
+      "runtime/display-data.json": {
+        "bytes": 27291,
+        "mtime_ns": 1796384871948225100,
+        "nlink": 1
+      },
+      "runtime/engine-protocol-server-artifacts.json": {
+        "bytes": 719,
+        "mtime_ns": 1796384871955736500,
+        "nlink": 1
+      },
+      "runtime/ggml-base.dll": {
+        "bytes": 727224,
+        "mtime_ns": 1796384871965429100,
+        "nlink": 1
+      },
+      "runtime/ggml-cpu.dll": {
+        "bytes": 1124024,
+        "mtime_ns": 1796384871987606700,
+        "nlink": 1
+      },
+      "runtime/ggml-vulkan.dll": {
+        "bytes": 43378360,
+        "mtime_ns": 1796384872063820200,
+        "nlink": 1
+      },
+      "runtime/ggml_llamacpp.dll": {
+        "bytes": 71864,
+        "mtime_ns": 1796384872082934800,
+        "nlink": 1
+      },
+      "runtime/liblmstudio_bindings_vulkan.node": {
+        "bytes": 171192,
+        "mtime_ns": 1796384872100536100,
+        "nlink": 1
+      },
+      "runtime/llama-common.dll": {
+        "bytes": 4473528,
+        "mtime_ns": 1796384872130080900,
+        "nlink": 1
+      },
+      "runtime/llama-server-impl.dll": {
+        "bytes": 2967736,
+        "mtime_ns": 1796384872165237200,
+        "nlink": 1
+      },
+      "runtime/llama-server.exe": {
+        "bytes": 21688,
+        "mtime_ns": 1796384872185738100,
+        "nlink": 1
+      },
+      "runtime/llama-server.log": {
+        "bytes": 726,
+        "mtime_ns": 1798724260569856000,
+        "nlink": 1
+      },
+      "runtime/llama.dll": {
+        "bytes": 3609784,
+        "mtime_ns": 1796384872195437900,
+        "nlink": 1
+      },
+      "runtime/llm_engine.dll": {
+        "bytes": 3605688,
+        "mtime_ns": 1796384872221653700,
+        "nlink": 1
+      },
+      "runtime/llm_engine_vulkan.node": {
+        "bytes": 435384,
+        "mtime_ns": 1796384872243590500,
+        "nlink": 1
+      },
+      "runtime/lmstudiocore.dll": {
+        "bytes": 588472,
+        "mtime_ns": 1796384872276209600,
+        "nlink": 1
+      },
+      "runtime/MSVCP140.dll": {
+        "bytes": 652136,
+        "mtime_ns": 1796384871915577900,
+        "nlink": 1
+      },
+      "runtime/mtmd.dll": {
+        "bytes": 2285240,
+        "mtime_ns": 1796384872310111100,
+        "nlink": 1
+      },
+      "runtime/VCOMP140.dll": {
+        "bytes": 213864,
+        "mtime_ns": 1796384871925489100,
+        "nlink": 1
+      },
+      "runtime/VCRUNTIME140.dll": {
+        "bytes": 176488,
+        "mtime_ns": 1796384871931989000,
+        "nlink": 1
+      },
+      "runtime/VCRUNTIME140_1.dll": {
+        "bytes": 50544,
+        "mtime_ns": 1796384871938812100,
+        "nlink": 1
+      }
+    },
+    "logs_dir_exists": false
+  },
+  "all_ok": true,
+  "formal_after": {
+    "audit_sha256": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+    "audit_record_count": 142,
+    "data_files": {
+      "data/audit.jsonl": {
+        "bytes": 94507,
+        "sha256": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970"
+      },
+      "data/audit.key": {
+        "bytes": 300,
+        "sha256": "f8114254f9aa4249c2520acdde1797a24f81c90d506ceafec5eb9d3a31bd89e3"
+      },
+      "data/auth.jsonl": {
+        "bytes": 167,
+        "sha256": "5a99fdbe72c0d6e3d2a517305d5a187c79070c5b6c2e8dfb30849c9971720eea"
+      },
+      "data/idempotency.db": {
+        "bytes": 4096,
+        "sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977"
+      },
+      "data/idempotency.db-shm": {
+        "bytes": 32768,
+        "sha256": "a0c3b3c11562f99ddd4726a6eed7568cb3a81b1f794d9b377a988ec9ab8d17f0"
+      },
+      "data/idempotency.db-wal": {
+        "bytes": 201912,
+        "sha256": "df4f599d089230ec6623284cbc695fc3379e55823f9b088a64d92217b98bcfdb"
+      },
+      "data/identity.json": {
+        "bytes": 1179,
+        "sha256": "bb78b593e027cd454e7572e9031d2da16a209b0f9b7914f3aacaa096ed9bdf03"
+      },
+      "data/identity.key": {
+        "bytes": 300,
+        "sha256": "1da835c49d9b2a788eef31f5f17caaa25c4e7dc72885279e323845bbaf6da176"
+      },
+      "data/lessons.db": {
+        "bytes": 20480,
+        "sha256": "a4d88b94115eeac777061437ea59249408c4d9b0fcfdd1a3b6614db788338033"
+      },
+      "data/memory.db": {
+        "bytes": 90112,
+        "sha256": "8ccdbb73b26e14c93ded875e16867b4502d6e48c27811090ef25deeafbc3ddb2"
+      },
+      "data/tasks.db": {
+        "bytes": 4096,
+        "sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977"
+      },
+      "data/tasks.db-shm": {
+        "bytes": 32768,
+        "sha256": "31b02759fdae3329300c40a6766074f7cb5a73af6c18a32ca0e9e6e33f5d0209"
+      },
+      "data/tasks.db-wal": {
+        "bytes": 1223672,
+        "sha256": "bd30f9199b6248d4e5c2025df9780130194304f1d5ea37a6c777a2b6d9b2c942"
+      },
+      "data/forgotten/forgotten-20261205-175752.jsonl": {
+        "bytes": 105,
+        "sha256": "4ae0efa85ea4a29ee059592c5c1709a18aa4c8f5599a34288f44af00da8c097a"
+      },
+      "data/forgotten/forgotten-20261212-174227.jsonl": {
+        "bytes": 155,
+        "sha256": "f0b5c185f7051e4af6d2c269c4961e5c17a847fe0f413ef4a1e45945bc4d90b3"
+      },
+      "data/screenshots/shot_20261204_191341.png": {
+        "bytes": 1336082,
+        "sha256": "5f0e7fcef9d46a41d864395b77d4cfb4b4797523fb2690227fe05ef047c2c3a0"
+      },
+      "data/screenshots/shot_20261204_191901.png": {
+        "bytes": 2238913,
+        "sha256": "847a5bf54c61c15b2b7c344c20c19593db624a5eceeedbfa3cf4ca52d06e13c8"
+      },
+      "data/screenshots/shot_20261204_194641.png": {
+        "bytes": 2988773,
+        "sha256": "c9c8b6412a14e289847da45d6d963e85bac286cf541d9d0fed18642d68b71a30"
+      },
+      "data/screenshots/shot_20261204_194908.png": {
+        "bytes": 2990450,
+        "sha256": "464011e6b8916f6ff4acd623e94cddc9686a9874f69c7fd53e46021c84334b1a"
+      },
+      "data/screenshots/shot_20261204_195236.png": {
+        "bytes": 192515,
+        "sha256": "2e301a4cbd4bd3fbe5f82910e2561cf0c2699fce86e0cfb7b8d012f88cf6df12"
+      },
+      "data/screenshots/shot_20261204_195333.png": {
+        "bytes": 194337,
+        "sha256": "87f21b487d94e798b45e4d48907298629a79ff8b1547064cf751257795ed47c3"
+      },
+      "data/screenshots/shot_20261204_195337.png": {
+        "bytes": 194332,
+        "sha256": "ebcbaa1f524c83912de4356790ef95b84dee3145306bce368dae358dcb69ea4c"
+      },
+      "data/screenshots/shot_20261204_195412.png": {
+        "bytes": 229867,
+        "sha256": "64aee24f90549829ed8fc24697976dbd8872904d352d1bb2736f8836579ee7ba"
+      },
+      "data/screenshots/shot_20261204_201158.png": {
+        "bytes": 245026,
+        "sha256": "6e7c7daf7c6698fb9bb28b3682a5b1383824529773ec3206f8965c7cecdc9116"
+      },
+      "data/screenshots/shot_20261204_201445.png": {
+        "bytes": 264885,
+        "sha256": "a66a11cae8078a021ff4d6bcebe5af503221c68eac75cec3194086078490d453"
+      }
+    },
+    "models_runtime": {
+      "models/Bonsai-27B-Q1_0.gguf": {
+        "bytes": 3803452576,
+        "mtime_ns": 1793845349868584000,
+        "nlink": 1
+      },
+      "models/Qwen3-8B-Q4_K_M.gguf": {
+        "bytes": 5027783488,
+        "mtime_ns": 1796383079540623200,
+        "nlink": 1
+      },
+      "models/asr/zh14m.tar.bz2": {
+        "bytes": 74004050,
+        "mtime_ns": 1797067265343368400,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/decoder-epoch-99-avg-1.int8.onnx": {
+        "bytes": 1888682,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/decoder-epoch-99-avg-1.onnx": {
+        "bytes": 7509745,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/encoder-epoch-99-avg-1.int8.onnx": {
+        "bytes": 21621684,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/encoder-epoch-99-avg-1.onnx": {
+        "bytes": 40948171,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/export-onnx-zh-14M.sh": {
+        "bytes": 860,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/joiner-epoch-99-avg-1.int8.onnx": {
+        "bytes": 1795562,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/joiner-epoch-99-avg-1.onnx": {
+        "bytes": 7109975,
+        "mtime_ns": 1704249741000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/README.md": {
+        "bytes": 226,
+        "mtime_ns": 1704249739000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/tokens.txt": {
+        "bytes": 48697,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/0.wav": {
+        "bytes": 179646,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/1.wav": {
+        "bytes": 164976,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/test_wavs/8k.wav": {
+        "bytes": 72434,
+        "mtime_ns": 1704249740000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01.tar.bz2": {
+        "bytes": 32654866,
+        "mtime_ns": 1797163071365827400,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/configuration.json": {
+        "bytes": 48,
+        "mtime_ns": 1710162999000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 181069,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 675349,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 181069,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/decoder-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 675349,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 4777666,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 12152560,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 4777666,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/encoder-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 12152560,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx": {
+        "bytes": 65242,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.onnx": {
+        "bytes": 253410,
+        "mtime_ns": 1726063278000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-99-avg-1-chunk-16-left-64.int8.onnx": {
+        "bytes": 65242,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/joiner-epoch-99-avg-1-chunk-16-left-64.onnx": {
+        "bytes": 253410,
+        "mtime_ns": 1726061729000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/keywords.txt": {
+        "bytes": 1490,
+        "mtime_ns": 1797254802724147000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/keywords_raw.txt": {
+        "bytes": 101,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/README.md": {
+        "bytes": 767,
+        "mtime_ns": 1710162999000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/tokens.txt": {
+        "bytes": 1627,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/0.wav": {
+        "bytes": 179646,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/1.wav": {
+        "bytes": 164976,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/2.wav": {
+        "bytes": 144856,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/3.wav": {
+        "bytes": 257006,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/4.wav": {
+        "bytes": 147216,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/5.wav": {
+        "bytes": 132938,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/6.wav": {
+        "bytes": 113518,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01/test_wavs/test_keywords.txt": {
+        "bytes": 222,
+        "mtime_ns": 1710163000000000000,
+        "nlink": 1
+      },
+      "runtime/backend-manifest.json": {
+        "bytes": 981,
+        "mtime_ns": 1796384871944830400,
+        "nlink": 1
+      },
+      "runtime/display-data.json": {
+        "bytes": 27291,
+        "mtime_ns": 1796384871948225100,
+        "nlink": 1
+      },
+      "runtime/engine-protocol-server-artifacts.json": {
+        "bytes": 719,
+        "mtime_ns": 1796384871955736500,
+        "nlink": 1
+      },
+      "runtime/ggml-base.dll": {
+        "bytes": 727224,
+        "mtime_ns": 1796384871965429100,
+        "nlink": 1
+      },
+      "runtime/ggml-cpu.dll": {
+        "bytes": 1124024,
+        "mtime_ns": 1796384871987606700,
+        "nlink": 1
+      },
+      "runtime/ggml-vulkan.dll": {
+        "bytes": 43378360,
+        "mtime_ns": 1796384872063820200,
+        "nlink": 1
+      },
+      "runtime/ggml_llamacpp.dll": {
+        "bytes": 71864,
+        "mtime_ns": 1796384872082934800,
+        "nlink": 1
+      },
+      "runtime/liblmstudio_bindings_vulkan.node": {
+        "bytes": 171192,
+        "mtime_ns": 1796384872100536100,
+        "nlink": 1
+      },
+      "runtime/llama-common.dll": {
+        "bytes": 4473528,
+        "mtime_ns": 1796384872130080900,
+        "nlink": 1
+      },
+      "runtime/llama-server-impl.dll": {
+        "bytes": 2967736,
+        "mtime_ns": 1796384872165237200,
+        "nlink": 1
+      },
+      "runtime/llama-server.exe": {
+        "bytes": 21688,
+        "mtime_ns": 1796384872185738100,
+        "nlink": 1
+      },
+      "runtime/llama-server.log": {
+        "bytes": 726,
+        "mtime_ns": 1798724260569856000,
+        "nlink": 1
+      },
+      "runtime/llama.dll": {
+        "bytes": 3609784,
+        "mtime_ns": 1796384872195437900,
+        "nlink": 1
+      },
+      "runtime/llm_engine.dll": {
+        "bytes": 3605688,
+        "mtime_ns": 1796384872221653700,
+        "nlink": 1
+      },
+      "runtime/llm_engine_vulkan.node": {
+        "bytes": 435384,
+        "mtime_ns": 1796384872243590500,
+        "nlink": 1
+      },
+      "runtime/lmstudiocore.dll": {
+        "bytes": 588472,
+        "mtime_ns": 1796384872276209600,
+        "nlink": 1
+      },
+      "runtime/MSVCP140.dll": {
+        "bytes": 652136,
+        "mtime_ns": 1796384871915577900,
+        "nlink": 1
+      },
+      "runtime/mtmd.dll": {
+        "bytes": 2285240,
+        "mtime_ns": 1796384872310111100,
+        "nlink": 1
+      },
+      "runtime/VCOMP140.dll": {
+        "bytes": 213864,
+        "mtime_ns": 1796384871925489100,
+        "nlink": 1
+      },
+      "runtime/VCRUNTIME140.dll": {
+        "bytes": 176488,
+        "mtime_ns": 1796384871931989000,
+        "nlink": 1
+      },
+      "runtime/VCRUNTIME140_1.dll": {
+        "bytes": 50544,
+        "mtime_ns": 1796384871938812100,
+        "nlink": 1
+      }
+    },
+    "logs_dir_exists": false
+  },
+  "formal_unchanged": true,
+  "summary": {
+    "auth01": "9/9",
+    "regression": "6/6"
+  }
+}

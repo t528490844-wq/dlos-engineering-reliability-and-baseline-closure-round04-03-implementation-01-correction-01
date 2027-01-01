@@ -1,0 +1,36 @@
+{
+  "schema": "dlos.corr01.wp02.test-root-verify.v1",
+  "captured_utc": "2027-01-01T03:48:43Z",
+  "test_root": "E:\\DLOS-IMPL01-CORR01-GATE-TEST",
+  "elapsed_s": 0.06,
+  "file_count": 22,
+  "total_bytes": 5092366443,
+  "hardlink_count": 0,
+  "hardlinks": [],
+  "reparse_points": [],
+  "sha256_mismatch_small_files": [],
+  "expected_files": 21,
+  "missing_expected_files": [],
+  "extra_runtime_files_inside_test_root": [
+    "runtime/llama-server.log"
+  ],
+  "note": "extra 文件为测试根内运行期产生的 llama-server.log（位于测试根内，非硬链接），证明测试根可写且写入被限制在测试根内。",
+  "model": {
+    "formal": {
+      "path": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+      "size": 5027783488,
+      "st_ino": 1125899906870877,
+      "nlink": 1,
+      "sha256_recorded": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    },
+    "test_copy": {
+      "path": "E:\\DLOS-IMPL01-CORR01-GATE-TEST\\models\\Qwen3-8B-Q4_K_M.gguf",
+      "size": 5027783488,
+      "st_ino": 2251799813941131,
+      "nlink": 1,
+      "sha256_recorded": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    },
+    "same_inode": false
+  },
+  "all_ok": true
+}

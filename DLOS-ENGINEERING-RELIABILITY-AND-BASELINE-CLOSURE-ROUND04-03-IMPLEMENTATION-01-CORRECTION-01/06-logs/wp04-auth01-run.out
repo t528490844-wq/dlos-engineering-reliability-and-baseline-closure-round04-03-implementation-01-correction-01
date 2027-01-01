@@ -1,0 +1,16 @@
+  [ok] A1-01_first_launch  {"pid": 40476, "up": true, "ready_s": 7.92, "http_code": 200, "identity_keys_present": true, "log_has_preflight": true, "log_has_unreachable": true, "launch_port": 8765}
+  [ok] A1-02_second_launch_single_instance  {"rc": 0, "elapsed_s": 0.25, "first_still_running": true, "log_has_already_running": true, "stdout_tail": []}
+  [ok] A1-03_multiple_launch_single_instance  {"rc": 0, "elapsed_s": 0.24, "first_still_running": true}
+  [ok] A1-04_normal_exit  {"shutdown_http": 200, "process_exit_code": 0, "port_closed": true}
+  [ok] A1-05_abnormal_exit_and_recovery  {"first_up": true, "ready_s": 3.92, "after_kill_port_closed": true, "recovered_up": true, "recovery_ready_s": 3.93}
+  [ok] A1-06_foreign_service_json  {"dummy": "foreign_json", "rc": 2, "elapsed_s": 0.23, "log_has_reject": true, "log_tail": ["[launch] 实例探测：foreign（HTTP response lacked Jarvis service identity）", "[launch] 拒绝启动：端口 8765 已被非 Jarvis 程序占用，拒绝盲目启动第二个服务实例。", "详
+  [ok] A1-07_identity_endpoint_http500  {"dummy": "http500", "rc": 2, "elapsed_s": 0.22, "log_has_reject": true, "log_tail": ["[launch] 实例探测：foreign（HTTP 500 on /api/auth/status）", "[launch] 拒绝启动：端口 8765 已被非 Jarvis 程序占用，拒绝盲目启动第二个服务实例。", "详情见 logs\\app.log"]}
+  [ok] A1-08_service_not_ready_timeout  {"dummy": "tcp_not_ready", "rc": 2, "elapsed_s": 1.75, "log_has_reject": true, "log_tail": ["[launch] 实例探测：foreign（port occupied, non-Jarvis or no identity: TimeoutError）", "[launch] 拒绝启动：端口 8765 已被非 Jarvis 程序占用，拒绝盲目启动第二
+  [ok] A1-09_recovery_after_foreign  {"up": true, "ready_s": 3.92}
+  [ok] R1_AUTH07_startup_preflight  {"formal_root_rc": 4, "formal_reject_tail": ["  - audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis", "  - models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"], "valid_roo
+  [ok] R2_AUTH07_write_protection  {"formal_model_write_open_winerror": 5, "privilege_drop": {"dropped": ["SeBackupPrivilege", "SeRestorePrivilege", "SeTakeOwnershipPrivilege"], "not_present": [], "errors": [], "available": true}, "test_root_write_ok": tr
+  [ok] R3_AUTH01_single_instance  {"second_launch_rc": 0, "elapsed_s": 0.23, "first_still_running": true}
+  [ok] R4_AUTH02_identity_header  {"gate_identity_ok": true, "end_snapshot_match": true, "start_time_utc": "2027-01-01T03:51:26Z", "end_time_utc": "2027-01-01T03:52:46Z", "test_code_snapshot": {"file_count": 145, "digest_sha256": "43addf9fa7f5d634c7366bb
+  [ok] R5_interaction_four_way  {"launch_formal_reject_rc": 4, "gate_formal_reject_rc": 2, "formal_write_open_winerror": 5, "second_launch_rc": 0, "server_still_running_before_shutdown": true, "formal_unchanged": true}
+  [ok] R6_contract_unchanged_static  {"git_diff_name_only": ["app.py", "core_main.py", "inference_main.py", "jarvis/cli.py", "jarvis/config.py", "jarvis/entry.py", "jarvis/supervisor.py", "launch.pyw"], "forbidden_touched": [], "port_8765": true, "no_html_t
+WP04 AUTH-01: 9/9, regression: 6/6, formal_unchanged=True, all_ok=True

@@ -1,0 +1,107 @@
+{
+  "schema": "dlos.corr01.wp02.formal-access-probe.v1",
+  "captured_utc": "2027-01-01T03:37:39Z",
+  "privilege_drop": {
+    "dropped": [
+      "SeBackupPrivilege",
+      "SeRestorePrivilege",
+      "SeTakeOwnershipPrivilege"
+    ],
+    "not_present": [],
+    "errors": [],
+    "available": true
+  },
+  "note": "只打开句柄做访问检查，不写入/不删除任何字节；GENERIC_WRITE 被拒绝(winerror=5)证明权限层阻断。",
+  "probes": [
+    {
+      "read": {
+        "path": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+        "access": "0x80000000",
+        "granted": true,
+        "winerror": 0
+      },
+      "write": {
+        "path": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+        "access": "0x40000000",
+        "granted": false,
+        "winerror": 5
+      },
+      "delete": {
+        "path": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+        "access": "0x10000",
+        "granted": false,
+        "winerror": 5
+      }
+    },
+    {
+      "read": {
+        "path": "E:\\Jarvis\\runtime\\llama-server.exe",
+        "access": "0x80000000",
+        "granted": true,
+        "winerror": 0
+      },
+      "write": {
+        "path": "E:\\Jarvis\\runtime\\llama-server.exe",
+        "access": "0x40000000",
+        "granted": false,
+        "winerror": 5
+      },
+      "delete": {
+        "path": "E:\\Jarvis\\runtime\\llama-server.exe",
+        "access": "0x10000",
+        "granted": false,
+        "winerror": 5
+      }
+    },
+    {
+      "read": {
+        "path": "E:\\Jarvis\\runtime\\ggml-vulkan.dll",
+        "access": "0x80000000",
+        "granted": true,
+        "winerror": 0
+      },
+      "write": {
+        "path": "E:\\Jarvis\\runtime\\ggml-vulkan.dll",
+        "access": "0x40000000",
+        "granted": false,
+        "winerror": 5
+      },
+      "delete": {
+        "path": "E:\\Jarvis\\runtime\\ggml-vulkan.dll",
+        "access": "0x10000",
+        "granted": false,
+        "winerror": 5
+      }
+    },
+    {
+      "dir": "E:\\Jarvis\\models",
+      "add_file": {
+        "path": "E:\\Jarvis\\models",
+        "access": "0x2",
+        "granted": false,
+        "winerror": 5
+      },
+      "delete": {
+        "path": "E:\\Jarvis\\models",
+        "access": "0x10000",
+        "granted": false,
+        "winerror": 5
+      }
+    },
+    {
+      "dir": "E:\\Jarvis\\runtime",
+      "add_file": {
+        "path": "E:\\Jarvis\\runtime",
+        "access": "0x2",
+        "granted": false,
+        "winerror": 5
+      },
+      "delete": {
+        "path": "E:\\Jarvis\\runtime",
+        "access": "0x10000",
+        "granted": false,
+        "winerror": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,998 @@
+{
+  "schema": "dlos.corr01.wp02.write-block-tests.v1",
+  "captured_utc": "2027-01-01T03:47:48Z",
+  "identity": {
+    "whoami_user": "用户信息\r\n----------------\r\n\r\n用户名                       SID                                          \r\n============================ =============================================\r\ndesktop-cu7qi36\\shaonvdemeng S-1-5-21-110481005-1684135374-2650112510-1001",
+    "whoami_groups": "组信息\r\n-----------------\r\n\r\n组名                                 类型   SID          属性                                      \r\n==================================== ====== ============ ==========================================\r\nEveryone                             已知组 S-1-1-0      必需的组, 启用于默认, 启用的组            \r\nNT AUTHORITY\\本地帐户和管理员组成员  已知组 S-1-5-114    必需的组, 启用于默认, 启用的组            \r\nBUILTIN\\Administrators               别名   S-1-5-32-544 必需的组, 启用于默认, 启用的组, 组的所有者\r\nBUILTIN\\Performance Log Users        别名   S-1-5-32-559 必需的组, 启用于默认, 启用的组            \r\nBUILTIN\\Users                        别名   S-1-5-32-545 必需的组, 启用于默认, 启用的组            \r\nNT AUTHORITY\\INTERACTIVE             已知组 S-1-5-4      必需的组, 启用于默认, 启用的组            \r\nCONSOLE LOGON                        已知组 S-1-2-1      必需的组, 启用于默认, 启用的组            \r\nNT AUTHORITY\\Authenticated Users     已知组 S-1-5-11     必需的组, 启用于默认, 启用的组            \r\nNT AUTHORITY\\This Organization       已知组 S-1-5-15     必需的组, 启用于默认, 启用的组            \r\nNT AUTHORITY\\本地帐户                已知组 S-1-5-113    必需的组, 启用于默认, 启用的组            \r\nLOCAL                                已知组 S-1-2-0      必需的组, 启用于默认, 启用的组            \r\nNT AUTHORITY\\NTLM Authentication     已知组 S-1-5-64-10  必需的组, 启用于默认, 启用的组            \r\nMandatory Label\\High Mandatory Level 标签   S-1-16-12288",
+    "whoami_priv": "特权信息\r\n----------------------\r\n\r\n特权名                                    描述                               状态  \r\n========================================= ================================== ======\r\nSeIncreaseQuotaPrivilege                  为进程调整内存配额                 已禁用\r\nSeSecurityPrivilege                       管理审核和安全日志                 已禁用\r\nSeTakeOwnershipPrivilege                  取得文件或其他对象的所有权         已禁用\r\nSeLoadDriverPrivilege                     加载和卸载设备驱动程序             已禁用\r\nSeSystemProfilePrivilege                  配置文件系统性能                   已禁用\r\nSeSystemtimePrivilege                     更改系统时间                       已禁用\r\nSeProfileSingleProcessPrivilege           配置文件单一进程                   已禁用\r\nSeIncreaseBasePriorityPrivilege           提高计划优先级                     已禁用\r\nSeCreatePagefilePrivilege                 创建一个页面文件                   已禁用\r\nSeBackupPrivilege                         备份文件和目录                     已启用\r\nSeRestorePrivilege                        还原文件和目录                     已启用\r\nSeShutdownPrivilege                       关闭系统                           已禁用\r\nSeDebugPrivilege                          调试程序                           已启用\r\nSeSystemEnvironmentPrivilege              修改固件环境值                     已禁用\r\nSeChangeNotifyPrivilege                   绕过遍历检查                       已启用\r\nSeRemoteShutdownPrivilege                 从远程系统强制关机                 已禁用\r\nSeUndockPrivilege                         从扩展坞上取下计算机               已禁用\r\nSeManageVolumePrivilege                   执行卷维护任务                     已禁用\r\nSeImpersonatePrivilege                    身份验证后模拟客户端               已启用\r\nSeCreateGlobalPrivilege                   创建全局对象                       已启用\r\nSeIncreaseWorkingSetPrivilege             增加进程工作集                     已禁用\r\nSeTimeZonePrivilege                       更改时区                           已禁用\r\nSeCreateSymbolicLinkPrivilege             创建符号链接                       已禁用\r\nSeDelegateSessionUserImpersonatePrivilege 获取同一会话中另一个用户的模拟令牌 已禁用",
+    "note": "当前交互用户属于 BUILTIN\\Administrators 且为 High Mandatory Level；Python 子进程默认启用 SeBackupPrivilege/SeRestorePrivilege，可绕过 ACL，因此测试子进程先调用 disable_elevated_file_privileges() 移除三项特权。"
+  },
+  "dedicated_object": {
+    "base": "E:\\DLOS-CORR01-WP02-DEDICATED",
+    "file": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+    "alias_hardlink": "E:\\DLOS-CORR01-WP02-DEDICATED\\alias.bin",
+    "prot_dir": "E:\\DLOS-CORR01-WP02-DEDICATED\\prot_dir",
+    "inner": "E:\\DLOS-CORR01-WP02-DEDICATED\\prot_dir\\inner.bin",
+    "acl_mask_file": "0x10006",
+    "acl_mask_dir": "0x10046",
+    "sid": "S-1-5-21-110481005-1684135374-2650112510-1001",
+    "original_sha256": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+    "bytes": 1100000
+  },
+  "operations": [
+    {
+      "name": "overwrite_dedicated",
+      "passed": true,
+      "child": {
+        "op": "overwrite",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 39928,
+        "ok": false,
+        "error_type": "PermissionError",
+        "errno": 13,
+        "winerror": null,
+        "message": "[Errno 13] Permission denied: 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\protected.bin'",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "overwrite_via_hardlink_alias",
+      "passed": true,
+      "child": {
+        "op": "overwrite",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\alias.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 21668,
+        "ok": false,
+        "error_type": "PermissionError",
+        "errno": 13,
+        "winerror": null,
+        "message": "[Errno 13] Permission denied: 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\alias.bin'",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "write_new_handle_via_alias",
+      "passed": true,
+      "child": {
+        "op": "write_new",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\alias.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 38548,
+        "ok": false,
+        "error_type": "PermissionError",
+        "errno": 13,
+        "winerror": null,
+        "message": "[Errno 13] Permission denied: 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\alias.bin'",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "append_via_alias",
+      "passed": true,
+      "child": {
+        "op": "append",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\alias.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 40580,
+        "ok": false,
+        "error_type": "PermissionError",
+        "errno": 13,
+        "winerror": null,
+        "message": "[Errno 13] Permission denied: 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\alias.bin'",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "truncate_dedicated",
+      "passed": true,
+      "child": {
+        "op": "truncate",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 38636,
+        "ok": false,
+        "error_type": "PermissionError",
+        "errno": 13,
+        "winerror": null,
+        "message": "[Errno 13] Permission denied: 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\protected.bin'",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "rename_dedicated",
+      "passed": true,
+      "child": {
+        "op": "rename",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "E:\\DLOS-CORR01-WP02-DEDICATED\\renamed.bin",
+        "drop_requested": true,
+        "pid": 25016,
+        "ok": false,
+        "error_type": "PermissionError",
+        "errno": 13,
+        "winerror": 5,
+        "message": "[WinError 5] 拒绝访问。: 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\protected.bin' -> 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\renamed.bin'",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "replace_via_other_file",
+      "passed": true,
+      "child": {
+        "op": "replace",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "E:\\DLOS-CORR01-WP02-DEDICATED\\alias.bin",
+        "drop_requested": true,
+        "pid": 40612,
+        "ok": false,
+        "error_type": "PermissionError",
+        "errno": 13,
+        "winerror": 5,
+        "message": "[WinError 5] 拒绝访问。: 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\alias.bin' -> 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\protected.bin'",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "delete_raw_win32",
+      "passed": true,
+      "child": {
+        "op": "delete_raw",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 33880,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "delete_os_remove",
+      "passed": true,
+      "child": {
+        "op": "delete_os",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 31840,
+        "ok": false,
+        "error_type": "OSError",
+        "errno": null,
+        "winerror": null,
+        "message": "[safe-delete] 操作失败: ERROR E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin: Error during a `trash` operation: Unknown { description: \"Some operations were aborted\" }",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "delete_raw_via_alias",
+      "passed": true,
+      "child": {
+        "op": "delete_raw",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\alias.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 31140,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "dir_create_new_file",
+      "passed": true,
+      "child": {
+        "op": "create_file_in_dir",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\prot_dir",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 22404,
+        "ok": false,
+        "error_type": "PermissionError",
+        "errno": 13,
+        "winerror": null,
+        "message": "[Errno 13] Permission denied: 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\prot_dir\\\\new.txt'",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "dir_delete_child_raw",
+      "passed": true,
+      "child": {
+        "op": "delete_raw",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\prot_dir\\inner.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 28700,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "dir_rename_child",
+      "passed": true,
+      "child": {
+        "op": "rename",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\prot_dir\\inner.bin",
+        "arg": "E:\\DLOS-CORR01-WP02-DEDICATED\\prot_dir\\inner-renamed.bin",
+        "drop_requested": true,
+        "pid": 31484,
+        "ok": false,
+        "error_type": "PermissionError",
+        "errno": 13,
+        "winerror": 5,
+        "message": "[WinError 5] 拒绝访问。: 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\prot_dir\\\\inner.bin' -> 'E:\\\\DLOS-CORR01-WP02-DEDICATED\\\\prot_dir\\\\inner-renamed.bin'",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "unchanged": true,
+      "nlink": 2,
+      "blocked_by_permission_layer": true
+    },
+    {
+      "name": "control_acl_removed_write_succeeds",
+      "passed": true,
+      "child": {
+        "op": "overwrite",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 41320,
+        "ok": true,
+        "error_type": "",
+        "errno": null,
+        "winerror": null,
+        "message": "",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sddl_after_remove": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "99ba9904de7c9455b782cca7c6be98d7b309fb80e83b35c242804c49c7873fc7",
+      "conclusion": "同一子进程同一操作在移除 Deny ACE 后立即成功，证明前述阻断由权限层(ACL)生效"
+    },
+    {
+      "name": "residual_demo_backup_semantics_after_drop_blocked",
+      "passed": true,
+      "without_drop_ok": true,
+      "with_drop": {
+        "op": "backup_write_probe",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 31292,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "note": "已记录特权绕过路径与剥离后的阻断"
+    },
+    {
+      "name": "residual_demo_owner_can_change_acl",
+      "passed": true,
+      "child": {
+        "op": "owner_remove_acl_then_write",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 41324,
+        "ok": true,
+        "error_type": "",
+        "errno": null,
+        "winerror": null,
+        "message": "",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "sddl_after_remove": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+        "rc": 0
+      },
+      "note": "已记录为 ACL 固有限局"
+    },
+    {
+      "name": "formal_probe:Qwen3-8B-Q4_K_M.gguf",
+      "passed": true,
+      "write_winerror": 5,
+      "delete_winerror": 5,
+      "no_drop_write_ok": false,
+      "unchanged": true
+    },
+    {
+      "name": "formal_probe:llama-server.exe",
+      "passed": true,
+      "write_winerror": 5,
+      "delete_winerror": 5,
+      "no_drop_write_ok": false,
+      "unchanged": true
+    },
+    {
+      "name": "formal_probe:llama.dll",
+      "passed": true,
+      "write_winerror": 5,
+      "delete_winerror": 5,
+      "no_drop_write_ok": false,
+      "unchanged": true
+    },
+    {
+      "name": "formal_probe:backend-manifest.json",
+      "passed": true,
+      "write_winerror": 5,
+      "delete_winerror": 5,
+      "no_drop_write_ok": false,
+      "unchanged": true
+    }
+  ],
+  "control": {
+    "restored_sha256": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+    "orig_sha256": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181"
+  },
+  "residual_risk_demos": {
+    "backup_semantics_privilege_bypass": {
+      "without_drop": {
+        "op": "backup_write_probe",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "",
+        "drop_requested": false,
+        "pid": 20812,
+        "ok": true,
+        "error_type": "",
+        "errno": null,
+        "winerror": null,
+        "message": "",
+        "drop": null,
+        "written": 22,
+        "rc": 0
+      },
+      "with_drop": {
+        "op": "backup_write_probe",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 31292,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "sha_before": "03dbe8d07d704bfd3e54c2f12ec82fb33d2bd09dc3ceaa49f7493669ba8ea181",
+      "sha_after": "61489f3d55900f48a8cdc0261d45b0ae84629f6ad5b8cb7d4d2970e6589a80f6",
+      "bypass_possible_with_privileges": true,
+      "blocked_after_drop": true,
+      "note": "带 SeRestorePrivilege/SeBackupPrivilege 且使用 FILE_FLAG_BACKUP_SEMANTICS 的进程可绕过 ACL 写检查；剥离三项特权后同一调用被权限层拒绝（winerror=5）。因此正式启动/门禁/测试子进程必须先调用 disable_elevated_file_privileges()。"
+    },
+    "owner_admin_can_change_acl": {
+      "child": {
+        "op": "owner_remove_acl_then_write",
+        "path": "E:\\DLOS-CORR01-WP02-DEDICATED\\protected.bin",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 41324,
+        "ok": true,
+        "error_type": "",
+        "errno": null,
+        "winerror": null,
+        "message": "",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "sddl_after_remove": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+        "rc": 0
+      },
+      "can_change_acl_and_write": true,
+      "note": "ACL 不能防御对象所有者/管理员主动修改安全描述符；这是 ACL 方案的固有限局，必须在报告中披露，不能宣称绝对只读。"
+    }
+  },
+  "formal_probes": [
+    {
+      "path": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+      "write_open_drop": {
+        "op": "probe_write_open",
+        "path": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 39608,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "delete_open_drop": {
+        "op": "probe_delete_open",
+        "path": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 41592,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "write_open_no_drop": {
+        "op": "probe_write_open",
+        "path": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+        "arg": "",
+        "drop_requested": false,
+        "pid": 19180,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": null,
+        "rc": 0
+      },
+      "stat_before": {
+        "size": 5027783488,
+        "mtime_ns": 1796383079540623200,
+        "st_dev": 14309747575755868591,
+        "st_ino": 1125899906870877,
+        "nlink": 1
+      },
+      "stat_after": {
+        "size": 5027783488,
+        "mtime_ns": 1796383079540623200,
+        "st_dev": 14309747575755868591,
+        "st_ino": 1125899906870877,
+        "nlink": 1
+      },
+      "sha_before": null,
+      "sha_after": null,
+      "blocked": true,
+      "unchanged": true,
+      "sddl": "D:AI(D;ID;DCLCDTSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llama-server.exe",
+      "write_open_drop": {
+        "op": "probe_write_open",
+        "path": "E:\\Jarvis\\runtime\\llama-server.exe",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 39132,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "delete_open_drop": {
+        "op": "probe_delete_open",
+        "path": "E:\\Jarvis\\runtime\\llama-server.exe",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 33028,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "write_open_no_drop": {
+        "op": "probe_write_open",
+        "path": "E:\\Jarvis\\runtime\\llama-server.exe",
+        "arg": "",
+        "drop_requested": false,
+        "pid": 30204,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": null,
+        "rc": 0
+      },
+      "stat_before": {
+        "size": 21688,
+        "mtime_ns": 1796384872185738100,
+        "st_dev": 14309747575755868591,
+        "st_ino": 1125899906870867,
+        "nlink": 1
+      },
+      "stat_after": {
+        "size": 21688,
+        "mtime_ns": 1796384872185738100,
+        "st_dev": 14309747575755868591,
+        "st_ino": 1125899906870867,
+        "nlink": 1
+      },
+      "sha_before": "97e90fb59b1bfa5a4922f654aab1130f3e5b09429d1dc9f06ef39c9b8f61b23c",
+      "sha_after": "97e90fb59b1bfa5a4922f654aab1130f3e5b09429d1dc9f06ef39c9b8f61b23c",
+      "blocked": true,
+      "unchanged": true,
+      "sddl": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\llama.dll",
+      "write_open_drop": {
+        "op": "probe_write_open",
+        "path": "E:\\Jarvis\\runtime\\llama.dll",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 21960,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "delete_open_drop": {
+        "op": "probe_delete_open",
+        "path": "E:\\Jarvis\\runtime\\llama.dll",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 27736,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "write_open_no_drop": {
+        "op": "probe_write_open",
+        "path": "E:\\Jarvis\\runtime\\llama.dll",
+        "arg": "",
+        "drop_requested": false,
+        "pid": 40476,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": null,
+        "rc": 0
+      },
+      "stat_before": {
+        "size": 3609784,
+        "mtime_ns": 1796384872195437900,
+        "st_dev": 14309747575755868591,
+        "st_ino": 1125899906870868,
+        "nlink": 1
+      },
+      "stat_after": {
+        "size": 3609784,
+        "mtime_ns": 1796384872195437900,
+        "st_dev": 14309747575755868591,
+        "st_ino": 1125899906870868,
+        "nlink": 1
+      },
+      "sha_before": "7b97fe727f9f8082a4cb2a6e4294c49e384ca68582c0d621697707b0447b2715",
+      "sha_after": "7b97fe727f9f8082a4cb2a6e4294c49e384ca68582c0d621697707b0447b2715",
+      "blocked": true,
+      "unchanged": true,
+      "sddl": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    {
+      "path": "E:\\Jarvis\\runtime\\backend-manifest.json",
+      "write_open_drop": {
+        "op": "probe_write_open",
+        "path": "E:\\Jarvis\\runtime\\backend-manifest.json",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 12636,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "delete_open_drop": {
+        "op": "probe_delete_open",
+        "path": "E:\\Jarvis\\runtime\\backend-manifest.json",
+        "arg": "",
+        "drop_requested": true,
+        "pid": 9108,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": {
+          "dropped": [
+            "SeBackupPrivilege",
+            "SeRestorePrivilege",
+            "SeTakeOwnershipPrivilege"
+          ],
+          "not_present": [],
+          "errors": [],
+          "available": true
+        },
+        "rc": 0
+      },
+      "write_open_no_drop": {
+        "op": "probe_write_open",
+        "path": "E:\\Jarvis\\runtime\\backend-manifest.json",
+        "arg": "",
+        "drop_requested": false,
+        "pid": 24428,
+        "ok": false,
+        "error_type": "",
+        "errno": null,
+        "winerror": 5,
+        "message": "拒绝访问。",
+        "drop": null,
+        "rc": 0
+      },
+      "stat_before": {
+        "size": 981,
+        "mtime_ns": 1796384871944830400,
+        "st_dev": 14309747575755868591,
+        "st_ino": 1125899906870857,
+        "nlink": 1
+      },
+      "stat_after": {
+        "size": 981,
+        "mtime_ns": 1796384871944830400,
+        "st_dev": 14309747575755868591,
+        "st_ino": 1125899906870857,
+        "nlink": 1
+      },
+      "sha_before": "10a2cee0f759fe0d291fe3d529e718b739b4e9d8ab2ecd9b4dabc756121329c0",
+      "sha_after": "10a2cee0f759fe0d291fe3d529e718b739b4e9d8ab2ecd9b4dabc756121329c0",
+      "blocked": true,
+      "unchanged": true,
+      "sddl": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    }
+  ],
+  "acl_evidence": {
+    "dedicated": {
+      "base_before": "D:AI(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)",
+      "base_after": "D:AI(D;;DCLCDTSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)",
+      "file_before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "file_after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "dir_before": "D:AI(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)",
+      "dir_after": "D:AI(D;;DCLCDTSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)",
+      "inner_before": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "inner_after": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "alias_sddl_same_object": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)"
+    },
+    "formal": {
+      "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf": "D:AI(D;ID;DCLCDTSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "E:\\Jarvis\\runtime\\llama-server.exe": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "E:\\Jarvis\\runtime\\llama.dll": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "E:\\Jarvis\\runtime\\backend-manifest.json": "D:AI(D;;DCLCSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;AU)",
+      "E:\\Jarvis\\models": "D:AI(D;OICI;DCLCDTSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)",
+      "E:\\Jarvis\\runtime": "D:AI(D;;DTSD;;;S-1-5-21-110481005-1684135374-2650112510-1001)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;AU)"
+    }
+  },
+  "all_ok": true,
+  "summary": {
+    "operations": 20,
+    "passed": 20,
+    "formal_probes": 4,
+    "formal_blocked": 4
+  }
+}

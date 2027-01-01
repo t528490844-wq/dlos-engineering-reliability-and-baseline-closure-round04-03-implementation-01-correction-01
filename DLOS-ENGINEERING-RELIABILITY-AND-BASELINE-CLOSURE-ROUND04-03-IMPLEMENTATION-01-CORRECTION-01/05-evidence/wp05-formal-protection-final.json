@@ -1,0 +1,43 @@
+{
+  "schema": "dlos.corr01.final-formal-protection.v1",
+  "captured_utc": "2027-01-01T03:57:24Z",
+  "formal_root": "E:\\Jarvis",
+  "before_file_count": 1511,
+  "before_total_bytes": 9465126632,
+  "after_file_count": 1511,
+  "after_total_bytes": 9465126632,
+  "added": [],
+  "removed": [],
+  "changed": [],
+  "files_identical": true,
+  "audit": {
+    "sha256_before": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+    "sha256_after": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+    "record_count": 142,
+    "last_three_historical_records": [
+      {
+        "ts": "2026-12-31T21:36:08",
+        "request": "启动",
+        "action": "features",
+        "status": "verified"
+      },
+      {
+        "ts": "2026-12-31T21:36:14",
+        "request": "启动",
+        "action": "features",
+        "status": "verified"
+      },
+      {
+        "ts": "2026-12-31T21:37:37",
+        "request": "启动",
+        "action": "features",
+        "status": "verified"
+      }
+    ],
+    "preserved_unchanged": true
+  },
+  "acl_targets_checked": 22,
+  "acl_all_match_applied": true,
+  "acl_mismatches": [],
+  "all_ok": true
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "dlos.corr01.independent-reproduction.v1",
+  "captured_utc": "2027-01-01T03:56:22Z",
+  "reproduction_level": "same_machine_independent_directory",
+  "environment": {
+    "host": "DESKTOP-CU7QI36",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+    "cwd": "E:\\DLOS-CORR01-REPRO",
+    "user": "SHAONVDEMENG",
+    "level": "same_machine_independent_directory",
+    "note": "同机独立目录、独立进程复现；不是跨机器/跨环境复现"
+  },
+  "frozen_input_identity": {
+    "remediation_files": 711,
+    "config_sha256": "b1cddce6ee07cc8285b3d6910ad95b65800025b437cc3dc560022f94c9761a2f",
+    "isolation_sha256": "96187093f321fbd8ec2f273434803b2465262be2ab6663dd03ed66731bb126be",
+    "launch_sha256": "ca3718022c696937ccf354a8bd9ac49d357d70960f1443b9a4cabe6638da8e2d",
+    "gate_sha256": "85713b835953a340966ee28512fcfcfb6f401dd67c89622caaa5f379a4517138",
+    "test_wp01_sha256": "1fce220adeeec3fca7e7ac80bb390159fda9b7ae55a8dd74425c2a4a4f57e253",
+    "test_wp02_sha256": "7cf9254f89ae63a3cccb0073fd5756a127e67bd0006fbdded5513e29e4d90577"
+  },
+  "repro_dir": "E:\\DLOS-CORR01-REPRO",
+  "total_elapsed_s": 31.79,
+  "runs": {
+    "wp01": {
+      "rc": 0,
+      "elapsed_s": 21.69,
+      "log_tail": [
+        "  [ok]   W-12:formal_unchanged  {'audit_sha_same': True, 'data_same': True, 'logs_same': True}",
+        "",
+        "WP01: 58/58 PASS all_ok=True"
+      ]
+    },
+    "wp02": {
+      "rc": 0,
+      "elapsed_s": 4.41,
+      "log_tail": [
+        "  [ok] formal_probe:backend-manifest.json  {\"write_winerror\": 5, \"delete_winerror\": 5, \"no_drop_write_ok\": false, \"unchanged\": true}",
+        "[cleanup] dedicated base exists=False",
+        "WP02 write-block: 20/20 PASS, formal 4/4 blocked, all_ok=True"
+      ]
+    }
+  },
+  "comparisons": {
+    "wp01": {
+      "orig": {
+        "total": 58,
+        "passed": 58,
+        "all_ok": true
+      },
+      "repro": {
+        "total": 58,
+        "passed": 58,
+        "all_ok": true
+      },
+      "match": true
+    },
+    "wp02": {
+      "orig": {
+        "summary": {
+          "operations": 20,
+          "passed": 20,
+          "formal_probes": 4,
+          "formal_blocked": 4
+        },
+        "all_ok": true
+      },
+      "repro": {
+        "summary": {
+          "operations": 20,
+          "passed": 20,
+          "formal_probes": 4,
+          "formal_blocked": 4
+        },
+        "all_ok": true
+      },
+      "match": true
+    }
+  },
+  "diff_report": {
+    "differences": [],
+    "summary": "无差异"
+  },
+  "all_ok": true
+}

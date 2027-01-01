@@ -1,0 +1,220 @@
+{
+  "schema": "dlos.corr01.wp02.recycle-hardlink-cleanup.v1",
+  "captured_utc": "2027-01-01T03:38:04Z",
+  "removed_count": 21,
+  "meta_removed": [
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$I0OPTMI.node",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$I0WW4BH.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$I2JJHR7.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$I49HCQT.exe",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$I554YM1.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$I584FKF.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$I74O2PU.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$I8X7EVD.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$IDVMB41.json",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$IGOJ5D1.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$IH80BYC.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$ILNN9Z9.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$IMC7H1L.node",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$IO87T9L.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$IO8X4HN.json",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$IPNFHT4.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$ISPYOTK.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$ITHLQ6F.json",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$IUJLRT6.gguf",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$IUJMX8R.dll",
+    "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$IYUYHSM.dll"
+  ],
+  "removed": [
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$R0OPTMI.node",
+      "formal_object": "E:\\Jarvis\\runtime\\liblmstudio_bindings_vulkan.node",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870864,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$R0WW4BH.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\ggml_llamacpp.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870863,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$R2JJHR7.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\ggml-cpu.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870861,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$R49HCQT.exe",
+      "formal_object": "E:\\Jarvis\\runtime\\llama-server.exe",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870867,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$R554YM1.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\ggml-base.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870860,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$R584FKF.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\mtmd.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870873,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$R74O2PU.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\ggml-vulkan.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870862,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$R8X7EVD.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\VCRUNTIME140_1.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870876,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RDVMB41.json",
+      "formal_object": "E:\\Jarvis\\runtime\\backend-manifest.json",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870857,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RGOJ5D1.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\VCRUNTIME140.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870875,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RH80BYC.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\llama.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870868,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RLNN9Z9.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\llama-server-impl.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870866,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RMC7H1L.node",
+      "formal_object": "E:\\Jarvis\\runtime\\llm_engine_vulkan.node",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870870,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RO87T9L.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\lmstudiocore.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870871,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RO8X4HN.json",
+      "formal_object": "E:\\Jarvis\\runtime\\engine-protocol-server-artifacts.json",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870859,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RPNFHT4.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\VCOMP140.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870874,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RSPYOTK.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\llm_engine.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870869,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RTHLQ6F.json",
+      "formal_object": "E:\\Jarvis\\runtime\\display-data.json",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870858,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RUJLRT6.gguf",
+      "formal_object": "E:\\Jarvis\\models\\Qwen3-8B-Q4_K_M.gguf",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870877,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RUJMX8R.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\MSVCP140.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870872,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    },
+    {
+      "recycle_link": "E:\\$RECYCLE.BIN\\S-1-5-21-110481005-1684135374-2650112510-1001\\$RYUYHSM.dll",
+      "formal_object": "E:\\Jarvis\\runtime\\llama-common.dll",
+      "st_dev": 14309747575755868591,
+      "st_ino": 1125899906870865,
+      "formal_nlink_before": 2,
+      "formal_nlink_after": 1,
+      "formal_exists": true
+    }
+  ],
+  "formal_objects_still_nlink_gt1": []
+}

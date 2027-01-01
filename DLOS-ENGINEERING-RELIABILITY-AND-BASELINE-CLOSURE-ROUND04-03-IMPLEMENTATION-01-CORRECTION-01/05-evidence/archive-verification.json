@@ -1,0 +1,25 @@
+{
+  "schema": "dlos.corr01.archive-verification.v1",
+  "captured_utc": "2027-01-01T04:05:50Z",
+  "zip_sha256": "d91060b76bb1ede8280aface9acd18a1d60f17b78cdd8b3b47e9468f0cbd982e",
+  "zip_bytes": 1069303258,
+  "member_count_expected": 1692,
+  "member_count_zip": 1692,
+  "extracted_count": 1692,
+  "zip_extract_mismatches": [],
+  "sha256sums_lines": 1691,
+  "sha256sums_mismatches": [],
+  "manifest_files": 1690,
+  "manifest_mismatches": [],
+  "members_not_extracted": [],
+  "extracted_not_in_members": [],
+  "checks": {
+    "zip_members_equal_extracted": true,
+    "all_extracted_hashes_match_source": true,
+    "sha256sums_all_match": true,
+    "manifest_all_match": true,
+    "manifest_equals_zip_members_minus_archive": true
+  },
+  "all_ok": true,
+  "elapsed_s": 122.23
+}

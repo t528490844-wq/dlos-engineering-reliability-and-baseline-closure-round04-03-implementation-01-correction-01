@@ -1,0 +1,57 @@
+{
+  "schema": "dlos.corr01.wp02.route-evaluation.v1",
+  "captured_utc": "2027-01-01T03:48:43Z",
+  "routes": {
+    "A_independent_copy": {
+      "description": "把正式 models/runtime 复制到独立测试根，测试进程只访问副本",
+      "disk_bytes": 5092365695,
+      "file_count": 21,
+      "copy_elapsed_s": 213.89,
+      "throughput_mb_s": 23.81,
+      "hash_consistency": "21/21 SHA-256 与正式一致（见 wp02-test-root-copy.json）",
+      "version_identity": "模型/运行时文件逐字节一致，版本身份与正式相同",
+      "hardware_env": "同机同卷（E:），未改变 GPU/CPU/运行时",
+      "performance": "推理读取副本与正式同盘同文件系统，性能预期无差异；启动前一次性复制成本约 214 s（5.09 GB，约 23.8 MB/s）",
+      "isolation_effect": "测试进程对副本的任何写入都不影响正式对象；测试根 nlink=1、无硬链接、无重解析点",
+      "compatibility": "无需管理员权限/改系统配置；不改正式目录文件",
+      "verdict": "采用（测试根路线）"
+    },
+    "B_os_acl": {
+      "description": "对正式 models/runtime 共享对象施加当前用户显式 Deny ACE，并在启动/门禁/测试子进程剥离 SeBackup/SeRestore/SeTakeOwnership 特权",
+      "targets": 22,
+      "masks": {
+        "models_dir": "0x10046 (inherit=True)",
+        "runtime_dir": "0x10040",
+        "runtime_files": "0x10006"
+      },
+      "disk_bytes": 0,
+      "performance": "可忽略（仅安全描述符修改与启动时一次令牌调整）",
+      "proof": "专用对象 20/20 阻断操作通过；正式对象 4/4 写/删打开被拒(winerror=5)；ACL 移除后同一操作立即成功（控制组）",
+      "limits": [
+        "对象所有者/管理员可修改 DACL 绕过（owner_remove_acl_then_write 实测成功）",
+        "带 SeBackupPrivilege/SeRestorePrivilege 且使用 FILE_FLAG_BACKUP_SEMANTICS 的进程可绕过（实测成功）；必须先剥离三项特权",
+        "ACL 保护不覆盖未列入清单的新建对象；正式目录新增共享文件需同步登记"
+      ],
+      "compatibility": "仅改正式目录安全描述符，不改文件字节；已备份 SDDL 可回滚",
+      "verdict": "采用（纵深防御层，不作为唯一只读证明）"
+    },
+    "C_independent_readonly_env": {
+      "description": "独立本地用户/受限令牌/只读挂载或独立 VHD 运行测试",
+      "disk_bytes": 0,
+      "performance": "取决于实现（只读挂载/VHD 有管理开销）",
+      "limits": [
+        "需要创建本地账户/挂载卷等系统级变更，超出本轮授权范围",
+        "仍需配合独立复制或只读挂载验证，运维复杂度高"
+      ],
+      "compatibility": "对现有启动链侵入较大",
+      "verdict": "本轮未实施，列为后续加固备选（NOT_EXECUTED）"
+    }
+  },
+  "chosen": "A + B 组合：测试根使用独立复制（消除硬链接），正式共享对象叠加 OS 级 ACL Deny 并在子进程剥离高权限特权；C 作为后续可选项",
+  "residual_risks": [
+    "管理员/所有者可改 DACL 绕过 ACL（固有限局）",
+    "未剥离 SeBackup/SeRestore 特权的进程可用备份语义绕过 ACL",
+    "ACL 仅覆盖已登记的 22 个正式共享目标",
+    "目录固定句柄仅覆盖进程生命周期，进程退出后释放；残余 TOCTOU 窗口已在 WP01 报告披露"
+  ]
+}

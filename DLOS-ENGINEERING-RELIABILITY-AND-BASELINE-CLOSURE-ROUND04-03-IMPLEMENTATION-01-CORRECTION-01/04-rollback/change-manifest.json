@@ -1,0 +1,98 @@
+{
+  "schema": "dlos.corr01.change-manifest.v1",
+  "captured_utc": "2027-01-01T03:54:52Z",
+  "prior_root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01-CORRECTION-01\\00-input-frozen\\IMPLEMENTATION-01\\01-remediation",
+  "current_root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01-CORRECTION-01\\01-remediation",
+  "exclude": {
+    "dirs": [
+      ".git",
+      ".pytest_cache",
+      "__pycache__",
+      "node_modules"
+    ],
+    "suffixes": [
+      ".pyc",
+      ".pyo"
+    ],
+    "note": ".git 元数据与 __pycache__ 字节码不计入代码变更清单"
+  },
+  "counts": {
+    "modified": 9,
+    "added": 0,
+    "deleted": 0
+  },
+  "files": [
+    {
+      "path": ".uishot/gate_on_verify.py",
+      "change": "modified",
+      "before_sha256": "cb50e59b2120fb3138fd37bdc4dbd2e60b893ce8a72495c1e5fc06734a5742fc",
+      "before_bytes": 21085,
+      "after_sha256": "85713b835953a340966ee28512fcfcfb6f401dd67c89622caaa5f379a4517138",
+      "after_bytes": 23736
+    },
+    {
+      "path": "core_main.py",
+      "change": "modified",
+      "before_sha256": "a5cb9d0e8034c85ba3a42394ce468c03c48ecac5e8d24fb970c750bb78d87987",
+      "before_bytes": 2143,
+      "after_sha256": "54da9661268c5fb04eff1d762cebae12151835d1685f58108b71bee5abb33868",
+      "after_bytes": 2290
+    },
+    {
+      "path": "inference_main.py",
+      "change": "modified",
+      "before_sha256": "9dfe58a03f7b5b601bdf8909a193e57477b4721223f8c035aeddeb86448b0ec3",
+      "before_bytes": 4724,
+      "after_sha256": "f3e9d7ee07c442d87626cadf741209a3f00d358be278b8cb6520521f0279b477",
+      "after_bytes": 5202
+    },
+    {
+      "path": "jarvis/cli.py",
+      "change": "modified",
+      "before_sha256": "c3790513717cb391904ed5c59ec88253775ebceb9f3bf288f3ed6e987f5b9e10",
+      "before_bytes": 11747,
+      "after_sha256": "3fce2b68c248d9ea69a6ab80995da00b230eaa3f075aba804f6a5bb95a785727",
+      "after_bytes": 12544
+    },
+    {
+      "path": "jarvis/config.py",
+      "change": "modified",
+      "before_sha256": "3f9ba558d2c816a047e8b10b11e6c9f7ff885ca14b9aa8f0b11b1c0be2816c96",
+      "before_bytes": 10203,
+      "after_sha256": "0769bb3f7310a7300dc6993d27f2446b60c5a49860c71c244892c548a27b5eb4",
+      "after_bytes": 11602
+    },
+    {
+      "path": "jarvis/entry.py",
+      "change": "modified",
+      "before_sha256": "aa268788dd45078c3c2beaa4c8cad4df30cfe3312da0c140e1fdec1d9f6121f5",
+      "before_bytes": 11617,
+      "after_sha256": "66f0a1f6c65dcf24463fafc1b72204fc490cd210cd7f0487fda4b1c7e222cbc1",
+      "after_bytes": 11884
+    },
+    {
+      "path": "jarvis/isolation.py",
+      "change": "modified",
+      "before_sha256": "da94d3d688dd2a42b80ca406c977311d3030374425e5de5275c3d2933311be09",
+      "before_bytes": 3592,
+      "after_sha256": "96187093f321fbd8ec2f273434803b2465262be2ab6663dd03ed66731bb126be",
+      "after_bytes": 25777
+    },
+    {
+      "path": "jarvis/supervisor.py",
+      "change": "modified",
+      "before_sha256": "30a3f3422638c6136279f2da51bdeac72c0f2c7767aca5f2e7328bda060bf07a",
+      "before_bytes": 16263,
+      "after_sha256": "c216d04dad6e0fd9ff85d26a79075241edf6c55b124c2356c96e256b04844d3b",
+      "after_bytes": 17691
+    },
+    {
+      "path": "launch.pyw",
+      "change": "modified",
+      "before_sha256": "35ac6c65144b484902a6414d09d4c531dba7a73e4433af259dcade1dae31687f",
+      "before_bytes": 5952,
+      "after_sha256": "ca3718022c696937ccf354a8bd9ac49d357d70960f1443b9a4cabe6638da8e2d",
+      "after_bytes": 8419
+    }
+  ]
+}
