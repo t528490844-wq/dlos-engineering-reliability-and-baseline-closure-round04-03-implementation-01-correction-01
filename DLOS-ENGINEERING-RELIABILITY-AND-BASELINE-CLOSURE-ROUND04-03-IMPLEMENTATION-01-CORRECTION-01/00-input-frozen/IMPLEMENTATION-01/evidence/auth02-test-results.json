@@ -1,0 +1,168 @@
+{
+  "schema": "dlos.round04-03.impl01.auth02-results.v1",
+  "generated_utc": "2026-12-31T15:10:19.609788+00:00",
+  "tests_total": 10,
+  "tests_passed": 10,
+  "all_ok": true,
+  "gate_run": {
+    "returncode": 0,
+    "log": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\auth02-gate-run.log",
+    "identity_json": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\evidence\\gate-identity-run.json",
+    "tests_in_gate": 14
+  },
+  "formal_directory_drift": {
+    "data": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "browser-profile": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "runtime": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    }
+  },
+  "checks": [
+    {
+      "id": "G-01",
+      "status": "PASS",
+      "detail": {
+        "git_head": "164ef7a89e35fd30a749776ed14928353e741691",
+        "branch": "master",
+        "workspace_clean": true,
+        "tracked_diff_status": "clean",
+        "untracked_file_count": 0,
+        "tag_equals_head": true
+      }
+    },
+    {
+      "id": "G-02",
+      "status": "PASS",
+      "detail": {
+        "workspace_clean": false,
+        "tracked_diff_status": "dirty(1 lines)",
+        "tracked_diff_sha256": "536ecec527f206e759e72d19c01a4061d0054e0e5e3d885098d7a0ef1b151699"
+      }
+    },
+    {
+      "id": "G-03",
+      "status": "PASS",
+      "detail": {
+        "untracked_file_count": 1,
+        "untracked_sample": [
+          "untracked-note.txt"
+        ],
+        "untracked_list_sha256": "e85922b356d9301621974efd6120e6ade45a7ccf2614d14be9399a8ba1d905f7"
+      }
+    },
+    {
+      "id": "G-04",
+      "status": "PASS",
+      "detail": {
+        "git_head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+        "branch": "master",
+        "nearest_tag": "v0.35.8",
+        "nearest_tag_commit": "6be35dc0552ed5daf01a59b7eec2023b00fc3d7f",
+        "tag_equals_head": false,
+        "head_commits_ahead_of_tag": "5",
+        "version_string": "0.35.8",
+        "workspace_clean": false,
+        "tracked_diff_status": "dirty(4 lines)",
+        "untracked_file_count": 1,
+        "untracked_sample": [
+          "jarvis/isolation.py"
+        ]
+      }
+    },
+    {
+      "id": "G-05",
+      "status": "PASS",
+      "detail": {
+        "git_head": "UNAVAILABLE(head: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git)",
+        "branch": "UNAVAILABLE(branch: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git)",
+        "workspace_clean": "UNAVAILABLE(git status)",
+        "unavailable_fields": [
+          "head: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git",
+          "branch: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git",
+          "tracked_diff: git diff rc=129: warning: Not a git repository. Use --no-index to compare two paths outside a working tree\nusage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\n",
+          "staged_diff: git diff rc=129: error: unknown option `cached'\nusage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\nDiff output format options\n    -p, --patch           genera",
+          "untracked: git ls-files rc=128: fatal: not a git repository (or any of the parent directories): .git",
+          "ignored_untracked: git ls-files rc=128: fatal: not a git repository (or any of the parent directories): .git",
+          "tag_commit: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git",
+          "head_ahead_of_tag: git rev-list rc=128: fatal: not a git repository (or any of the parent directories): .git",
+          "describe: git describe rc=128: fatal: not a git repository (or any of the parent directories): .git"
+        ]
+      }
+    },
+    {
+      "id": "G-06",
+      "status": "PASS",
+      "detail": {
+        "identity_snapshot": {
+          "file_count": 145,
+          "digest_sha256": "e188546a6714cc50b70cd2c4e62ee210924b1a198ea2c231267bf525193716f8"
+        },
+        "recomputed": "e188546a6714cc50b70cd2c4e62ee210924b1a198ea2c231267bf525193716f8"
+      }
+    },
+    {
+      "id": "G-07",
+      "status": "PASS",
+      "detail": {
+        "end_time_utc": "2026-12-31T15:09:41Z",
+        "end_snapshot_match": true
+      }
+    },
+    {
+      "id": "G-08",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "log": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\auth02-gate-run.log",
+        "identity_json": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\evidence\\gate-identity-run.json",
+        "log_has_14_of_14": true,
+        "start": "2026-12-31T15:09:42Z",
+        "end": "2026-12-31T15:10:15Z",
+        "snapshot_match": true,
+        "config_sha_matches": true
+      }
+    },
+    {
+      "id": "G-09",
+      "status": "PASS",
+      "detail": {
+        "remediated_config_require_auth_false_preserved": true,
+        "config_sha256": "b1cddce6ee07cc8285b3d6910ad95b65800025b437cc3dc560022f94c9761a2f"
+      }
+    },
+    {
+      "id": "G-10",
+      "status": "PASS",
+      "detail": {
+        "drifts": {
+          "data": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "browser-profile": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "runtime": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          }
+        },
+        "audit_unchanged": true
+      }
+    }
+  ]
+}

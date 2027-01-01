@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" font-family="Microsoft YaHei, Segoe UI, sans-serif">
+  <rect width="900" height="480" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">AUTH-07 · 测试模式隔离边界（启动前硬检查）</text>
+
+  <rect x="30" y="70" width="250" height="250" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="155" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b">正式根（只读）</text>
+  <text x="50" y="128" font-size="13" fill="#7f1d1d">E:\Jarvis</text>
+  <text x="50" y="156" font-size="12" fill="#7f1d1d">data\ (audit.jsonl)</text>
+  <text x="50" y="180" font-size="12" fill="#7f1d1d">browser-profile\</text>
+  <text x="50" y="204" font-size="12" fill="#7f1d1d">runtime\</text>
+  <text x="50" y="228" font-size="12" fill="#7f1d1d">models\  logs\  cache\  outputs\</text>
+  <text x="50" y="266" font-size="12" fill="#991b1b" font-weight="700">本轮 1,462 文件零漂移</text>
+  <text x="50" y="288" font-size="12" fill="#991b1b">audit.jsonl SHA 8f196894…a970 未变</text>
+
+  <rect x="620" y="70" width="250" height="250" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="745" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">测试根（全部可写）</text>
+  <text x="640" y="128" font-size="13" fill="#064e3b">JARVIS_TEST_ROOT / --test-root</text>
+  <text x="640" y="154" font-size="12" fill="#064e3b">root\  data\  models\  runtime\  deps\</text>
+  <text x="640" y="178" font-size="12" fill="#064e3b">logs\  browser-profile\  cache\</text>
+  <text x="640" y="202" font-size="12" fill="#064e3b">outputs\  data\audit.jsonl</text>
+  <text x="640" y="234" font-size="12" fill="#065f46" font-weight="700">10 项路径统一由测试根派生</text>
+  <text x="640" y="258" font-size="12" fill="#065f46">禁止回退 E:\Jarvis 默认值</text>
+  <text x="640" y="282" font-size="12" fill="#065f46">不共享正式浏览器 Profile</text>
+  <text x="640" y="306" font-size="12" fill="#065f46">审计/日志/DB 仅写测试根</text>
+
+  <rect x="315" y="120" width="270" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="450" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">jarvis/isolation.py</text>
+  <text x="330" y="174" font-size="12" fill="#1e40af">normalize()：expandvars + resolve</text>
+  <text x="330" y="196" font-size="12" fill="#1e40af">is_within()：c == p or is_relative_to</text>
+  <text x="330" y="218" font-size="12" fill="#1e40af">enforce_isolation()：</text>
+  <text x="342" y="238" font-size="12" fill="#1e40af">测试根不得与正式根相交</text>
+  <text x="342" y="256" font-size="12" fill="#1e40af">全部可写路径必须在测试根内</text>
+
+  <path d="M315 195 L282 195" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M585 195 L618 195" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="170" y="360" width="560" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="450" y="386" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">越界 → IsolationError（在任何 mkdir / DB / 审计写入之前）</text>
+  <text x="450" y="410" text-anchor="middle" font-size="12" fill="#9a3412">覆盖：测试根=正式根、.. 逃逸、相对路径越界、大小写/./等价路径、配置误指正式根、显式 data_dir 越界</text>
+  <text x="450" y="432" text-anchor="middle" font-size="12" fill="#9a3412">I-06～I-12 实测拒绝；I-13 缺失配置不回退；I-14 目录自动创建于测试根内</text>
+</svg>

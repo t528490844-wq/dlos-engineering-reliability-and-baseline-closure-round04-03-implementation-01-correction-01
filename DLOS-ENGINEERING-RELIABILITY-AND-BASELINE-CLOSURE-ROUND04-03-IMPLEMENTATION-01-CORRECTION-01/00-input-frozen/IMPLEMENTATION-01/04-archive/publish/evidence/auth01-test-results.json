@@ -1,0 +1,164 @@
+{
+  "schema": "dlos.round04-03.impl01.auth01-results.v1",
+  "generated_utc": "2026-12-31T14:59:11.834028+00:00",
+  "port": 8765,
+  "tests_total": 10,
+  "tests_passed": 10,
+  "all_ok": true,
+  "formal_directory_drift": {
+    "data": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "browser-profile": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "runtime": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    }
+  },
+  "checks": [
+    {
+      "id": "S-00",
+      "status": "PASS",
+      "detail": {
+        "port": 8765,
+        "initially_open": false
+      }
+    },
+    {
+      "id": "S-01",
+      "status": "PASS",
+      "detail": {
+        "returncode": null,
+        "err": "TIMEOUT",
+        "status_code": 200,
+        "identity_keys": [
+          "active_sessions",
+          "created_at",
+          "dpapi",
+          "enabled_factors",
+          "factors",
+          "hardware",
+          "initialized",
+          "key_protection",
+          "locked_for",
+          "policies",
+          "policy",
+          "policy_explicit"
+        ]
+      }
+    },
+    {
+      "id": "S-02",
+      "status": "PASS",
+      "detail": {
+        "repeats": [
+          {
+            "round": 1,
+            "returncode": 0,
+            "err": null,
+            "port_open": true
+          },
+          {
+            "round": 2,
+            "returncode": 0,
+            "err": null,
+            "port_open": true
+          },
+          {
+            "round": 3,
+            "returncode": 0,
+            "err": null,
+            "port_open": true
+          }
+        ],
+        "status_after": 200
+      }
+    },
+    {
+      "id": "S-05",
+      "status": "PASS",
+      "detail": {
+        "probe": {
+          "status": "jarvis",
+          "detail": "service identity /api/auth/status matched"
+        }
+      }
+    },
+    {
+      "id": "S-06",
+      "status": "PASS",
+      "detail": {
+        "shutdown_http": true,
+        "port_closed": true
+      }
+    },
+    {
+      "id": "S-07",
+      "status": "PASS",
+      "detail": {
+        "returncode": null,
+        "err": "TIMEOUT"
+      }
+    },
+    {
+      "id": "S-08",
+      "status": "PASS",
+      "detail": {
+        "killed_pids": [
+          34208
+        ],
+        "down_after_kill": true,
+        "recovered": true,
+        "returncode": null,
+        "err": "TIMEOUT"
+      }
+    },
+    {
+      "id": "S-09",
+      "status": "PASS",
+      "detail": {
+        "returncode": 2,
+        "err": null,
+        "probe": "{\"status\": \"foreign\", \"detail\": \"HTTP response lacked Jarvis service identity\"}"
+      }
+    },
+    {
+      "id": "S-10",
+      "status": "PASS",
+      "detail": {
+        "probe": "{\"status\": \"jarvis\", \"detail\": \"service identity /api/auth/status matched\"}"
+      }
+    },
+    {
+      "id": "S-11",
+      "status": "PASS",
+      "detail": {
+        "drifts": {
+          "data": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "browser-profile": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "runtime": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          }
+        },
+        "audit_unchanged": true
+      }
+    }
+  ]
+}

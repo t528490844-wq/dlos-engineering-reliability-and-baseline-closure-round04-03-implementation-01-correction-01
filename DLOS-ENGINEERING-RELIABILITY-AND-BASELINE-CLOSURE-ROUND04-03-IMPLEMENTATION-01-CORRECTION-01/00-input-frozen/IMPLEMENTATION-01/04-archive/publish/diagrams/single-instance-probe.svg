@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Microsoft YaHei, Segoe UI, sans-serif">
+  <rect width="900" height="470" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">AUTH-01 · 启动器单实例三态探测（不依赖页面标题）</text>
+
+  <rect x="30" y="70" width="170" height="80" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="115" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">launch.pyw</text>
+  <text x="115" y="124" text-anchor="middle" font-size="12" fill="#1e40af">PORT = 8765</text>
+  <text x="115" y="142" text-anchor="middle" font-size="12" fill="#1e40af">main()</text>
+
+  <path d="M200 110 L270 110" stroke="#6b7280" stroke-width="2" marker-end="url(#a2)"/>
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker></defs>
+
+  <rect x="272" y="66" width="250" height="90" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="397" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">_probe(8765)</text>
+  <text x="287" y="116" font-size="12" fill="#5b21b6">GET /api/auth/status</text>
+  <text x="287" y="138" font-size="12" fill="#5b21b6">_is_jarvis_status(obj)：6 个身份键 + 类型</text>
+
+  <path d="M522 92 L620 92" stroke="#059669" stroke-width="2" marker-end="url(#a2)"/>
+  <path d="M522 112 L620 112" stroke="#dc2626" stroke-width="2" marker-end="url(#a2)"/>
+  <path d="M522 132 L620 132" stroke="#d97706" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="622" y="66" width="248" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="636" y="90" font-size="13" font-weight="700" fill="#065f46">jarvis → 已在运行</text>
+  <text x="636" y="110" font-size="11" fill="#065f46">唤起窗口 / HEADLESS 直接返回码 0</text>
+
+  <rect x="622" y="132" width="248" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="636" y="156" font-size="13" font-weight="700" fill="#991b1b">foreign → 拒绝启动</text>
+  <text x="636" y="176" font-size="11" fill="#991b1b">端口被非 Jarvis 占用，返回码 2</text>
+
+  <rect x="622" y="198" width="248" height="58" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="636" y="222" font-size="13" font-weight="700" fill="#92400e">unreachable → 启动服务</text>
+  <text x="636" y="242" font-size="11" fill="#92400e">app.py --port 8765 [--test-root tr]</text>
+
+  <text x="30" y="300" font-size="14" font-weight="700" fill="#1f2937">身份判据（/api/auth/status 返回 JSON）</text>
+  <rect x="30" y="314" width="840" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="46" y="338" font-size="12" fill="#334155">require_auth: bool · unlocked: bool · active_sessions: int · session_ttl: int · policies: list|dict · thresholds: dict</text>
+  <text x="46" y="360" font-size="12" fill="#334155">页面标题任意变化（S-10）仍判 jarvis；不修改 index.html 标题；不改服务端端口与 WebSocket 契约</text>
+
+  <text x="30" y="408" font-size="14" font-weight="700" fill="#1f2937">实测（10/10 PASS）</text>
+  <text x="30" y="432" font-size="12" fill="#334155">S-02 三轮重复启动均返回 0 且监听 PID 唯一；S-06 关闭；S-07 重启；S-08 强杀恢复；S-09 外来服务返回码 2；S-11 正式目录零漂移</text>
+</svg>

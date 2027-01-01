@@ -1,0 +1,14 @@
+[ok] R-01 {"drifts_vs_freeze": {"data": {"added": [], "removed": [], "changed": []}, "browser-profile": {"added": [], "removed": [], "changed": []}, "runtime": {"added": [], "removed": [], "changed": []}}, "counts": {"data": 25, "browser-profile": 1416, "runtime": 21}}
+[ok] R-02 {"first_launch_wait": null, "port_open": true, "status_code": 200, "listener_pids": ["32836"], "isolation_log": true, "test_root_audit": true, "test_root_browser_profile": true, "test_root_written_files": ["data/audit.jsonl", "data/audit.key", "data/idempotency.db", "data/idempotency.db-shm", "data/
+[ok] R-03 {"repeats": [{"round": 1, "returncode": 0, "port_open": true, "listener_pids": ["32836"]}, {"round": 2, "returncode": 0, "port_open": true, "listener_pids": ["32836"]}, {"round": 3, "returncode": 0, "port_open": true, "listener_pids": ["32836"]}], "pids_after": ["32836"], "single_pid_unchanged": tru
+[ok] R-04 {"shutdown1": true, "down1": true, "relaunch_up": true, "status2": 200, "pids2": ["32988"], "shutdown2": true, "down2": true}
+[ok] R-05 {"gate_returncode": 0, "log": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\integrated-gate-run.log", "identity_json": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEM
+[ok] R-06 {"orig_case_count": 14, "new_case_count": 14, "case_names_identical": true, "ok_lines": 14, "port_constant_unchanged": true, "entry_diff_touches_ws_or_port": false, "dev_config_require_auth_false": true}
+[ok] R-07 {"changed": ["app.py", "jarvis/config.py", "jarvis/entry.py", "launch.pyw"], "staged": [], "untracked": ["jarvis/isolation.py"], "numstat": ["3\t1\tapp.py", "80\t13\tjarvis/config.py", "8\t7\tjarvis/entry.py", "68\t9\tlaunch.pyw"], "matches_rollback_before_fingerprints": true}
+[ok] R-08 {"drifts_vs_freeze": {"data": {"added": [], "removed": [], "changed": []}, "browser-profile": {"added": [], "removed": [], "changed": []}, "runtime": {"added": [], "removed": [], "changed": []}}, "audit_sha_before": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970", "audit_sha_after
+{
+  "total": 8,
+  "passed": 8,
+  "all_ok": true,
+  "failed": []
+}

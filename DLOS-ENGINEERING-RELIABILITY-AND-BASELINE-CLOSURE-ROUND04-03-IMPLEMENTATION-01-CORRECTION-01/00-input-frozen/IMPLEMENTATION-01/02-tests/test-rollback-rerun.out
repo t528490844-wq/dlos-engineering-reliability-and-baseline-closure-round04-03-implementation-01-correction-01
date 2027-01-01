@@ -1,0 +1,11 @@
+{
+  "all_ok": true,
+  "baseline_restored": {
+    "git_diff_empty": true,
+    "git_staged_empty": true,
+    "gate_equals_original": true,
+    "isolation_removed": true,
+    "tracked_match_head": true
+  },
+  "forward_restore_exact": true
+}

@@ -1,0 +1,52 @@
+
+=== launch at 2026-12-31T14:53:33.302178+00:00 ===
+[ WARN:0@0.809] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.810] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.810] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:1@42.648] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:1@42.649] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:1@42.649] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+
+=== launch at 2026-12-31T14:54:18.346735+00:00 ===
+
+=== launch at 2026-12-31T14:54:18.593610+00:00 ===
+
+=== launch at 2026-12-31T14:54:18.843987+00:00 ===
+
+=== launch at 2026-12-31T14:54:20.453622+00:00 ===
+[ WARN:0@0.828] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.828] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.829] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+
+=== launch at 2026-12-31T14:55:05.897926+00:00 ===
+[ WARN:0@0.813] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.814] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.814] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+
+=== launch at 2026-12-31T14:55:54.079525+00:00 ===
+
+=== launch at 2026-12-31T14:56:48.658901+00:00 ===
+[ WARN:0@0.773] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.773] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.773] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:1@42.663] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:1@42.663] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:1@42.663] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+
+=== launch at 2026-12-31T14:57:33.707397+00:00 ===
+
+=== launch at 2026-12-31T14:57:33.923715+00:00 ===
+
+=== launch at 2026-12-31T14:57:34.135923+00:00 ===
+
+=== launch at 2026-12-31T14:57:35.674762+00:00 ===
+[ WARN:0@0.773] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.774] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.774] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+
+=== launch at 2026-12-31T14:58:21.108752+00:00 ===
+[ WARN:0@0.778] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.779] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.779] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+
+=== launch at 2026-12-31T14:59:09.287494+00:00 ===

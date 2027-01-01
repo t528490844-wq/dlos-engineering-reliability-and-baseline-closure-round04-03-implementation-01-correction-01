@@ -1,0 +1,134 @@
+{
+  "schema": "dlos.round04-03.impl01.package-verification.v1",
+  "generated_utc": "2026-12-31T15:18:52.224391+00:00",
+  "zip_sha256": "1380e6f30e43b30cff55d3269d064f683ba3adebef0e55baf550aa7df8255e98",
+  "zip_bytes": 412363,
+  "checks_total": 12,
+  "checks_passed": 12,
+  "all_ok": true,
+  "checks": [
+    {
+      "id": "V-01",
+      "ok": true,
+      "detail": {
+        "zip_bytes": 412363,
+        "zip_sha256": "1380e6f30e43b30cff55d3269d064f683ba3adebef0e55baf550aa7df8255e98"
+      }
+    },
+    {
+      "id": "V-02",
+      "ok": true,
+      "detail": {
+        "members": 62,
+        "dirs": 0,
+        "dups": 0,
+        "unsafe": [],
+        "testzip": null
+      }
+    },
+    {
+      "id": "V-03",
+      "ok": true,
+      "detail": {
+        "members": 62,
+        "extracted_bytes": 1462448
+      }
+    },
+    {
+      "id": "V-04",
+      "ok": true,
+      "detail": {
+        "lines": 60,
+        "bad": []
+      }
+    },
+    {
+      "id": "V-05",
+      "ok": true,
+      "detail": {
+        "entries": 62,
+        "bad": [],
+        "self_entry": {
+          "path": "MANIFEST.json",
+          "bytes": null,
+          "sha256": null,
+          "self_reference": true
+        }
+      }
+    },
+    {
+      "id": "V-06",
+      "ok": true,
+      "detail": {
+        "actual_files": 62,
+        "manifest_entries": 62
+      }
+    },
+    {
+      "id": "V-07",
+      "ok": true,
+      "detail": {
+        "reports_md": 17,
+        "files": [
+          "01-EXECUTIVE-SUMMARY.md",
+          "02-BASELINE-IDENTITY-AND-FREEZE.md",
+          "03-WORKSPACE-ISOLATION-PROOF.md",
+          "04-AUTH-07-ISOLATION-IMPLEMENTATION.md",
+          "05-AUTH-01-SINGLE-INSTANCE-IMPLEMENTATION.md",
+          "06-AUTH-02-ENGINEERING-IDENTITY-IMPLEMENTATION.md",
+          "07-MODIFIED-FILES-INVENTORY.md",
+          "08-MODIFIED-FILES-DIFF.md",
+          "08-MODIFIED-FILES-DIFF.patch",
+          "09-TEST-PLAN-AND-RESULTS.md",
+          "10-TEST-LOGS.md",
+          "11-FORMAL-DIRECTORY-PROTECTION-PROOF.md",
+          "12-ROLLBACK-PLAN-AND-VERIFICATION.md",
+          "13-INTEGRATED-REGRESSION-REPORT.md",
+          "14-RISKS-AND-OPEN-ISSUES.md",
+          "15-SHA256-MANIFEST-NOTES.md",
+          "16-REPRODUCIBLE-RUN-GUIDE.md",
+          "17-OWNER-AUTHORIZATION-USAGE-LOG.md"
+        ]
+      }
+    },
+    {
+      "id": "V-08",
+      "ok": true,
+      "detail": {
+        "auth07-test-results.json": true,
+        "auth01-test-results.json": true,
+        "auth02-test-results.json": true,
+        "integrated-regression-results.json": true,
+        "rollback-verification.json": true
+      }
+    },
+    {
+      "id": "V-09",
+      "ok": true,
+      "detail": {
+        "bom_files": []
+      }
+    },
+    {
+      "id": "V-10",
+      "ok": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "id": "V-11",
+      "ok": true,
+      "detail": {
+        "files_containing_zip_sha256": []
+      }
+    },
+    {
+      "id": "V-12",
+      "ok": true,
+      "detail": {
+        "missing": []
+      }
+    }
+  ]
+}

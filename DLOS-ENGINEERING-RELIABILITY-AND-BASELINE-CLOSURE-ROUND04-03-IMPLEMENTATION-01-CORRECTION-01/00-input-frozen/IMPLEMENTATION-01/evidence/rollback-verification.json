@@ -1,0 +1,202 @@
+{
+  "schema": "dlos.round04-03.impl01.rollback-verification.v1",
+  "generated_utc": "2026-12-31T15:10:24.080974+00:00",
+  "rollback_order": [
+    "AUTH-02",
+    "AUTH-01",
+    "AUTH-07"
+  ],
+  "before": {
+    "fingerprints": {
+      "app.py": {
+        "exists": true,
+        "bytes": 2301,
+        "sha256": "d20de40135479d62fa20738d4b044d56acab7fe6da97c8615a84b1ed05f4fff5"
+      },
+      "jarvis/config.py": {
+        "exists": true,
+        "bytes": 10203,
+        "sha256": "3f9ba558d2c816a047e8b10b11e6c9f7ff885ca14b9aa8f0b11b1c0be2816c96"
+      },
+      "jarvis/entry.py": {
+        "exists": true,
+        "bytes": 11617,
+        "sha256": "aa268788dd45078c3c2beaa4c8cad4df30cfe3312da0c140e1fdec1d9f6121f5"
+      },
+      "launch.pyw": {
+        "exists": true,
+        "bytes": 5952,
+        "sha256": "35ac6c65144b484902a6414d09d4c531dba7a73e4433af259dcade1dae31687f"
+      },
+      ".uishot/gate_on_verify.py": {
+        "exists": true,
+        "bytes": 21085,
+        "sha256": "cb50e59b2120fb3138fd37bdc4dbd2e60b893ce8a72495c1e5fc06734a5742fc"
+      },
+      "jarvis/isolation.py": {
+        "exists": true,
+        "bytes": 3592,
+        "sha256": "da94d3d688dd2a42b80ca406c977311d3030374425e5de5275c3d2933311be09"
+      }
+    },
+    "git": {
+      "tracked_diff_lines": [
+        "3\t1\tapp.py",
+        "80\t13\tjarvis/config.py",
+        "8\t7\tjarvis/entry.py",
+        "68\t9\tlaunch.pyw"
+      ],
+      "staged_diff_lines": []
+    }
+  },
+  "steps": [
+    {
+      "step": "rollback_AUTH-02",
+      "files": [
+        ".uishot/gate_on_verify.py"
+      ],
+      "fingerprints": {
+        "app.py": {
+          "exists": true,
+          "bytes": 2301,
+          "sha256": "d20de40135479d62fa20738d4b044d56acab7fe6da97c8615a84b1ed05f4fff5"
+        },
+        "jarvis/config.py": {
+          "exists": true,
+          "bytes": 10203,
+          "sha256": "3f9ba558d2c816a047e8b10b11e6c9f7ff885ca14b9aa8f0b11b1c0be2816c96"
+        },
+        "jarvis/entry.py": {
+          "exists": true,
+          "bytes": 11617,
+          "sha256": "aa268788dd45078c3c2beaa4c8cad4df30cfe3312da0c140e1fdec1d9f6121f5"
+        },
+        "launch.pyw": {
+          "exists": true,
+          "bytes": 5952,
+          "sha256": "35ac6c65144b484902a6414d09d4c531dba7a73e4433af259dcade1dae31687f"
+        },
+        ".uishot/gate_on_verify.py": {
+          "exists": true,
+          "bytes": 13423,
+          "sha256": "6330fcec66ab02c7c0b598de1d6fbfd017d5a5e1e08e8c592d5df5f08434f56a"
+        },
+        "jarvis/isolation.py": {
+          "exists": true,
+          "bytes": 3592,
+          "sha256": "da94d3d688dd2a42b80ca406c977311d3030374425e5de5275c3d2933311be09"
+        }
+      },
+      "git": {
+        "tracked_diff_lines": [
+          "3\t1\tapp.py",
+          "80\t13\tjarvis/config.py",
+          "8\t7\tjarvis/entry.py",
+          "68\t9\tlaunch.pyw"
+        ],
+        "staged_diff_lines": []
+      }
+    },
+    {
+      "step": "rollback_AUTH-01",
+      "files": [
+        "launch.pyw"
+      ],
+      "fingerprints": {
+        "app.py": {
+          "exists": true,
+          "bytes": 2301,
+          "sha256": "d20de40135479d62fa20738d4b044d56acab7fe6da97c8615a84b1ed05f4fff5"
+        },
+        "jarvis/config.py": {
+          "exists": true,
+          "bytes": 10203,
+          "sha256": "3f9ba558d2c816a047e8b10b11e6c9f7ff885ca14b9aa8f0b11b1c0be2816c96"
+        },
+        "jarvis/entry.py": {
+          "exists": true,
+          "bytes": 11617,
+          "sha256": "aa268788dd45078c3c2beaa4c8cad4df30cfe3312da0c140e1fdec1d9f6121f5"
+        },
+        "launch.pyw": {
+          "exists": true,
+          "bytes": 3017,
+          "sha256": "135bc0da226a78f2545872f429dd1f3d218867617fe582abeb34a573c4674602"
+        },
+        ".uishot/gate_on_verify.py": {
+          "exists": true,
+          "bytes": 13423,
+          "sha256": "6330fcec66ab02c7c0b598de1d6fbfd017d5a5e1e08e8c592d5df5f08434f56a"
+        },
+        "jarvis/isolation.py": {
+          "exists": true,
+          "bytes": 3592,
+          "sha256": "da94d3d688dd2a42b80ca406c977311d3030374425e5de5275c3d2933311be09"
+        }
+      },
+      "git": {
+        "tracked_diff_lines": [
+          "3\t1\tapp.py",
+          "80\t13\tjarvis/config.py",
+          "8\t7\tjarvis/entry.py"
+        ],
+        "staged_diff_lines": []
+      }
+    },
+    {
+      "step": "rollback_AUTH-07",
+      "files": [
+        "jarvis/config.py",
+        "jarvis/entry.py",
+        "app.py",
+        "jarvis/isolation.py(deleted)"
+      ],
+      "fingerprints": {
+        "app.py": {
+          "exists": true,
+          "bytes": 2108,
+          "sha256": "ce53a8b0cd09c7c5ab17fa9c655467094ec5019e3462371363a1ed97a8fa4b6b"
+        },
+        "jarvis/config.py": {
+          "exists": true,
+          "bytes": 7166,
+          "sha256": "6da0e27d65b7abe2c991ce4a9954ad8cb311051b6039fb804e612f4d1e5404f9"
+        },
+        "jarvis/entry.py": {
+          "exists": true,
+          "bytes": 11191,
+          "sha256": "4d237e5256312b6337f94557128a838cbb845fa052807f8ce89e014d67d64bfb"
+        },
+        "launch.pyw": {
+          "exists": true,
+          "bytes": 3017,
+          "sha256": "135bc0da226a78f2545872f429dd1f3d218867617fe582abeb34a573c4674602"
+        },
+        ".uishot/gate_on_verify.py": {
+          "exists": true,
+          "bytes": 13423,
+          "sha256": "6330fcec66ab02c7c0b598de1d6fbfd017d5a5e1e08e8c592d5df5f08434f56a"
+        },
+        "jarvis/isolation.py": {
+          "exists": false,
+          "bytes": null,
+          "sha256": null
+        }
+      },
+      "git": {
+        "tracked_diff_lines": [],
+        "staged_diff_lines": []
+      }
+    }
+  ],
+  "baseline_restored_exactly": {
+    "git_diff_empty": true,
+    "git_staged_empty": true,
+    "gate_equals_original": true,
+    "isolation_removed": true,
+    "tracked_match_head": true
+  },
+  "forward_restore_exact": true,
+  "all_ok": true,
+  "note": "launch.pyw 同时承载 AUTH-07 与 AUTH-01 修改、gate_on_verify.py 同时承载 AUTH-07 与 AUTH-02 修改；因此单授权回滚按文件级恢复，完整回滚按 AUTH-02→AUTH-01→AUTH-07 逆序执行，已验证精确回到基线字节。"
+}

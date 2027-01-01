@@ -1,0 +1,17 @@
+{
+  "schema": "dlos.round04-03.impl01.external-package-identity.v1",
+  "generated_utc": "2026-12-31T15:18:51Z",
+  "package": "DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01.zip",
+  "zip_path": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\04-archive\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01.zip",
+  "zip_bytes": 412363,
+  "zip_sha256": "1380e6f30e43b30cff55d3269d064f683ba3adebef0e55baf550aa7df8255e98",
+  "members": 62,
+  "directory_entries": 0,
+  "testzip": null,
+  "extracted_bytes": 1462448,
+  "publish_files": 62,
+  "publish_total_bytes": 1462448,
+  "sha256sums_lines": 60,
+  "manifest_entries": 62,
+  "note": "整包 SHA-256 仅记录在包外 sidecar 与本文件；包内 MANIFEST 自身 sha256=null、self_reference=true。"
+}

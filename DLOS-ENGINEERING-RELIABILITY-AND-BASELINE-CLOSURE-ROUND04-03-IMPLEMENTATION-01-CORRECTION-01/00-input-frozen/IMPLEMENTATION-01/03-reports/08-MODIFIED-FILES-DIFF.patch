@@ -1,0 +1,672 @@
+diff --git a/app.py b/app.py
+index c3f8f58..1047593 100644
+--- a/app.py
++++ b/app.py
+@@ -33,13 +33,15 @@ def main() -> int:
+     ap.add_argument("--no-browser", action="store_true", help="不自动打开窗口")
+     ap.add_argument("--no-model", action="store_true", help="本次不加载模型")
+     ap.add_argument("--data-dir", default="", help="覆盖数据目录（测试/隔离用）")
++    ap.add_argument("--test-root", default="", help="独立测试根目录（激活隔离硬检查）")
+     ap.add_argument("--inference", default="", help="推理服务地址（留空=单进程）")
+     ap.add_argument("--token", default="", help="推理服务令牌")
+     ap.add_argument("--endpoint-file", default="", help="推理服务端点文件")
+     args = ap.parse_args()
+     return run(port=args.port, no_browser=args.no_browser, no_model=args.no_model,
+                data_dir=args.data_dir, inference_url=args.inference,
+-               token=args.token, endpoint_file=args.endpoint_file, root=ROOT)
++               token=args.token, endpoint_file=args.endpoint_file, root=ROOT,
++               test_root=args.test_root)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/jarvis/config.py b/jarvis/config.py
+index 1318c0f..e146015 100644
+--- a/jarvis/config.py
++++ b/jarvis/config.py
+@@ -17,6 +17,8 @@ import tomllib
+ from dataclasses import dataclass, field
+ from pathlib import Path
+ 
++from .isolation import effective_test_root, enforce_isolation
++
+ DEFAULT_ROOT = r"E:\Jarvis"
+ 
+ 
+@@ -27,6 +29,24 @@ class Paths:
+     models: Path
+     runtime: Path
+     deps: Path
++    logs: Path | None = None
++    browser_profile: Path | None = None
++    cache: Path | None = None
++    outputs: Path | None = None
++    audit: Path | None = None
++
++    def __post_init__(self) -> None:
++        r = self.root
++        if self.logs is None:
++            self.logs = r / "logs"
++        if self.browser_profile is None:
++            self.browser_profile = r / "browser-profile"
++        if self.cache is None:
++            self.cache = r / "cache"
++        if self.outputs is None:
++            self.outputs = r / "outputs"
++        if self.audit is None:
++            self.audit = self.data / "audit.jsonl"
+ 
+     @staticmethod
+     def resolve(root: str | Path) -> "Paths":
+@@ -39,10 +59,33 @@ class Paths:
+             deps=r / "deps",
+         )
+ 
++    def writable_paths(self) -> dict[str, Path]:
++        """全部可写路径的唯一来源（规范化前）。"""
++        return {
++            "root": self.root,
++            "data": self.data,
++            "models": self.models,
++            "runtime": self.runtime,
++            "deps": self.deps,
++            "logs": self.logs,
++            "browser_profile": self.browser_profile,
++            "cache": self.cache,
++            "outputs": self.outputs,
++            "audit": self.audit,
++        }
++
+     def ensure(self) -> None:
+         for d in (self.data, self.models, self.runtime, self.deps):
+             d.mkdir(parents=True, exist_ok=True)
+ 
++    def ensure_all(self) -> None:
++        """测试模式：创建全部可写目录及父目录（审计文件本身不预建）。"""
++        for d in self.writable_paths().values():
++            if d == self.audit:
++                d.parent.mkdir(parents=True, exist_ok=True)
++            else:
++                d.mkdir(parents=True, exist_ok=True)
++
+ 
+ @dataclass
+ class InferenceCfg:
+@@ -117,8 +160,13 @@ class Config:
+     raw: dict = field(default_factory=dict)
+ 
+ 
+-def load(root_dir: Path) -> Config:
+-    """读 config.toml；缺失的段落用默认值补齐，不让配置错误阻断启动。"""
++def load(root_dir: Path, *, test_root: str | Path | None = None,
++         data_dir: str | Path | None = None) -> Config:
++    """读 config.toml；缺失的段落用默认值补齐，不让配置错误阻断启动。
++
++    AUTH-07：显式测试根存在时，全部可写路径统一派生自测试根，并在任何
++    目录创建之前完成规范化与边界硬检查；越界抛 IsolationError。
++    """
+     p = Path(root_dir) / "config.toml"
+     raw: dict = {}
+     if p.exists():
+@@ -126,17 +174,36 @@ def load(root_dir: Path) -> Config:
+             raw = tomllib.load(f)
+ 
+     pc = raw.get("paths", {})
+-    paths = Paths.resolve(pc.get("root", DEFAULT_ROOT))
+-    # 允许逐项覆盖
+-    if pc.get("data_dir"):
+-        paths.data = Path(os.path.expandvars(pc["data_dir"]))
+-    if pc.get("models_dir"):
+-        paths.models = Path(os.path.expandvars(pc["models_dir"]))
+-    if pc.get("runtime_dir"):
+-        paths.runtime = Path(os.path.expandvars(pc["runtime_dir"]))
+-    if pc.get("deps_dir"):
+-        paths.deps = Path(os.path.expandvars(pc["deps_dir"]))
+-    paths.ensure()
++    iso = raw.get("isolation", {})
++    tr = effective_test_root(test_root, config_test_root=iso.get("test_root"))
++    explicit_data = data_dir or pc.get("data_dir")
++
++    if tr is not None:
++        # 测试模式：根与全部可写子目录均来自测试根，禁止配置默认值回退正式根。
++        paths = Paths.resolve(tr)
++        if explicit_data:
++            paths.data = Path(os.path.expandvars(os.path.expanduser(str(explicit_data))))
++    else:
++        paths = Paths.resolve(pc.get("root", DEFAULT_ROOT))
++        # 允许逐项覆盖（生产行为保持不变）
++        if pc.get("data_dir"):
++            paths.data = Path(os.path.expandvars(pc["data_dir"]))
++        if pc.get("models_dir"):
++            paths.models = Path(os.path.expandvars(pc["models_dir"]))
++        if pc.get("runtime_dir"):
++            paths.runtime = Path(os.path.expandvars(pc["runtime_dir"]))
++        if pc.get("deps_dir"):
++            paths.deps = Path(os.path.expandvars(pc["deps_dir"]))
++
++    # 硬检查必须在任何 mkdir / 数据库 / 审计写入之前执行
++    report = enforce_isolation(paths, test_root=tr, data_dir=explicit_data, config_source=p)
++    os.environ.setdefault("JARVIS_ISOLATION_REPORT", "")
++    os.environ["JARVIS_ISOLATION_MODE"] = report["mode"]
++    os.environ["JARVIS_ISOLATION_REPORT_JSON"] = __import__("json").dumps(report, ensure_ascii=False)
++    if tr is not None:
++        paths.ensure_all()
++    else:
++        paths.ensure()
+ 
+     os.environ.setdefault("JARVIS_DEPS", str(paths.deps))
+ 
+diff --git a/jarvis/entry.py b/jarvis/entry.py
+index 5e7cad1..3f9c67f 100644
+--- a/jarvis/entry.py
++++ b/jarvis/entry.py
+@@ -153,17 +153,17 @@ def spawn_ball(port: int, root: Path) -> subprocess.Popen | None:
+ 
+ def run(*, port: int = 0, no_browser: bool = False, no_model: bool = False,
+         data_dir: str = "", inference_url: str = "", token: str = "",
+-        endpoint_file: str = "", root: Path | None = None) -> int:
++        endpoint_file: str = "", root: Path | None = None,
++        test_root: str = "") -> int:
+     root = Path(root) if root else Path(__file__).resolve().parent.parent
+     try:
+         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+     except Exception:
+         pass
+ 
+-    cfg = load_config(root)
+-    if data_dir:
+-        cfg.paths.data = Path(data_dir).expanduser()
+-        cfg.paths.data.mkdir(parents=True, exist_ok=True)
++    cfg = load_config(root, test_root=test_root, data_dir=data_dir)
++    print(f"  隔离模式 : {os.environ.get('JARVIS_ISOLATION_MODE', 'production')}")
++    print(f"  运行根   : {cfg.paths.root}")
+ 
+     gateway = make_gateway(cfg, inference_url=inference_url, token=token,
+                            endpoint_file=endpoint_file or None)
+@@ -228,7 +228,7 @@ def run(*, port: int = 0, no_browser: bool = False, no_model: bool = False,
+     print("  按 Ctrl+C 退出")
+ 
+     if not no_browser:
+-        profile = cfg.paths.root / "browser-profile"
++        profile = cfg.paths.browser_profile
+         if not open_window(url, profile):
+             print("  [提示] 未找到 Edge/Chrome，使用默认浏览器打开")
+             import webbrowser
+@@ -238,7 +238,8 @@ def run(*, port: int = 0, no_browser: bool = False, no_model: bool = False,
+     # 球先起来躲着（界面的心跳会让它保持隐藏），主窗口一关它就浮出来。
+     # 只在真正开窗口时拉 —— --no-browser 是调试/自动化路径，
+     # 那时候屏幕上不该多出一个没人管的小球。
+-    ball = None if no_browser else spawn_ball(port, root)
++    ball_root = cfg.paths.root if os.environ.get("JARVIS_ISOLATION_MODE") == "test" else root
++    ball = None if no_browser else spawn_ball(port, ball_root)
+     if ball is not None:
+         print(f"  桌面球   : 已启动（pid {ball.pid}）· 关掉窗口后留在桌面")
+ 
+diff --git a/launch.pyw b/launch.pyw
+index 0121075..6d6abb9 100644
+--- a/launch.pyw
++++ b/launch.pyw
+@@ -15,8 +15,11 @@
+ from __future__ import annotations
+ 
+ import ctypes
++import json
+ import os
++import socket
+ import sys
++import urllib.error
+ import urllib.request
+ from pathlib import Path
+ 
+@@ -27,7 +30,10 @@ HEADLESS = os.environ.get("JARVIS_HEADLESS") == "1"
+ 
+ 
+ def _log_stream():
+-    d = ROOT / "logs"
++    # AUTH-07：显式测试根存在时，启动器日志也落在测试根内。
++    tr = os.environ.get("JARVIS_TEST_ROOT", "").strip()
++    log_root = Path(os.path.expandvars(os.path.expanduser(tr))).resolve() if tr else ROOT
++    d = log_root / "logs"
+     d.mkdir(parents=True, exist_ok=True)
+     p = d / "app.log"
+     try:
+@@ -39,19 +45,62 @@ def _log_stream():
+ 
+ 
+ def _fail(msg: str) -> None:
++    # 自动化/headless 模式下禁止模态弹窗阻塞退出，错误已写入 logs/app.log。
++    if HEADLESS:
++        return
+     try:
+         ctypes.windll.user32.MessageBoxW(None, msg, "Jarvis", 0x10)
+     except Exception:
+         pass
+ 
+ 
+-def _running(port: int) -> bool:
+-    """端口上是不是 Jarvis 本身。只看端口占用不够——别的程序也会占 8765。"""
+-    try:
+-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=1.5) as r:
+-            return "<title>Jarvis</title>" in r.read(4096).decode("utf-8", "ignore")
+-    except Exception:
++# 服务身份探测不依赖页面显示标题：/api/auth/status 是公开只读端点，
++# 返回 Jarvis 特有的认证状态结构（hardware/thresholds/session_ttl/
++# active_sessions/policies/unlocked/require_auth）。页面标题变化不影响检测。
++_JARVIS_IDENTITY_KEYS = ("require_auth", "active_sessions", "session_ttl",
++                         "policies", "thresholds", "unlocked")
++
++
++def _is_jarvis_status(obj: object) -> bool:
++    if not isinstance(obj, dict):
++        return False
++    if not all(k in obj for k in _JARVIS_IDENTITY_KEYS):
+         return False
++    return (isinstance(obj["require_auth"], bool)
++            and isinstance(obj["unlocked"], bool)
++            and isinstance(obj["active_sessions"], int)
++            and isinstance(obj["session_ttl"], int)
++            and isinstance(obj["policies"], (list, dict))
++            and isinstance(obj["thresholds"], dict))
++
++
++def _probe(port: int) -> dict:
++    """返回 {'status': 'jarvis'|'foreign'|'unreachable', 'detail': ...}。
++
++    - jarvis：端口上确认为 Jarvis 服务；
++    - foreign：端口被非 Jarvis 程序占用（拒绝盲目启动第二个服务）；
++    - unreachable：端口无监听，可安全启动。
++    """
++    url = f"http://127.0.0.1:{port}/api/auth/status"
++    try:
++        with urllib.request.urlopen(url, timeout=1.5) as r:
++            body = json.loads(r.read(65536).decode("utf-8", "ignore"))
++        if _is_jarvis_status(body):
++            return {"status": "jarvis", "detail": "service identity /api/auth/status matched"}
++        return {"status": "foreign", "detail": "HTTP response lacked Jarvis service identity"}
++    except urllib.error.HTTPError as e:
++        return {"status": "foreign", "detail": f"HTTP {e.code} on /api/auth/status"}
++    except Exception as e:
++        try:
++            with socket.create_connection(("127.0.0.1", port), timeout=0.5):
++                return {"status": "foreign", "detail": f"port occupied, non-Jarvis or no identity: {type(e).__name__}"}
++        except OSError:
++            return {"status": "unreachable", "detail": "no listener"}
++
++
++def _running(port: int) -> bool:
++    """兼容包装：端口上是否确认为 Jarvis 本身。"""
++    return _probe(port)["status"] == "jarvis"
+ 
+ 
+ def main() -> int:
+@@ -60,7 +109,9 @@ def main() -> int:
+     sys.stderr = log
+     sys.path.insert(0, str(ROOT))
+ 
+-    if _running(PORT):
++    probe = _probe(PORT)
++    log.write(f"[launch] 实例探测：{probe['status']}（{probe['detail']}）\n")
++    if probe["status"] == "jarvis":
+         log.write("[launch] 已在运行，唤起窗口\n")
+         if HEADLESS:
+             return 0
+@@ -70,13 +121,21 @@ def main() -> int:
+ 
+             cfg = load_config(ROOT)
+             appmod.open_window(
+-                f"http://127.0.0.1:{PORT}/", cfg.paths.root / "browser-profile"
++                f"http://127.0.0.1:{PORT}/", cfg.paths.browser_profile
+             )
+         except Exception as e:
+             _fail(f"Jarvis 已在运行，但唤起窗口失败：\n{type(e).__name__}: {e}")
+         return 0
++    if probe["status"] == "foreign":
++        msg = f"端口 {PORT} 已被非 Jarvis 程序占用，拒绝盲目启动第二个服务实例。\n详情见 logs\\app.log"
++        log.write(f"[launch] 拒绝启动：{msg}\n")
++        _fail(msg)
++        return 2
+ 
+     sys.argv = ["app.py", "--port", str(PORT)]
++    tr = os.environ.get("JARVIS_TEST_ROOT", "").strip()
++    if tr:
++        sys.argv.extend(["--test-root", tr])
+     if HEADLESS:
+         sys.argv.append("--no-browser")
+     try:
+--- a/.uishot/gate_on_verify.py
++++ b/.uishot/gate_on_verify.py
+@@ -9,7 +9,9 @@
+ from __future__ import annotations
+ 
+ import atexit
++import hashlib
+ import json
++import os
+ import re
+ import shutil
+ import socket
+@@ -34,25 +36,162 @@
+ FINAL_TAG = "v0.35.8"
+ 
+ 
++def _git_in(root: Path, *args: str):
++    """返回 (stdout, error)；error 非空表示无法取得，必须显式标注。"""
++    try:
++        r = subprocess.run(["git", *args], cwd=str(root), capture_output=True, text=True,
++                           encoding="utf-8", errors="replace", timeout=30)
++        if r.returncode != 0:
++            return "", f"git {args[0]} rc={r.returncode}: {r.stderr.strip()[:160]}"
++        return r.stdout.strip(), ""
++    except Exception as e:  # pragma: no cover
++        return "", f"git {args[0]} error: {e}"
++
++
+ def _git(*args: str) -> str:
+-    try:
+-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
+-                              encoding="utf-8", errors="replace", timeout=30).stdout.strip()
+-    except Exception as e:  # pragma: no cover
+-        return f"<git error: {e}>"
+-
+-
+-def print_run_header() -> None:
+-    """把 commit / tag / 版本 / 时间写进日志，保证日志与最终版本可对应。"""
++    out, err = _git_in(ROOT, *args)
++    return out if not err else f"<UNAVAILABLE: {err}>"
++
++
++def _sha256_file(p: Path) -> str:
++    h = hashlib.sha256()
++    with p.open("rb") as f:
++        for b in iter(lambda: f.read(1 << 20), b""):
++            h.update(b)
++    return h.hexdigest()
++
++
++def code_snapshot(root: Path) -> dict:
++    """实际测试代码快照身份：按字节SHA聚合，不依赖git是否可用。"""
++    targets = []
++    for sub in ("jarvis", "tests", ".uishot"):
++        d = root / sub
++        if d.is_dir():
++            for p in sorted(d.rglob("*")):
++                if p.is_file() and p.suffix.lower() in (".py", ".js", ".css", ".html"):
++                    targets.append(p)
++    for name in ("config.toml", "app.py", "launch.pyw", "Jarvis.bat"):
++        p = root / name
++        if p.is_file():
++            targets.append(p)
++    targets = sorted(set(targets), key=lambda p: p.relative_to(root).as_posix())
++    lines = []
++    for p in targets:
++        lines.append(f"{p.relative_to(root).as_posix()}:{_sha256_file(p)}")
++    return {
++        "file_count": len(lines),
++        "digest_sha256": hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest(),
++    }
++
++
++def capture_engineering_identity(root: Path = ROOT, *, nearest_tag: str = FINAL_TAG) -> dict:
++    """测试开始时一次性采集工程身份；结束后不得重新采集覆盖。"""
++    unavailable = []
++    def val(out, err, field):
++        if err:
++            unavailable.append(f"{field}: {err}")
++            return f"UNAVAILABLE({field}: {err})"
++        return out
++
++    head = val(*_git_in(root, "rev-parse", "HEAD"), "head")
++    branch = val(*_git_in(root, "rev-parse", "--abbrev-ref", "HEAD"), "branch")
++    tracked_diff, e_td = _git_in(root, "diff", "--numstat")
++    staged_diff, e_sd = _git_in(root, "diff", "--cached", "--numstat")
++    if e_td:
++        unavailable.append(f"tracked_diff: {e_td}")
++    if e_sd:
++        unavailable.append(f"staged_diff: {e_sd}")
++    untracked_raw, e_ut = _git_in(root, "ls-files", "--others", "--exclude-standard")
++    untracked = [x for x in untracked_raw.splitlines() if x] if not e_ut else []
++    if e_ut:
++        unavailable.append(f"untracked: {e_ut}")
++    ignored_raw, e_ig = _git_in(root, "ls-files", "--others", "--ignored", "--exclude-standard")
++    ignored = [x for x in ignored_raw.splitlines() if x] if not e_ig else []
++    if e_ig:
++        unavailable.append(f"ignored_untracked: {e_ig}")
++    tag_commit = val(*_git_in(root, "rev-parse", f"{nearest_tag}^{{commit}}"), "tag_commit")
++    ahead = val(*_git_in(root, "rev-list", "--count", f"{nearest_tag}..HEAD"), "head_ahead_of_tag")
++    desc_out, desc_err = _git_in(root, "describe", "--tags", "--abbrev=0")
++    nearest = desc_out if not desc_err else nearest_tag
++    if desc_err:
++        unavailable.append(f"describe: {desc_err}")
++
++    git_ok = not any(x.startswith(("head:", "branch:", "tracked_diff:", "staged_diff:", "untracked:"))
++                     for x in unavailable)
++    clean = git_ok and tracked_diff == "" and staged_diff == "" and (not e_ut) and len(untracked) == 0
++    init_p = root / "jarvis/__init__.py"
++    version = "UNAVAILABLE(jarvis/__init__.py missing)"
++    if init_p.is_file():
++        for line in init_p.read_text(encoding="utf-8").splitlines():
++            if line.startswith("__version__"):
++                version = line.split("=", 1)[1].strip().strip('"').strip("'")
++
++    snap = code_snapshot(root)
+     now = datetime.now().astimezone()
+-    code_commit = _git("rev-parse", f"{FINAL_TAG}^{{commit}}")
+-    diff_code = _git("diff", FINAL_TAG, "--", "jarvis", "tests", "config.toml")
+-    print("  ===== 运行元数据 =====")
+-    print(f"  时间：{now.strftime('%Y-%m-%d %H:%M:%S %z')}（UTC {now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}）")
+-    print(f"  最终 tag：{FINAL_TAG} → 代码 commit：{code_commit}")
+-    print(f"  jarvis.__version__：{jarvis.__version__}")
+-    print(f"  工作树与 {FINAL_TAG} 的代码差异（jarvis/tests/config.toml）：{'无' if diff_code == '' else '存在差异！'}")
+-    print("  ======================")
++    return {
++        "schema": "dlos.gate.engineering-identity.v1",
++        "start_time_local": now.strftime("%Y-%m-%d %H:%M:%S %z"),
++        "start_time_utc": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
++        "end_time_local": None,
++        "end_time_utc": None,
++        "git_head": head,
++        "branch": branch,
++        "workspace_clean": clean if git_ok else "UNAVAILABLE(git status)",
++        "tracked_diff_status": "clean" if (tracked_diff == "" and not e_td) else
++                               ("UNAVAILABLE" if e_td else f"dirty({len(tracked_diff.splitlines())} lines)"),
++        "tracked_diff_sha256": hashlib.sha256(tracked_diff.encode("utf-8")).hexdigest() if not e_td else None,
++        "staged_diff_status": "clean" if (staged_diff == "" and not e_sd) else
++                              ("UNAVAILABLE" if e_sd else f"dirty({len(staged_diff.splitlines())} lines)"),
++        "untracked_file_count": len(untracked) if not e_ut else "UNAVAILABLE",
++        "untracked_list_sha256": hashlib.sha256("\n".join(untracked).encode("utf-8")).hexdigest() if not e_ut else None,
++        "untracked_sample": untracked[:20],
++        "untracked_ignored_count": len(ignored) if not e_ig else "UNAVAILABLE",
++        "untracked_ignored_sample": ignored[:10],
++        "version_string": version,
++        "version_source_sha256": _sha256_file(init_p) if init_p.is_file() else None,
++        "nearest_tag": nearest,
++        "nearest_tag_commit": tag_commit,
++        "tag_equals_head": head == tag_commit,
++        "head_commits_ahead_of_tag": ahead,
++        "test_code_snapshot": snap,
++        "test_config_identity": None,
++        "end_snapshot_match": None,
++        "unavailable_fields": unavailable,
++    }
++
++
++def print_identity(ident: dict, iso_cfg: Path | None = None,
++                   cfg: object | None = None, template_cfg: Path | None = None) -> None:
++    if iso_cfg is not None:
++        ident["test_config_identity"] = {
++            "isolated_config_path": str(iso_cfg),
++            "isolated_config_sha256": _sha256_file(iso_cfg),
++            "template_config_path": str(template_cfg) if template_cfg else None,
++            "template_config_sha256": _sha256_file(template_cfg) if template_cfg and template_cfg.is_file() else None,
++            "require_auth": getattr(getattr(cfg, "security", None), "require_auth", None),
++        }
++    print("  ===== 正式门禁工程身份（测试开始采集，绑定本次执行） =====")
++    for k, v in ident.items():
++        if k in ("untracked_sample", "untracked_ignored_sample"):
++            print(f"  {k}: {json.dumps(v, ensure_ascii=False)}")
++        elif k == "test_code_snapshot":
++            print(f"  code_snapshot: files={v['file_count']} sha256={v['digest_sha256']}")
++        elif k == "test_config_identity":
++            print(f"  config_identity: {json.dumps(v, ensure_ascii=False)}")
++        else:
++            print(f"  {k}: {v}")
++    print("  ========================================================")
++
++
++def finalize_identity(ident: dict) -> bool:
++    """仅补充结束时间与快照一致性；不得重新采集覆盖开始身份。"""
++    now = datetime.now().astimezone()
++    ident["end_time_local"] = now.strftime("%Y-%m-%d %H:%M:%S %z")
++    ident["end_time_utc"] = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
++    end_snap = code_snapshot(ROOT)
++    ident["end_snapshot_match"] = (end_snap == ident["test_code_snapshot"])
++    print(f"  身份收口：结束时间 {ident['end_time_utc']}，代码快照一致={ident['end_snapshot_match']}")
++    return ident["end_snapshot_match"]
+ 
+ 
+ class Client:
+@@ -122,8 +261,12 @@
+ 
+ 
+ def main() -> int:
+-    print_run_header()
+-    tmp = Path(tempfile.mkdtemp(prefix="jarvis-gateon-"))
++    ident = capture_engineering_identity(ROOT)
++    test_root = os.environ.get("JARVIS_TEST_ROOT", "").strip()
++    tmp_parent = Path(test_root) / "tmp" if test_root else None
++    if tmp_parent is not None:
++        tmp_parent.mkdir(parents=True, exist_ok=True)
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-gateon-", dir=str(tmp_parent) if tmp_parent else None))
+     src = (ROOT / "config.toml").read_text(encoding="utf-8")
+     m = re.search(r"(?ms)^\[security\][ \t]*\r?\n(.*?)(?=^\[|\Z)", src)
+     assert m, "config.toml 缺少 [security] 段"
+@@ -132,13 +275,23 @@
+         body = "require_auth = true\n" + body
+     iso_cfg = tmp / "config.toml"
+     iso_cfg.write_text(src[:m.start()] + "[security]\n" + body + src[m.end():], encoding="utf-8")
+-    cfg = load_config(tmp)
+-    cfg.paths.data = tmp / "data"
+-    cfg.paths.data.mkdir(parents=True, exist_ok=True)
++    # 测试模式下每次运行的数据目录也必须是本次 mkdtemp 下的独立目录，
++    # 否则重复运行会复用 test_root/data 中上一次的初始化状态。
++    cfg = load_config(tmp, test_root=test_root or None,
++                      data_dir=(tmp / "data") if test_root else None)
++    if not test_root:
++        cfg.paths.data = tmp / "data"
++        cfg.paths.data.mkdir(parents=True, exist_ok=True)
+     print(f"  隔离配置：{iso_cfg}")
+     print(f"  仓库 config.toml 的 require_auth = {load_config(ROOT).security.require_auth}（开发期配置，未改动）")
+     print(f"  本次验证配置 require_auth = {cfg.security.require_auth}")
+     assert cfg.security.require_auth is True, "隔离配置 require_auth 未生效"
++    print_identity(ident, iso_cfg=iso_cfg, cfg=cfg, template_cfg=ROOT / "config.toml")
++    ident_out = os.environ.get("JARVIS_GATE_IDENTITY_OUT", "").strip()
++    if ident_out:
++        out_p = Path(ident_out)
++        out_p.parent.mkdir(parents=True, exist_ok=True)
++        out_p.write_text(json.dumps(ident, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+ 
+     state = build_state(ROOT, cfg)
+     httpd, port = serve(state, 0)
+@@ -320,8 +473,11 @@
+ 
+     ok = sum(1 for _, p, _ in results if p)
+     print(f"\n通过 {ok} / {len(results)}")
++    snapshot_ok = finalize_identity(ident)
++    if ident_out:
++        out_p.write_text(json.dumps(ident, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+     cleanup()
+-    return 0 if ok == len(results) else 1
++    return 0 if (ok == len(results) and snapshot_ok) else 1
+ 
+ 
+ if __name__ == "__main__":
+--- /dev/null
++++ b/jarvis/isolation.py
+@@ -0,0 +1,88 @@
++"""AUTH-07 · 测试环境数据与运行目录隔离（启动前硬检查）。
++
++设计要点：
++- 正式根目录固定为 E:\\Jarvis；正常生产启动行为不变。
++- 测试模式由显式 JARVIS_TEST_ROOT / --test-root / [isolation] test_root 激活。
++- 测试模式下全部可写路径统一派生自测试根，禁止任何默认回退到正式根。
++- 所有路径先经 expandvars/expanduser + Path.resolve(strict=False) 规范化
++  （消解 ..、相对路径、符号链接/目录联接），再执行边界检查；越界立即抛
++  IsolationError，不创建目录、不写审计、不启动服务。
++"""
++from __future__ import annotations
++
++import os
++from pathlib import Path
++
++PROD_ROOT = Path(r"E:\Jarvis").resolve()
++ENV_TEST_ROOT = "JARVIS_TEST_ROOT"
++
++
++class IsolationError(RuntimeError):
++    """路径越界或隔离配置非法，必须在任何写入前终止启动。"""
++
++
++def normalize(value: str | Path) -> Path:
++    """规范化路径：展开变量与 ~，转为绝对路径并解析 .. 与符号链接。"""
++    return Path(os.path.expandvars(os.path.expanduser(str(value)))).resolve(strict=False)
++
++
++def is_within(child: str | Path, parent: str | Path) -> bool:
++    c, p = normalize(child), normalize(parent)
++    try:
++        return c == p or c.is_relative_to(p)
++    except Exception:
++        return False
++
++
++def effective_test_root(test_root: str | Path | None = None,
++                        config_test_root: str | None = None) -> Path | None:
++    """显式激活测试根；未激活返回 None（生产行为不变）。"""
++    raw = test_root or os.environ.get(ENV_TEST_ROOT) or config_test_root
++    if not raw or not str(raw).strip():
++        return None
++    return normalize(raw)
++
++
++def enforce_isolation(paths, *, test_root: str | Path | None = None,
++                      data_dir: str | Path | None = None,
++                      config_source: str | Path | None = None) -> dict:
++    """规范化和边界检查；测试模式越界时抛 IsolationError。
++
++    返回机器可读的解析清单，供启动前日志与验收证据使用。
++    """
++    tr = effective_test_root(test_root)
++    resolved = {name: normalize(p) for name, p in paths.writable_paths().items()}
++    extra = {}
++    if data_dir:
++        extra["explicit_data_dir"] = normalize(data_dir)
++    if config_source:
++        extra["config_source"] = normalize(config_source)
++
++    report = {
++        "mode": "test" if tr is not None else "production",
++        "prod_root": str(PROD_ROOT),
++        "test_root": str(tr) if tr is not None else None,
++        "resolved_paths": {k: str(v) for k, v in resolved.items()},
++        "extra_paths": {k: str(v) for k, v in extra.items()},
++        "boundary_check": "NOT_APPLICABLE_PRODUCTION_MODE",
++        "violations": [],
++    }
++    if tr is None:
++        return report
++
++    violations = []
++    if tr == PROD_ROOT or is_within(tr, PROD_ROOT) or is_within(PROD_ROOT, tr):
++        violations.append(f"test_root_intersects_prod_root: {tr} vs {PROD_ROOT}")
++    for name, path in resolved.items():
++        if not is_within(path, tr):
++            violations.append(f"{name}: {path} outside test_root {tr}")
++    for name, path in extra.items():
++        if name == "explicit_data_dir" and not is_within(path, tr):
++            violations.append(f"{name}: {path} outside test_root {tr}")
++
++    if violations:
++        report["boundary_check"] = "REJECTED"
++        report["violations"] = violations
++        raise IsolationError("隔离边界检查失败，拒绝启动：\n  - " + "\n  - ".join(violations))
++    report["boundary_check"] = "PASS"
++    return report

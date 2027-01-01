@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" font-family="Microsoft YaHei, Segoe UI, sans-serif">
+  <rect width="900" height="480" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">AUTH-02 · 工程身份头与测试执行绑定</text>
+
+  <rect x="30" y="70" width="250" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="155" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">① 测试开始前一次性采集</text>
+  <text x="44" y="122" font-size="12" fill="#1e40af">capture_engineering_identity(ROOT)</text>
+  <text x="44" y="146" font-size="12" fill="#1e40af">git_head / branch / workspace_clean</text>
+  <text x="44" y="168" font-size="12" fill="#1e40af">tracked/staged diff + sha256</text>
+  <text x="44" y="190" font-size="12" fill="#1e40af">untracked 数量/样本/忽略项</text>
+  <text x="44" y="212" font-size="12" fill="#1e40af">version / tag / tag_commit / ahead</text>
+
+  <path d="M280 145 L330 145" stroke="#6b7280" stroke-width="2" marker-end="url(#a3)"/>
+  <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker></defs>
+
+  <rect x="332" y="70" width="250" height="150" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="457" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">② 测试执行（14 项门禁）</text>
+  <text x="346" y="122" font-size="12" fill="#5b21b6">隔离配置 require_auth=true</text>
+  <text x="346" y="144" font-size="12" fill="#5b21b6">test_config_identity：</text>
+  <text x="358" y="166" font-size="12" fill="#5b21b6">隔离配置路径 + SHA</text>
+  <text x="358" y="188" font-size="12" fill="#5b21b6">模板 config.toml SHA</text>
+  <text x="346" y="210" font-size="12" fill="#5b21b6">print_identity() 打印并写出 JSON</text>
+
+  <path d="M582 145 L632 145" stroke="#6b7280" stroke-width="2" marker-end="url(#a3)"/>
+
+  <rect x="634" y="70" width="236" height="150" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="752" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">③ 结束只补充</text>
+  <text x="648" y="122" font-size="12" fill="#065f46">finalize_identity(ident)</text>
+  <text x="648" y="146" font-size="12" fill="#065f46">end_time_local / end_time_utc</text>
+  <text x="648" y="168" font-size="12" fill="#065f46">end_snapshot_match =</text>
+  <text x="648" y="190" font-size="12" fill="#065f46">结束快照 == 开始快照</text>
+  <text x="648" y="212" font-size="12" fill="#065f46">不重新采集覆盖开始身份</text>
+
+  <rect x="30" y="252" width="840" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="46" y="278" font-size="14" font-weight="700" fill="#1f2937">当前真实身份（evidence/gate-identity-run.json，2026-12-31T15:09:42Z–15:10:15Z）</text>
+  <text x="46" y="304" font-size="12" fill="#334155">git_head: e0171d8d45b189ed1034cab2a69570ecee786b44    branch: master    workspace_clean: false</text>
+  <text x="46" y="326" font-size="12" fill="#334155">tracked_diff_status: dirty(4 lines)    staged: clean    untracked_file_count: 1 (jarvis/isolation.py)</text>
+  <text x="46" y="348" font-size="12" fill="#334155">version_string: 0.35.8    nearest_tag: v0.35.8 → nearest_tag_commit: 6be35dc0552ed5daf01a59b7eec2023b00fc3d7f</text>
+  <text x="46" y="370" font-size="12" fill="#334155">tag_equals_head: false    head_commits_ahead_of_tag: 5    require_auth: true</text>
+  <text x="46" y="392" font-size="12" fill="#334155">test_code_snapshot: files=145  sha256=e188546a6714cc50b70cd2c4e62ee210924b1a198ea2c231267bf525193716f8</text>
+  <text x="46" y="414" font-size="12" fill="#334155">end_snapshot_match: true    unavailable_fields: []    →  门禁 14/14、退出码 0</text>
+  <text x="46" y="436" font-size="12" fill="#991b1b">禁止：把版本字符串当唯一身份；把 tag 指向旧提交写成当前 HEAD；隐去未跟踪文件；无法验证写成干净</text>
+</svg>

@@ -1,0 +1,240 @@
+{
+  "schema": "dlos.round04-03.impl01.integrated-regression.v1",
+  "generated_utc": "2026-12-31T15:12:46.442751+00:00",
+  "scope": [
+    "AUTH-07 isolation",
+    "AUTH-01 single instance",
+    "AUTH-02 identity header",
+    "three-way interaction",
+    "original gate interface compatibility"
+  ],
+  "excluded": [
+    "full product regression",
+    "8-hour stability",
+    "three independent soak cycles"
+  ],
+  "tests_total": 8,
+  "tests_passed": 8,
+  "all_ok": true,
+  "checks": [
+    {
+      "id": "R-01",
+      "status": "PASS",
+      "detail": {
+        "drifts_vs_freeze": {
+          "data": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "browser-profile": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "runtime": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          }
+        },
+        "counts": {
+          "data": 25,
+          "browser-profile": 1416,
+          "runtime": 21
+        }
+      }
+    },
+    {
+      "id": "R-02",
+      "status": "PASS",
+      "detail": {
+        "first_launch_wait": null,
+        "port_open": true,
+        "status_code": 200,
+        "listener_pids": [
+          "32836"
+        ],
+        "isolation_log": true,
+        "test_root_audit": true,
+        "test_root_browser_profile": true,
+        "test_root_written_files": [
+          "data/audit.jsonl",
+          "data/audit.key",
+          "data/idempotency.db",
+          "data/idempotency.db-shm",
+          "data/idempotency.db-wal",
+          "data/lessons.db",
+          "data/memory.db",
+          "data/tasks.db",
+          "data/tasks.db-shm",
+          "data/tasks.db-wal",
+          "logs/app.log",
+          "logs/launch-run.log"
+        ],
+        "formal_drift_during_start": {
+          "data": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "browser-profile": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "runtime": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          }
+        }
+      }
+    },
+    {
+      "id": "R-03",
+      "status": "PASS",
+      "detail": {
+        "repeats": [
+          {
+            "round": 1,
+            "returncode": 0,
+            "port_open": true,
+            "listener_pids": [
+              "32836"
+            ]
+          },
+          {
+            "round": 2,
+            "returncode": 0,
+            "port_open": true,
+            "listener_pids": [
+              "32836"
+            ]
+          },
+          {
+            "round": 3,
+            "returncode": 0,
+            "port_open": true,
+            "listener_pids": [
+              "32836"
+            ]
+          }
+        ],
+        "pids_after": [
+          "32836"
+        ],
+        "single_pid_unchanged": true
+      }
+    },
+    {
+      "id": "R-04",
+      "status": "PASS",
+      "detail": {
+        "shutdown1": true,
+        "down1": true,
+        "relaunch_up": true,
+        "status2": 200,
+        "pids2": [
+          "32988"
+        ],
+        "shutdown2": true,
+        "down2": true
+      }
+    },
+    {
+      "id": "R-05",
+      "status": "PASS",
+      "detail": {
+        "gate_returncode": 0,
+        "log": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\integrated-gate-run.log",
+        "identity_json": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\evidence\\gate-identity-integrated.json",
+        "isolated_config_under_test_root": true,
+        "identity_head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+        "tracked_diff_status": "dirty(4 lines)",
+        "untracked_sample": [
+          "jarvis/isolation.py"
+        ],
+        "end_snapshot_match": true,
+        "formal_drift_after_gate": {
+          "data": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "browser-profile": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "runtime": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          }
+        }
+      }
+    },
+    {
+      "id": "R-06",
+      "status": "PASS",
+      "detail": {
+        "orig_case_count": 14,
+        "new_case_count": 14,
+        "case_names_identical": true,
+        "ok_lines": 14,
+        "port_constant_unchanged": true,
+        "entry_diff_touches_ws_or_port": false,
+        "dev_config_require_auth_false": true
+      }
+    },
+    {
+      "id": "R-07",
+      "status": "PASS",
+      "detail": {
+        "changed": [
+          "app.py",
+          "jarvis/config.py",
+          "jarvis/entry.py",
+          "launch.pyw"
+        ],
+        "staged": [],
+        "untracked": [
+          "jarvis/isolation.py"
+        ],
+        "numstat": [
+          "3\t1\tapp.py",
+          "80\t13\tjarvis/config.py",
+          "8\t7\tjarvis/entry.py",
+          "68\t9\tlaunch.pyw"
+        ],
+        "matches_rollback_before_fingerprints": true
+      }
+    },
+    {
+      "id": "R-08",
+      "status": "PASS",
+      "detail": {
+        "drifts_vs_freeze": {
+          "data": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "browser-profile": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "runtime": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          }
+        },
+        "audit_sha_before": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+        "audit_sha_after": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970"
+      }
+    }
+  ]
+}

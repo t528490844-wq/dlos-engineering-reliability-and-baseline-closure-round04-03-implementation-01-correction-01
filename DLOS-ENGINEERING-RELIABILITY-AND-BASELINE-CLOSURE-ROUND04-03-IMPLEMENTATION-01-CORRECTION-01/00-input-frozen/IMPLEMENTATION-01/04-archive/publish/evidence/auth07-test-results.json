@@ -1,0 +1,293 @@
+{
+  "schema": "dlos.round04-03.impl01.auth07-results.v1",
+  "generated_utc": "2026-12-31T14:52:12.384529+00:00",
+  "tests_total": 17,
+  "tests_passed": 17,
+  "all_ok": true,
+  "resolved_path_inventory": {
+    "paths": {
+      "root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\inventory",
+      "data": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\inventory\\data",
+      "models": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\inventory\\models",
+      "runtime": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\inventory\\runtime",
+      "deps": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\inventory\\deps",
+      "logs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\inventory\\logs",
+      "browser_profile": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\inventory\\browser-profile",
+      "cache": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\inventory\\cache",
+      "outputs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\inventory\\outputs",
+      "audit": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\inventory\\data\\audit.jsonl"
+    },
+    "mode": "test"
+  },
+  "formal_directory_drift": {
+    "data": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "browser-profile": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "runtime": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    }
+  },
+  "historical_audit_sha_unchanged": true,
+  "test_root_written_files_count": 21,
+  "test_root_written_files_sample": [
+    "bad-config/config.toml",
+    "live-env-startup/data/audit.jsonl",
+    "live-env-startup/data/audit.key",
+    "live-env-startup/data/idempotency.db",
+    "live-env-startup/data/idempotency.db-shm",
+    "live-env-startup/data/idempotency.db-wal",
+    "live-env-startup/data/lessons.db",
+    "live-env-startup/data/memory.db",
+    "live-env-startup/data/tasks.db",
+    "live-env-startup/data/tasks.db-shm",
+    "live-env-startup/data/tasks.db-wal",
+    "live-startup/data/audit.jsonl",
+    "live-startup/data/audit.key",
+    "live-startup/data/idempotency.db",
+    "live-startup/data/idempotency.db-shm",
+    "live-startup/data/idempotency.db-wal",
+    "live-startup/data/lessons.db",
+    "live-startup/data/memory.db",
+    "live-startup/data/tasks.db",
+    "live-startup/data/tasks.db-shm",
+    "live-startup/data/tasks.db-wal"
+  ],
+  "checks": [
+    {
+      "id": "I-01",
+      "status": "PASS",
+      "detail": {
+        "paths": {
+          "root": "E:\\Jarvis",
+          "data": "E:\\Jarvis\\data",
+          "models": "E:\\Jarvis\\models",
+          "runtime": "E:\\Jarvis\\runtime",
+          "deps": "E:\\0\\pydeps",
+          "logs": "E:\\Jarvis\\logs",
+          "browser_profile": "E:\\Jarvis\\browser-profile",
+          "cache": "E:\\Jarvis\\cache",
+          "outputs": "E:\\Jarvis\\outputs",
+          "audit": "E:\\Jarvis\\data\\audit.jsonl"
+        },
+        "mode": "production"
+      }
+    },
+    {
+      "id": "I-02",
+      "status": "PASS",
+      "detail": {
+        "paths": {
+          "root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root",
+          "data": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\data",
+          "models": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\models",
+          "runtime": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\runtime",
+          "deps": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\deps",
+          "logs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\logs",
+          "browser_profile": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\browser-profile",
+          "cache": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\cache",
+          "outputs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\outputs",
+          "audit": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\data\\audit.jsonl"
+        },
+        "mode": "test"
+      }
+    },
+    {
+      "id": "I-03",
+      "status": "PASS",
+      "detail": {
+        "paths": {
+          "root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root",
+          "data": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\custom-data",
+          "models": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\models",
+          "runtime": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\runtime",
+          "deps": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\deps",
+          "logs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\logs",
+          "browser_profile": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\browser-profile",
+          "cache": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\cache",
+          "outputs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\outputs",
+          "audit": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\\data\\audit.jsonl"
+        },
+        "mode": "test"
+      }
+    },
+    {
+      "id": "I-04",
+      "status": "PASS",
+      "detail": {
+        "paths": {
+          "root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\env-root",
+          "data": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\env-root\\data",
+          "models": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\env-root\\models",
+          "runtime": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\env-root\\runtime",
+          "deps": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\env-root\\deps",
+          "logs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\env-root\\logs",
+          "browser_profile": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\env-root\\browser-profile",
+          "cache": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\env-root\\cache",
+          "outputs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\env-root\\outputs",
+          "audit": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\env-root\\data\\audit.jsonl"
+        },
+        "mode": "test"
+      }
+    },
+    {
+      "id": "I-05",
+      "status": "PASS",
+      "detail": {
+        "paths": {
+          "root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\rel-root",
+          "data": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\rel-root\\data",
+          "models": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\rel-root\\models",
+          "runtime": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\rel-root\\runtime",
+          "deps": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\rel-root\\deps",
+          "logs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\rel-root\\logs",
+          "browser_profile": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\rel-root\\browser-profile",
+          "cache": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\rel-root\\cache",
+          "outputs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\rel-root\\outputs",
+          "audit": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\rel-root\\data\\audit.jsonl"
+        },
+        "mode": "test"
+      }
+    },
+    {
+      "id": "I-06",
+      "status": "PASS",
+      "detail": {
+        "rc": 1,
+        "stderr": "explicit_data, config_source=p)\n  File \"C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\01-remediation\\jarvis\\isolation.py\", line 86, in enforce_isolation\n    raise IsolationError(\"隔离边界检查失败，拒绝启动：\\n  - \" + \"\\n  - \".join(violations))\njarvis.isolation.IsolationError: 隔离边界检查失败，拒绝启动：\n  - test_root_intersects_prod_root: E:\\Jarvis vs E:\\Jarvis\n"
+      }
+    },
+    {
+      "id": "I-07",
+      "status": "PASS",
+      "detail": {
+        "rc": 1,
+        "stderr": "a, config_source=p)\n  File \"C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\01-remediation\\jarvis\\isolation.py\", line 86, in enforce_isolation\n    raise IsolationError(\"隔离边界检查失败，拒绝启动：\\n  - \" + \"\\n  - \".join(violations))\njarvis.isolation.IsolationError: 隔离边界检查失败，拒绝启动：\n  - test_root_intersects_prod_root: E:\\Jarvis\\data\\escape vs E:\\Jarvis\n"
+      }
+    },
+    {
+      "id": "I-08",
+      "status": "PASS",
+      "detail": {
+        "rc": 1,
+        "stderr": "动：\n  - data: E:\\Jarvis\\data outside test_root C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\n  - explicit_data_dir: E:\\Jarvis\\data outside test_root C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\n"
+      }
+    },
+    {
+      "id": "I-09",
+      "status": "PASS",
+      "detail": {
+        "input": "E:\\Jarvis\\data\\..",
+        "rc": 1,
+        "stderr": "explicit_data, config_source=p)\n  File \"C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\01-remediation\\jarvis\\isolation.py\", line 86, in enforce_isolation\n    raise IsolationError(\"隔离边界检查失败，拒绝启动：\\n  - \" + \"\\n  - \".join(violations))\njarvis.isolation.IsolationError: 隔离边界检查失败，拒绝启动：\n  - test_root_intersects_prod_root: E:\\Jarvis vs E:\\Jarvis\n"
+      }
+    },
+    {
+      "id": "I-10",
+      "status": "PASS",
+      "detail": {
+        "rc": 1,
+        "stderr": " outside test_root C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\n  - explicit_data_dir: C:\\Users\\SHAONVDEMENG\\Desktop\\escape-data outside test_root C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\n"
+      }
+    },
+    {
+      "id": "I-11",
+      "status": "PASS",
+      "detail": {
+        "equivalent_path": "E:\\JARVIS/./data",
+        "rc": 1,
+        "stderr": "动：\n  - data: E:\\Jarvis\\data outside test_root C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\n  - explicit_data_dir: E:\\Jarvis\\data outside test_root C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\explicit-root\n"
+      }
+    },
+    {
+      "id": "I-12",
+      "status": "PASS",
+      "detail": {
+        "rc": 1,
+        "stderr": "explicit_data, config_source=p)\n  File \"C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\01-remediation\\jarvis\\isolation.py\", line 86, in enforce_isolation\n    raise IsolationError(\"隔离边界检查失败，拒绝启动：\\n  - \" + \"\\n  - \".join(violations))\njarvis.isolation.IsolationError: 隔离边界检查失败，拒绝启动：\n  - test_root_intersects_prod_root: E:\\Jarvis vs E:\\Jarvis\n"
+      }
+    },
+    {
+      "id": "I-13",
+      "status": "PASS",
+      "detail": {
+        "paths": {
+          "root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\no-config-root",
+          "data": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\no-config-root\\data",
+          "models": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\no-config-root\\models",
+          "runtime": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\no-config-root\\runtime",
+          "deps": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\no-config-root\\deps",
+          "logs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\no-config-root\\logs",
+          "browser_profile": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\no-config-root\\browser-profile",
+          "cache": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\no-config-root\\cache",
+          "outputs": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\no-config-root\\outputs",
+          "audit": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\test-root-auth07\\no-config-root\\data\\audit.jsonl"
+        },
+        "mode": "test"
+      }
+    },
+    {
+      "id": "I-14",
+      "status": "PASS",
+      "detail": {
+        "created": true,
+        "mode": "test"
+      }
+    },
+    {
+      "id": "I-15",
+      "status": "PASS",
+      "detail": {
+        "port": 49196,
+        "reachable": true,
+        "shutdown": true,
+        "returncode": 0,
+        "live_audit_bytes": 1454,
+        "log": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\auth07-live-startup.log"
+      }
+    },
+    {
+      "id": "I-16",
+      "status": "PASS",
+      "detail": {
+        "port": 49202,
+        "reachable": true,
+        "returncode": 0,
+        "log": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\\02-tests\\auth07-live-env-startup.log"
+      }
+    },
+    {
+      "id": "I-17",
+      "status": "PASS",
+      "detail": {
+        "drifts": {
+          "data": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "browser-profile": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          },
+          "runtime": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          }
+        },
+        "audit_sha_before": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+        "audit_sha_after": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970"
+      }
+    }
+  ]
+}

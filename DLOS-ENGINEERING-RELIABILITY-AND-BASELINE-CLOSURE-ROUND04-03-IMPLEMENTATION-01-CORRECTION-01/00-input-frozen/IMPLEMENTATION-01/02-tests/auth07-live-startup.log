@@ -1,0 +1,23 @@
+[ WARN:0@0.767] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.767] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.767] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+  隔离模式 : test
+  运行根   : C:\Users\SHAONVDEMENG\Desktop\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\02-tests\test-root-auth07\live-startup
+  [语音] ASR：online
+  [语音] TTS：pywin32 / Microsoft Huihui Desktop - Chinese (Simplified)
+  [语音] 离线唤醒：ok · 4 个词
+  [语音] 采集：remote · 模式：vad · 唤醒词：贾维斯/小贾/回声/艾可/Echo
+==============================================================
+  JARVIS 0.35.8  ·  全本地 · 潮汐主题 · 独立复核 · 防篡改审计 · 可撤销
+==============================================================
+  界面地址 : http://127.0.0.1:49196/
+  进程模型 : 单进程（Core 自己管模型）
+  推理后端 : none  (配置里的模型文件没找到：Qwen3-8B)
+  模型角色 : chat / extract
+             · Qwen3-8B               chat/extract  [文件没找到]
+  模型目录 : C:\Users\SHAONVDEMENG\Desktop\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\02-tests\test-root-auth07\live-startup\models  (0 个)
+  数据目录 : C:\Users\SHAONVDEMENG\Desktop\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01\02-tests\test-root-auth07\live-startup\data
+  身份状态 : 未初始化（首次需设置密码）
+  动作数量 : 19
+==============================================================
+  按 Ctrl+C 退出

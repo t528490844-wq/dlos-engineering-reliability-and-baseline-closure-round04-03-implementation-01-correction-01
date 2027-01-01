@@ -1,0 +1,49 @@
+{
+  "schema": "dlos.round04-03.impl01.evidence-index.v1",
+  "generated_utc": "2026-12-31T15:18:21.814114+00:00",
+  "note": "本索引不包含自身；自身哈希由 SHA256SUMS.txt 与 MANIFEST.json 覆盖。",
+  "files": [
+    {
+      "name": "auth07-test-results.json",
+      "bytes": 19472,
+      "sha256": "c0cf4642c9897faeedfc282c29e275205a209740e3275c6711dc24f07263e253",
+      "description": "AUTH-07 隔离套件结果（17/17，all_ok=true；含 10 项解析路径、正式目录零漂移、21 个测试根写入文件清单）"
+    },
+    {
+      "name": "auth01-test-results.json",
+      "bytes": 3317,
+      "sha256": "7202af999863d55b559f0a5a3862344c7fb9b2a9a908fca17620ec583d35761f",
+      "description": "AUTH-01 单实例套件结果（10/10，all_ok=true；三轮重复启动、关闭/重启、强杀恢复、外来服务返回 2、标题无关）"
+    },
+    {
+      "name": "auth02-test-results.json",
+      "bytes": 5862,
+      "sha256": "b93c2b5949019d116a9fb4d8f8af8f074240a02dd6c2668532242e3231d28967",
+      "description": "AUTH-02 身份头套件结果（10/10，all_ok=true；含真实门禁退出码 0、14/14）"
+    },
+    {
+      "name": "gate-identity-run.json",
+      "bytes": 1847,
+      "sha256": "edeb29666ab18d14fcfb25f74e9f672d6cb82af91ec00d390035b30d8b5ada84",
+      "description": "AUTH-02 G-08 真实门禁身份 JSON（2026-12-31T15:09:42Z–15:10:15Z，快照 e188546a…716f8）"
+    },
+    {
+      "name": "gate-identity-integrated.json",
+      "bytes": 1847,
+      "sha256": "c8c0317be80cf35d45eb8da6ac04c0c15c498635852c3ad57272b9cdb33c481a",
+      "description": "综合回归 R-05 真实门禁身份 JSON（2026-12-31T15:12:06Z–15:12:37Z，同一快照）"
+    },
+    {
+      "name": "integrated-regression-results.json",
+      "bytes": 5882,
+      "sha256": "daa3e6c868c08d6b7f493dcce4342afe14d995699c122cfcb144c878924eb71b",
+      "description": "限定综合回归结果（8/8，all_ok=true；R-01～R-08）"
+    },
+    {
+      "name": "rollback-verification.json",
+      "bytes": 6134,
+      "sha256": "45a9991a2a11bf54dde300dc1964ea66d7414d9e798692c278b742c400374bb7",
+      "description": "逆序回滚与前向恢复验证（all_ok=true；baseline_restored_exactly 全 true；forward_restore_exact=true）"
+    }
+  ]
+}
